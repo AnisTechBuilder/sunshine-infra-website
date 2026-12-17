@@ -166,7 +166,7 @@ export const CONTACT_INFO = {
 
 export const PAGE_SEO = {
   ogImagePlaceholder: "/images/hero-villa.jpg",
-  ogImageAlt: "SUNSHINE INFRA – Saad Nadaf Architects architectural residence (Placeholder)",
+  ogImageAlt: "SUNSHINE INFRA – architecture and interiors",
   home: {
     title: "SUNSHINE INFRA – Saad Nadaf Architects | Architecture, Interiors & Civil Construction",
     description:
@@ -195,7 +195,7 @@ export const PAGE_SEO = {
   contact: {
     title: "Contact Us",
     description:
-      "Start a project enquiry with SUNSHINE INFRA – Saad Nadaf Architects via our online enquiry form, email, or WhatsApp.",
+      "Submit a project enquiry with SUNSHINE INFRA – Saad Nadaf Architects via our online enquiry form, email, or WhatsApp.",
   },
   portal: {
     title: "Portal Login",
@@ -245,11 +245,11 @@ export const HOME_CONTENT = {
     subheadline:
       "Architecture, interior design, and civil construction shaped around light, proportion, and enduring craft.",
     primaryCta: { label: "Explore Projects", href: "/projects" },
-    secondaryCta: { label: "Start a Project", href: "/#inquiry" },
+    secondaryCta: { label: "Inquiry", href: "/#inquiry" },
     videoDesktop: "/videos/hero-walkthrough.mp4",
     videoMobile: "/videos/hero-walkthrough-mobile.mp4",
-    image: "/images/hero-poster.jpg",
-    imageAlt: "Bright modern architectural interior foyer and courtyard living space",
+    image: "/images/hero-villa.jpg",
+    imageAlt: "SUNSHINE INFRA – architecture and interiors",
     photoCredit: "Placeholder studio architectural render — SUNSHINE INFRA – Saad Nadaf Architects",
     isPlaceholder: true,
   },
@@ -319,7 +319,7 @@ export const HOME_CONTENT = {
   ctaBand: {
     eyebrow: "New Commissions",
     headline: "Let's discuss your next project",
-    ctaLabel: "Start a Project",
+    ctaLabel: "Inquiry",
     ctaHref: "/#inquiry",
   },
 };

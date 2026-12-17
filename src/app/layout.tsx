@@ -25,8 +25,11 @@ const inter = Inter({
   display: "swap",
 });
 
+const siteBaseUrl = getSiteBaseUrl();
+const absoluteOgImage = `${siteBaseUrl}${PAGE_SEO.ogImagePlaceholder}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteBaseUrl()),
+  metadataBase: new URL(siteBaseUrl),
   title: {
     default: PAGE_SEO.home.title,
     template: `%s | ${SITE_META.brandName}`,
@@ -39,7 +42,18 @@ export const metadata: Metadata = {
     siteName: SITE_META.fullBrandTitle,
     images: [
       {
-        url: PAGE_SEO.ogImagePlaceholder,
+        url: absoluteOgImage,
+        alt: PAGE_SEO.ogImageAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_SEO.home.title,
+    description: PAGE_SEO.home.description,
+    images: [
+      {
+        url: absoluteOgImage,
         alt: PAGE_SEO.ogImageAlt,
       },
     ],

@@ -1,3 +1,5 @@
+const DEFAULT_PRODUCTION_URL = "https://sunshine-infra-website.vercel.app";
+
 export function getSiteBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured && configured !== "") {
@@ -7,9 +9,5 @@ export function getSiteBaseUrl(): string {
   if (prodHost && prodHost !== "") {
     return `https://${prodHost.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
   }
-  const vercelUrl = process.env.VERCEL_URL?.trim();
-  if (vercelUrl && vercelUrl !== "") {
-    return `https://${vercelUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
-  }
-  return "http://localhost:3000";
+  return DEFAULT_PRODUCTION_URL;
 }
