@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUNSHINE INFRA – Saad Nadaf Architects</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F4F0E8',
+        'sand-linen': '#E7DECE',
+        'sand-beige': '#DED2C0',
+        'matte-black': '#242321',
+        'champagne-gold': '#B99A64',
+        'antique-gold': '#A88650',
+        'warm-grey': '#77716A',
+        'surface': '#F4F0E8',
+        'on-surface': '#242321',
+        'on-surface-variant': '#726D66',
+        'surface-container-low': '#E7DECE',
+        'surface-container': '#DED2C0',
+        'primary': '#242321',
+        'on-primary': '#F4F0E8',
+        'accent': '#B99A64',
+        'on-accent': '#242321',
+        'outline': '#C9C6BF',
+        'outline-variant': '#D0C5B6',
+        'on-dark-muted': '#AEABA4',
+      },
+      borderRadius: {
+        'DEFAULT': '0px',
+        'none': '0px',
+        'sm': '2px',
+        'md': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '128px',
+        'page-margin': '64px',
+        'page-margin-mobile': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '2.2px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'hover-reveal': '350ms',
+        'header-transition': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'hover-reveal': '0ms',
+        'header-transition': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'hover-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'header-transition': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-warm-ivory text-on-surface font-body antialiased selection:bg-champagne-gold selection:text-on-accent">
+
+  <!-- 1. HEADER: Sticky, transparent over hero, turns warm ivory when scrolled -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-header-transition ease-header-transition bg-transparent text-warm-ivory">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-20 flex items-center justify-between gap-8">
+      <!-- Wordmark -->
+      <a href="#hero" class="flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold">
+        <span class="font-headline text-headline-sm tracking-wide uppercase" data-design-text-token="headline-sm">SUNSHINE INFRA</span>
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-10">
+        <a href="#hero" class="font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold" data-design-text-token="label-md">Home</a>
+        <a href="#about" class="font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold" data-design-text-token="label-md">About</a>
+        <a href="#services" class="font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold" data-design-text-token="label-md">Services</a>
+        <a href="#projects" class="font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold" data-design-text-token="label-md">Projects</a>
+        <a href="#contact" class="font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold" data-design-text-token="label-md">Contact</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-6 shrink-0">
+        <a href="#portal" class="font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold shrink-0" data-design-text-token="label-md">Portal Login</a>
+        <!-- COMPONENT: button-primary-gold -->
+        <a href="#contact" data-component-id="button-primary-gold" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center bg-champagne-gold text-on-accent px-5 py-3 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold">
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Start a Project</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 2. HERO: Full-bleed architectural photograph at golden hour -->
+    <section id="hero" class="relative min-h-[820px] flex items-end bg-matte-black overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQnG_i-TqTkfr94JI9JlEuhmqk6IgPYOOfeMWgykbbc8tA5W6RRwTaEFw6fyC_XJFGMvcxQHeJUvXTCypte5dVOKtiWrFRIiIiX4pWbFEQIBwEKvujuYMiMr-uawgTXwCvll8-SyQW22p757JTROfNGRlALmTeuOs7pqjyU7jnv1_xJvVQg497G4FMB5TZRUDrE_aIQXikOXgDuUGmwW_8Q-1FzefBbsFC_e8cLS5jYNYa2sxM-YoC-IbV0lJOc9xg" alt="Modern architectural villa bathed in golden hour light" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-matte-black/70"></div>
+
+      <div class="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin pt-32 pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-9 flex flex-col gap-6">
+            <span class="font-label text-label-md uppercase text-champagne-gold" data-design-text-token="label-md">Saad Nadaf Architects</span>
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-warm-ivory text-balance max-w-3xl">Designing spaces with quiet precision</h1>
+            <p class="font-body text-body-lg text-warm-ivory max-w-xl text-pretty" data-design-text-token="body-lg">
+              Architecture, interior design, and civil construction shaped around light, proportion, and enduring craft.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- COMPONENT: button-primary -->
+              <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center bg-champagne-gold text-on-accent px-8 py-4 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ivory">
+                <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Explore Projects</span>
+              </a>
+              <!-- COMPONENT: button-secondary-dark -->
+              <a href="#contact" data-component-id="button-secondary-dark" data-component-type="button" data-component-variant="secondary" class="shrink-0 inline-flex items-center justify-center border border-warm-ivory text-warm-ivory bg-transparent px-8 py-4 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-warm-ivory hover:text-matte-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold">
+                <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Start a Project</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STUDIO INTRODUCTION: Asymmetric layout with generous whitespace -->
+    <section id="about" class="bg-warm-ivory py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div class="md:col-span-3 flex flex-col gap-4">
+            <!-- COMPONENT: divider-gold-accent -->
+            <div data-component-id="divider-gold-accent" data-component-type="divider" data-component-variant="gold-accent" class="w-12 border-t-2 border-champagne-gold" role="separator"></div>
+            <span class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Studio Philosophy</span>
+          </div>
+
+          <div class="md:col-span-8 md:col-start-5 flex flex-col gap-8">
+            <h2 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              We approach architecture as a calm dialogue between site, structure, and tactile material—crafting spaces that age with quiet grace.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              From initial spatial concept to disciplined civil execution, SUNSHINE INFRA – Saad Nadaf Architects unites design vision and build rigour under one studio roof.
+            </p>
+            <div>
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#about-story" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="group inline-flex items-center gap-3 text-on-surface border-b border-champagne-gold pb-1 transition-colors duration-state-change ease-state-change hover:text-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-antique-gold">
+                <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Read our story</span>
+                <span class="material-symbols-outlined text-body-md transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERTISE: Four service cards in a row -->
+    <section id="services" class="bg-sand-linen py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-16">
+        <div class="grid grid-cols-12 gap-8 items-end">
+          <div class="col-span-6 flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase text-on-surface" data-design-text-token="label-md">Expertise</span>
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Integrated disciplines</h2>
+          </div>
+          <div class="col-span-5 col-start-8">
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Four core practices working in concert to deliver cohesive residential, commercial, and interior environments.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
+          <!-- Card 01 -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 bg-warm-ivory border-t-2 border-champagne-gold pt-6 pb-8 px-6 transition-transform duration-hover-reveal ease-hover-reveal hover:-translate-y-1">
+            <header class="flex flex-col gap-4">
+              <span class="font-label text-label-md uppercase text-on-surface tabular-nums" data-design-text-token="label-md">01</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Residential</h3>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                Private villas and serene homes shaped around natural daylight and enduring proportion.
+              </p>
+            </div>
+            <footer class="pt-2">
+              <span class="font-label text-label-sm uppercase text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-sm">View discipline</span>
+            </footer>
+          </article>
+
+          <!-- Card 02 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 bg-warm-ivory border-t-2 border-champagne-gold pt-6 pb-8 px-6 transition-transform duration-hover-reveal ease-hover-reveal hover:-translate-y-1">
+            <header class="flex flex-col gap-4">
+              <span class="font-label text-label-md uppercase text-on-surface tabular-nums" data-design-text-token="label-md">02</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Commercial</h3>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                Boutique offices, galleries, and hospitality spaces defined by architectural clarity.
+              </p>
+            </div>
+            <footer class="pt-2">
+              <span class="font-label text-label-sm uppercase text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-sm">View discipline</span>
+            </footer>
+          </article>
+
+          <!-- Card 03 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 bg-warm-ivory border-t-2 border-champagne-gold pt-6 pb-8 px-6 transition-transform duration-hover-reveal ease-hover-reveal hover:-translate-y-1">
+            <header class="flex flex-col gap-4">
+              <span class="font-label text-label-md uppercase text-on-surface tabular-nums" data-design-text-token="label-md">03</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Interior Design</h3>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                Bespoke joinery, stone curation, and tactile surfaces composed for daily calm.
+              </p>
+            </div>
+            <footer class="pt-2">
+              <span class="font-label text-label-sm uppercase text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-sm">View discipline</span>
+            </footer>
+          </article>
+
+          <!-- Card 04 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 bg-warm-ivory border-t-2 border-champagne-gold pt-6 pb-8 px-6 transition-transform duration-hover-reveal ease-hover-reveal hover:-translate-y-1">
+            <header class="flex flex-col gap-4">
+              <span class="font-label text-label-md uppercase text-on-surface tabular-nums" data-design-text-token="label-md">04</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Civil Construction</h3>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                Turnkey structural engineering and site execution held to exacting architectural standards.
+              </p>
+            </div>
+            <footer class="pt-2">
+              <span class="font-label text-label-sm uppercase text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change" data-design-text-token="label-sm">View discipline</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SELECTED WORK: Project grid with large image cards -->
+    <section id="projects" class="bg-warm-ivory py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-16">
+        <div class="flex items-end justify-between gap-8 border-b border-outline-variant pb-8">
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Selected Work</span>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Recent commissions</h2>
+          </div>
+          <a href="#all-projects" class="group inline-flex items-center gap-3 text-on-surface border-b border-champagne-gold pb-1 transition-colors duration-state-change hover:text-on-surface-variant">
+            <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">View all projects</span>
+            <span class="material-symbols-outlined text-body-md transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-12 gap-x-8 gap-y-16 items-stretch">
+          <!-- Project 1 -->
+          <div class="col-span-7">
+            <!-- COMPONENT: card-interactive -->
+            <a href="#project-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-antique-gold">
+              <div class="aspect-[16/10] w-full bg-surface-container border border-outline-variant flex items-center justify-center overflow-hidden">
+                <span class="font-label text-label-md uppercase text-on-surface transition-transform duration-hover-reveal group-hover:scale-105" data-design-text-token="label-md">Project image</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <p class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Residential</p>
+                <h3 class="font-headline text-headline-md text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change" data-design-text-token="headline-md">Courtyard Villa Residence</h3>
+              </header>
+            </a>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="col-span-5">
+            <a href="#project-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-antique-gold">
+              <div class="aspect-[4/3] w-full bg-surface-container-low border border-outline-variant flex items-center justify-center overflow-hidden">
+                <span class="font-label text-label-md uppercase text-on-surface transition-transform duration-hover-reveal group-hover:scale-105" data-design-text-token="label-md">Project image</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <p class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Interior Design</p>
+                <h3 class="font-headline text-headline-md text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change" data-design-text-token="headline-md">Atelier Residence Interiors</h3>
+              </header>
+            </a>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="col-span-5">
+            <a href="#project-3" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-antique-gold">
+              <div class="aspect-[4/3] w-full bg-surface-container-low border border-outline-variant flex items-center justify-center overflow-hidden">
+                <span class="font-label text-label-md uppercase text-on-surface transition-transform duration-hover-reveal group-hover:scale-105" data-design-text-token="label-md">Project image</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <p class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Commercial</p>
+                <h3 class="font-headline text-headline-md text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change" data-design-text-token="headline-md">Atrium Studio Pavilion</h3>
+              </header>
+            </a>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="col-span-7">
+            <a href="#project-4" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-antique-gold">
+              <div class="aspect-[16/10] w-full bg-surface-container border border-outline-variant flex items-center justify-center overflow-hidden">
+                <span class="font-label text-label-md uppercase text-on-surface transition-transform duration-hover-reveal group-hover:scale-105" data-design-text-token="label-md">Project image</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <p class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Civil Construction</p>
+                <h3 class="font-headline text-headline-md text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change" data-design-text-token="headline-md">Limestone Terrace House</h3>
+              </header>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROCESS: Horizontal layout showing four stages -->
+    <section id="process" class="bg-sand-linen py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-16">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span class="font-label text-label-md uppercase text-on-surface" data-design-text-token="label-md">Methodology</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">From sketch to structure</h2>
+        </div>
+
+        <div class="grid grid-cols-4 gap-8 items-start">
+          <!-- Stage 1 -->
+          <div class="flex flex-col gap-6">
+            <!-- COMPONENT: divider-numbered-step -->
+            <div data-component-id="divider-numbered-step" data-component-type="divider" data-component-variant="numbered-step" class="flex items-center gap-4" role="separator">
+              <span class="font-label text-label-md uppercase text-on-surface tabular-nums" data-design-text-token="label-md">01</span>
+              <span class="h-px flex-1 bg-champagne-gold"></span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Design</h3>
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Site study, spatial massing, and architectural concept tailored to light and context.
+            </p>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="flex flex-col gap-6">
+            <div data-component-id="divider-numbered-step" data-component-type="divider" data-component-variant="numbered-step" class="flex items-center gap-4" role="separator">
+              <span class="font-label text-label-md uppercase text-on-surface tabular-nums" data-design-text-token="label-md">02</span>
+              <span class="h-px flex-1 bg-champagne-gold"></span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Planning</h3>
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Technical documentation, material schedules, and structural engineering alignment.
+            </p>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="flex flex-col gap-6">
+            <div data-component-id="divider-numbered-step" data-component-type="divider" data-component-variant="numbered-step" class="flex items-center gap-4" role="separator">
+              <span class="font-label text-label-md uppercase text-on-surface tabular-nums" data-design-text-token="label-md">03</span>
+              <span class="h-px flex-1 bg-champagne-gold"></span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Coordination</h3>
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Seamless consultant, craftsperson, and site-logistics orchestration across every phase.
+            </p>
+          </div>
+
+          <!-- Stage 4 -->
+          <div class="flex flex-col gap-6">
+            <div data-component-id="divider-numbered-step" data-component-type="divider" data-component-variant="numbered-step" class="flex items-center gap-4" role="separator">
+              <span class="font-label text-label-md uppercase text-on-surface tabular-nums" data-design-text-token="label-md">04</span>
+              <span class="h-px flex-1 bg-champagne-gold"></span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Execution</h3>
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Disciplined civil construction and interior finishing delivered with quiet precision.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TEAM: Calm grid of team portraits -->
+    <section id="team" class="bg-warm-ivory py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-16">
+        <div class="grid grid-cols-12 gap-8 items-end">
+          <div class="col-span-6 flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">The Studio</span>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Leadership &amp; practice</h2>
+          </div>
+          <div class="col-span-5 col-start-8">
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              A focused multidisciplinary practice of architects, interior designers, and civil engineers.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-8 items-stretch">
+          <!-- Member 1 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-4 bg-transparent">
+            <div class="aspect-[3/4] w-full bg-surface-container-low border border-outline-variant flex items-center justify-center overflow-hidden">
+              <span class="font-label text-label-md uppercase text-on-surface" data-design-text-token="label-md">Portrait</span>
+            </div>
+            <header class="flex flex-col gap-1">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Saad Nadaf</h3>
+              <p class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Principal Architect</p>
+            </header>
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Directs architectural vision, spatial proportion, and studio commissions.
+              </p>
+            </div>
+          </article>
+
+          <!-- Member 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-4 bg-transparent">
+            <div class="aspect-[3/4] w-full bg-surface-container-low border border-outline-variant flex items-center justify-center overflow-hidden">
+              <span class="font-label text-label-md uppercase text-on-surface" data-design-text-token="label-md">Portrait</span>
+            </div>
+            <header class="flex flex-col gap-1">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Team Member Name</h3>
+              <p class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Head of Interiors</p>
+            </header>
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Curates bespoke materiality, custom furniture, and interior atmospheres.
+              </p>
+            </div>
+          </article>
+
+          <!-- Member 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-4 bg-transparent">
+            <div class="aspect-[3/4] w-full bg-surface-container-low border border-outline-variant flex items-center justify-center overflow-hidden">
+              <span class="font-label text-label-md uppercase text-on-surface" data-design-text-token="label-md">Portrait</span>
+            </div>
+            <header class="flex flex-col gap-1">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Team Member Name</h3>
+              <p class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Lead Civil Engineer</p>
+            </header>
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Oversees structural integrity, site execution, and construction quality.
+              </p>
+            </div>
+          </article>
+
+          <!-- Member 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-4 bg-transparent">
+            <div class="aspect-[3/4] w-full bg-surface-container-low border border-outline-variant flex items-center justify-center overflow-hidden">
+              <span class="font-label text-label-md uppercase text-on-surface" data-design-text-token="label-md">Portrait</span>
+            </div>
+            <header class="flex flex-col gap-1">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Team Member Name</h3>
+              <p class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Project Architect</p>
+            </header>
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Leads technical detailing, consultant coordination, and site delivery.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CALL TO ACTION: Full-width sand-beige band -->
+    <section id="contact" class="bg-sand-beige py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-8 flex flex-col gap-4">
+            <span class="font-label text-label-md uppercase text-on-surface" data-design-text-token="label-md">New Commissions</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Let&#39;s discuss your next project
+            </h2>
+          </div>
+          <div class="md:col-span-4 flex md:justify-end">
+            <!-- COMPONENT: button-primary -->
+            <a href="#inquire" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center bg-primary text-on-primary px-8 py-4 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Start a Project</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. FOOTER: Matte-black background with small gold accents -->
+  <footer class="bg-matte-black text-warm-ivory pt-20 pb-12">
+    <div class="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <!-- Brand Column -->
+        <div class="md:col-span-4 flex flex-col gap-4">
+          <div class="w-10 border-t border-champagne-gold"></div>
+          <p class="font-headline text-headline-md text-warm-ivory" data-design-text-token="headline-md">SUNSHINE INFRA</p>
+          <p class="font-label text-label-md uppercase text-champagne-gold" data-design-text-token="label-md">Saad Nadaf Architects</p>
+          <p class="font-body text-body-sm text-on-dark-muted max-w-xs text-pretty" data-design-text-token="body-sm">
+            Architecture, interior design, and civil construction studio.
+          </p>
+        </div>
+
+        <!-- Navigation Column -->
+        <div class="md:col-span-2 md:col-start-6 flex flex-col gap-4">
+          <span class="font-label text-label-md uppercase text-champagne-gold" data-design-text-token="label-md">Navigation</span>
+          <ul class="flex flex-col gap-3">
+            <li><a href="#hero" class="font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change" data-design-text-token="body-sm">Home</a></li>
+            <li><a href="#about" class="font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change" data-design-text-token="body-sm">About</a></li>
+            <li><a href="#services" class="font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change" data-design-text-token="body-sm">Services</a></li>
+            <li><a href="#projects" class="font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change" data-design-text-token="body-sm">Projects</a></li>
+            <li><a href="#contact" class="font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change" data-design-text-token="body-sm">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="md:col-span-3 flex flex-col gap-4">
+          <span class="font-label text-label-md uppercase text-champagne-gold" data-design-text-token="label-md">Contact</span>
+          <div class="flex flex-col gap-3">
+            <p class="font-body text-body-sm text-warm-ivory break-all" data-design-text-token="body-sm">studio@sunshineinfra.placeholder</p>
+            <p class="font-body text-body-sm text-on-dark-muted tabular-nums" data-design-text-token="body-sm">+00 000 000 0000</p>
+            <p class="font-body text-body-sm text-on-dark-muted text-pretty" data-design-text-token="body-sm">
+              Studio Address Placeholder<br>District, City 000000
+            </p>
+          </div>
+        </div>
+
+        <!-- Social Column -->
+        <div class="md:col-span-2 flex flex-col gap-4">
+          <span class="font-label text-label-md uppercase text-champagne-gold" data-design-text-token="label-md">Connect</span>
+          <div class="flex items-center gap-4">
+            <a href="#instagram" aria-label="Instagram" class="inline-flex items-center justify-center w-10 h-10 border border-on-dark-muted text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg">photo_camera</span>
+            </a>
+            <a href="#linkedin" aria-label="LinkedIn" class="inline-flex items-center justify-center w-10 h-10 border border-on-dark-muted text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg">business_center</span>
+            </a>
+            <a href="#email" aria-label="Email" class="inline-flex items-center justify-center w-10 h-10 border border-on-dark-muted text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg">mail</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-on-dark-muted/30 pt-8 flex items-center justify-between gap-4">
+        <p class="font-body text-body-sm text-on-dark-muted" data-design-text-token="body-sm">
+          © SUNSHINE INFRA – Saad Nadaf Architects. All rights reserved.
+        </p>
+        <a href="#portal" class="font-label text-label-sm uppercase text-champagne-gold hover:text-warm-ivory transition-colors duration-state-change" data-design-text-token="label-sm">
+          Client Portal
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      if (!header) return;
+      function updateHeader() {
+        if (window.scrollY > 40) {
+          header.classList.remove('bg-transparent', 'text-warm-ivory');
+          header.classList.add('bg-warm-ivory', 'text-on-surface', 'border-b', 'border-outline-variant');
+        } else {
+          header.classList.add('bg-transparent', 'text-warm-ivory');
+          header.classList.remove('bg-warm-ivory', 'text-on-surface', 'border-b', 'border-outline-variant');
+        }
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+    })();
+  </script>
+
+
+</body></html>

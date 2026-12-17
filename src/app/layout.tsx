@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import { Playfair_Display, Inter } from "next/font/google";
+import { PAGE_SEO, SITE_META } from "@content/site-content";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { BackToTopButton } from "@/components/back-to-top-button";
+import { DevPlaceholderBanner } from "@/components/dev-placeholder-banner";
+import "./globals.css";
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL && process.env.NEXT_PUBLIC_SITE_URL.trim() !== ""
+    ? process.env.NEXT_PUBLIC_SITE_URL.trim()
+    : "http://localhost:3000";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: PAGE_SEO.home.title,
+    template: `%s | ${SITE_META.brandName}`,
+  },
+  description: PAGE_SEO.home.description,
+  openGraph: {
+    title: PAGE_SEO.home.title,
+    description: PAGE_SEO.home.description,
+    type: "website",
+    siteName: SITE_META.fullBrandTitle,
+    images: [
+      {
+        url: PAGE_SEO.ogImagePlaceholder,
+        alt: PAGE_SEO.ogImageAlt,
+      },
+    ],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${playfairDisplay.variable} ${inter.variable}`}
+    >
+      <body className="bg-warm-ivory text-on-surface font-body antialiased selection:bg-champagne-gold selection:text-on-accent min-h-screen flex flex-col">
+        <SiteHeader />
+        <div className="flex-1 flex flex-col">{children}</div>
+        <SiteFooter />
+        <BackToTopButton />
+        <DevPlaceholderBanner />
+      </body>
+    </html>
+  );
+}

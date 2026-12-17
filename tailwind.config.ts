@@ -1,0 +1,88 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        "warm-ivory": "#F4F0E8",
+        "sand-linen": "#E7DECE",
+        "sand-beige": "#DED2C0",
+        "matte-black": "#242321",
+        "ink-black": "#292722",
+        "champagne-gold": "#B99A64",
+        "antique-gold": "#A88650",
+        "warm-grey": "#77716A",
+        surface: "#F4F0E8",
+        "on-surface": "#242321",
+        "on-surface-variant": "#726D66",
+        "surface-container-low": "#E7DECE",
+        "surface-container": "#DED2C0",
+        primary: "#242321",
+        "on-primary": "#F4F0E8",
+        accent: "#B99A64",
+        "on-accent": "#242321",
+        outline: "#C9C6BF",
+        "outline-variant": "#D0C5B6",
+        "on-dark-muted": "#AEABA4",
+      },
+      borderRadius: {
+        DEFAULT: "0px",
+        none: "0px",
+        sm: "2px",
+        md: "4px",
+      },
+      spacing: {
+        "gutter-xs": "4px",
+        "gutter-sm": "8px",
+        "gutter-md": "16px",
+        "gutter-lg": "24px",
+        "gutter-xl": "32px",
+        "section-sm": "64px",
+        "section-md": "96px",
+        "section-lg": "128px",
+        "page-margin": "64px",
+        "page-margin-mobile": "24px",
+      },
+      fontFamily: {
+        display: ["var(--font-playfair)", "Georgia", "serif"],
+        headline: ["var(--font-playfair)", "Georgia", "serif"],
+        body: ["var(--font-inter)", "system-ui", "sans-serif"],
+        label: ["var(--font-inter)", "system-ui", "sans-serif"],
+      },
+      fontSize: {
+        "display-xl": ["64px", { lineHeight: "72px", letterSpacing: "-0.5px", fontWeight: "400" }],
+        "display-xl-mobile": ["32px", { lineHeight: "38px", letterSpacing: "-0.25px", fontWeight: "400" }],
+        "display-lg": ["48px", { lineHeight: "58px", letterSpacing: "-0.25px", fontWeight: "400" }],
+        "display-lg-mobile": ["30px", { lineHeight: "36px", letterSpacing: "-0.2px", fontWeight: "400" }],
+        "headline-lg": ["36px", { lineHeight: "46px", letterSpacing: "-0.2px", fontWeight: "400" }],
+        "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "0px", fontWeight: "400" }],
+        "headline-md": ["28px", { lineHeight: "36px", letterSpacing: "0px", fontWeight: "400" }],
+        "headline-sm": ["22px", { lineHeight: "30px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-lg": ["18px", { lineHeight: "28px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-md": ["15px", { lineHeight: "24px", letterSpacing: "0.1px", fontWeight: "400" }],
+        "body-sm": ["13px", { lineHeight: "20px", letterSpacing: "0.15px", fontWeight: "400" }],
+        "label-lg": ["12px", { lineHeight: "16px", letterSpacing: "2.2px", fontWeight: "500" }],
+        "label-md": ["11px", { lineHeight: "16px", letterSpacing: "1.8px", fontWeight: "500" }],
+        "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "1.6px", fontWeight: "500" }],
+      },
+      transitionDuration: {
+        "state-change": "200ms",
+        "hover-reveal": "350ms",
+        "header-transition": "300ms",
+      },
+      transitionTimingFunction: {
+        "state-change": "cubic-bezier(0.2, 0, 0, 1)",
+        "hover-reveal": "cubic-bezier(0.2, 0, 0, 1)",
+        "header-transition": "ease-out",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;
