@@ -38,10 +38,10 @@ export default function PortalNoticePage() {
               Return Home
             </Link>
             <Link
-              href="/contact#enquiry"
-              className="inline-flex items-center justify-center border border-matte-black text-on-surface px-6 py-3.5 font-label text-label-md uppercase transition-colors hover:bg-matte-black hover:text-warm-ivory"
+              href="/#inquiry"
+              className="inline-flex items-center justify-center min-h-[44px] border border-matte-black text-on-surface px-6 py-3.5 font-label text-label-md uppercase transition-colors hover:bg-matte-black hover:text-warm-ivory"
             >
-              Submit an Enquiry
+              Start an Inquiry
             </Link>
           </div>
         </div>

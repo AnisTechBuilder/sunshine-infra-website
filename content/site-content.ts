@@ -21,7 +21,7 @@ export type ProjectFilterCategory =
   | "Interior"
   | "Civil";
 
-export type ProjectStatus = "Completed" | "Ongoing" | "Concept";
+export type ProjectStatus = "Sample" | "Completed" | "Ongoing" | "Concept";
 
 export interface NavLinkItem {
   label: string;
@@ -87,6 +87,8 @@ export interface TeamMember {
   isPlaceholder: boolean;
 }
 
+export const ENABLE_PORTAL = false;
+
 export const SITE_META = {
   brandName: "SUNSHINE INFRA",
   studioSubtitle: "Saad Nadaf Architects",
@@ -95,7 +97,7 @@ export const SITE_META = {
   domainPlaceholder: "sunshineinfra.com",
   copyright: "© SUNSHINE INFRA – Saad Nadaf Architects. All rights reserved.",
   placeholderNotice:
-    "PLACEHOLDER CONTENT — Sample project records, team details, imagery, and contact details are placeholders awaiting owner verification.",
+    "PLACEHOLDER CONTENT — Sample project records, team details, video/imagery, and office address/hours are placeholders awaiting owner verification.",
 };
 
 export const HEADER_NAV_LINKS: NavLinkItem[] = [
@@ -108,11 +110,11 @@ export const HEADER_NAV_LINKS: NavLinkItem[] = [
 
 export const FOOTER_NAV_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+  { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
   { label: "Our Team", href: "/team" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export const LEGAL_NAV_LINKS: NavLinkItem[] = [
@@ -122,9 +124,8 @@ export const LEGAL_NAV_LINKS: NavLinkItem[] = [
   { label: "Accessibility", href: "/accessibility" },
 ];
 
-// confirm country code and full number with owner (owner gave "88056 37613")
-const STUDIO_PHONE_DISPLAY = "+880 56 37613";
-const STUDIO_WHATSAPP_URL = "https://wa.me/8805637613";
+const STUDIO_PHONE_DISPLAY = "+91 88056 37613";
+const STUDIO_WHATSAPP_URL = "https://wa.me/918805637613";
 const STUDIO_EMAIL = "Sunshineinfra10@gmail.com";
 
 export const CONTACT_INFO = {
@@ -132,11 +133,14 @@ export const CONTACT_INFO = {
   email: STUDIO_EMAIL,
   emailHref: `mailto:${STUDIO_EMAIL}`,
   phone: STUDIO_PHONE_DISPLAY,
+  phoneHint: "+91 XXXXX XXXXX",
   whatsappDisplay: STUDIO_PHONE_DISPLAY,
   whatsappUrl: STUDIO_WHATSAPP_URL,
   addressLine1: "Office Address — PLACEHOLDER",
-  addressLine2: "District, City 000000 (PLACEHOLDER)",
-  officeHours: "Monday – Saturday, 09:30 – 18:30 (PLACEHOLDER)",
+  addressLine2: "India (Owner to confirm address)",
+  officeHours: "Office hours — PLACEHOLDER (owner to confirm)",
+  mapPlaceholderNote:
+    "MAP PLACEHOLDER — An interactive studio location map will be embedded here once the office address is confirmed.",
   socialLinks: [
     { label: "Instagram (Placeholder)", href: "/contact#social-placeholder", platform: "instagram" as const },
     { label: "LinkedIn (Placeholder)", href: "/contact#social-placeholder", platform: "linkedin" as const },
@@ -226,9 +230,11 @@ export const HOME_CONTENT = {
     subheadline:
       "Architecture, interior design, and civil construction shaped around light, proportion, and enduring craft.",
     primaryCta: { label: "Explore Projects", href: "/projects" },
-    secondaryCta: { label: "Start a Project", href: "/contact#enquiry" },
-    image: "/images/hero-villa.jpg",
-    imageAlt: "Architectural residence bathed in warm golden hour light (Placeholder visual)",
+    secondaryCta: { label: "Start a Project", href: "/#inquiry" },
+    videoDesktop: "/videos/hero-walkthrough.mp4",
+    videoMobile: "/videos/hero-walkthrough-mobile.mp4",
+    image: "/images/hero-poster.jpg",
+    imageAlt: "Bright modern architectural interior foyer and courtyard living space (Placeholder visual)",
     isPlaceholder: true,
   },
   studioIntro: {
@@ -286,14 +292,19 @@ export const HOME_CONTENT = {
     title: "Leadership & practice",
     description:
       "A focused multidisciplinary practice of architects, interior designers, and civil engineers.",
-    ctaLabel: "Meet the team",
+    ctaLabel: "Our Team",
     ctaHref: "/team",
+  },
+  inquirySection: {
+    eyebrow: "Start a Conversation",
+    title: "Inquiry",
+    subtitle: "Tell us about your project and our team will reply.",
   },
   ctaBand: {
     eyebrow: "New Commissions",
     headline: "Let's discuss your next project",
     ctaLabel: "Start a Project",
-    ctaHref: "/contact#enquiry",
+    ctaHref: "/#inquiry",
   },
 };
 
@@ -430,7 +441,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Courtyard Villa Residence",
     category: "Residential",
     filterCategory: "Residential",
-    status: "Completed",
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
@@ -465,7 +476,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Atelier Residence Interiors",
     category: "Interior Design",
     filterCategory: "Interior",
-    status: "Completed",
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
@@ -500,7 +511,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Atrium Studio Pavilion",
     category: "Commercial",
     filterCategory: "Commercial",
-    status: "Ongoing",
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
@@ -535,7 +546,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Limestone Terrace House",
     category: "Civil Construction",
     filterCategory: "Civil",
-    status: "Concept",
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
@@ -570,7 +581,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Sandstone Veranda Bungalow",
     category: "Residential",
     filterCategory: "Residential",
-    status: "Ongoing",
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
@@ -600,7 +611,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Monolith Gallery Showroom",
     category: "Commercial",
     filterCategory: "Commercial",
-    status: "Concept",
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
@@ -626,48 +637,15 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const TEAM_MEMBERS: TeamMember[] = [
-  {
-    id: "saad-nadaf",
-    name: "Saad Nadaf",
-    role: "Principal Architect",
-    discipline: "Architecture & Studio Direction",
-    bio: "Placeholder bio: Directs architectural vision, spatial proportion, client consultation, and overall studio commissions at SUNSHINE INFRA.",
-    portraitImage: "",
-    portraitAlt: "Portrait placeholder for Saad Nadaf, Principal Architect",
-    isPlaceholder: true,
-  },
-  {
-    id: "head-of-interiors",
-    name: "Team Member Placeholder",
-    role: "Head of Interiors",
-    discipline: "Interior Design & Materiality",
-    bio: "Placeholder bio: Curates bespoke materiality, custom joinery, lighting integration, and serene residential and commercial interior atmospheres.",
-    portraitImage: "",
-    portraitAlt: "Portrait placeholder for Head of Interiors",
-    isPlaceholder: true,
-  },
-  {
-    id: "lead-civil-engineer",
-    name: "Team Member Placeholder",
-    role: "Lead Civil Engineer",
-    discipline: "Civil Construction & Structural Delivery",
-    bio: "Placeholder bio: Oversees structural integrity, construction methodology, material quality control, and disciplined site execution.",
-    portraitImage: "",
-    portraitAlt: "Portrait placeholder for Lead Civil Engineer",
-    isPlaceholder: true,
-  },
-  {
-    id: "project-architect",
-    name: "Team Member Placeholder",
-    role: "Project Architect",
-    discipline: "Technical Detailing & Coordination",
-    bio: "Placeholder bio: Leads working drawings, consultant alignment, municipal documentation, and studio-to-site coordination.",
-    portraitImage: "",
-    portraitAlt: "Portrait placeholder for Project Architect",
-    isPlaceholder: true,
-  },
-];
+// OWNER ACTION: Add approved team profiles below before publishing individual names or roles.
+export const TEAM_CONTENT = {
+  comingSoonTitle: "Team profiles coming soon",
+  comingSoonDescription:
+    "Approved profiles for our architects, interior designers, and civil engineering leads will be published here once confirmed by the studio owner.",
+  placeholderNote: "PLACEHOLDER — Owner to add approved team profiles.",
+};
+
+export const TEAM_MEMBERS: TeamMember[] = [];
 
 export const ABOUT_CONTENT = {
   eyebrow: "About the Studio",

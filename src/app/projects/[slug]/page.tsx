@@ -42,29 +42,26 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   return (
     <main className="pt-20">
       {/* Header & Metadata */}
-      <section className="bg-warm-ivory py-section-md border-b border-outline-variant">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-10">
+      <section className="bg-warm-ivory py-section-sm sm:py-section-md border-b border-outline-variant">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-8 sm:gap-10">
           <div>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" /> Back to Projects
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back to Projects
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-7 flex flex-col gap-4">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="font-label text-label-md uppercase text-antique-gold">
                   {project.category}
                 </span>
-                <span className="px-2.5 py-1 border border-matte-black bg-matte-black text-warm-ivory font-label text-label-sm uppercase">
-                  {project.status}
-                </span>
-                {project.isPlaceholder && <PlaceholderBadge label="Placeholder Record" />}
+                {project.isPlaceholder && <PlaceholderBadge label="SAMPLE PROJECT" />}
               </div>
-              <h1 className="font-display text-display-xl-mobile md:text-display-lg text-on-surface text-balance">
+              <h1 className="font-display text-[clamp(1.875rem,4vw,3rem)] leading-[1.18] text-on-surface text-balance">
                 {project.title}
               </h1>
               <p className="font-body text-body-lg text-on-surface-variant text-pretty">
@@ -97,28 +94,29 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
       </section>
 
       {/* Primary Hero Image */}
-      <section className="bg-warm-ivory pt-12 pb-section-md">
+      <section className="bg-warm-ivory pt-10 sm:pt-12 pb-section-sm sm:pb-section-md">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div className="relative aspect-[16/9] w-full bg-surface-container border border-outline-variant overflow-hidden">
             <Image
               src={project.coverImage}
               alt={project.coverImageAlt}
-              fill
+              width={1600}
+              height={900}
               priority
-              sizes="100vw"
-              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 1312px"
+              className="w-full h-full object-cover"
             />
           </div>
         </div>
       </section>
 
       {/* Narrative, Scope & Materials */}
-      <section className="bg-sand-linen py-section-md md:py-section-lg">
+      <section className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-7 flex flex-col gap-6">
               <div className="w-12 border-t-2 border-champagne-gold" />
-              <h2 className="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface">
+              <h2 className="font-headline text-[clamp(1.5rem,3vw,1.75rem)] text-on-surface">
                 Architectural overview
               </h2>
               {project.description.map((paragraph, index) => (
@@ -164,13 +162,13 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
       </section>
 
       {/* Gallery */}
-      <section className="bg-warm-ivory py-section-md md:py-section-lg border-b border-outline-variant">
+      <section className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg border-b border-outline-variant">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-10">
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-md uppercase text-on-surface-variant">
               Project Gallery
             </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface">
+            <h2 className="font-headline text-[clamp(1.5rem,3vw,1.75rem)] text-on-surface">
               Selected plates &amp; studies
             </h2>
           </div>
@@ -182,9 +180,11 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   <Image
                     src={item.src}
                     alt={item.alt}
-                    fill
+                    width={1200}
+                    height={900}
+                    loading="lazy"
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <figcaption className="font-body text-body-sm text-on-surface-variant">
@@ -196,16 +196,14 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
           <div className="pt-6 border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <Link
-              href={`/contact?service=${encodeURIComponent(
-                project.category
-              )}#enquiry`}
-              className="inline-flex items-center justify-center bg-champagne-gold text-on-accent px-7 py-3.5 font-label text-label-md uppercase hover:bg-antique-gold transition-colors"
+              href={`/contact?service=${encodeURIComponent(project.category)}#enquiry`}
+              className="inline-flex items-center justify-center min-h-[44px] bg-champagne-gold text-on-accent px-7 py-3.5 font-label text-label-md uppercase hover:bg-antique-gold transition-colors"
             >
               Discuss a similar project
             </Link>
             <Link
               href={`/projects/${nextProject.slug}`}
-              className="group inline-flex items-center gap-2 font-label text-label-md uppercase text-on-surface hover:text-antique-gold"
+              className="group inline-flex items-center gap-2 min-h-[44px] font-label text-label-md uppercase text-on-surface hover:text-antique-gold"
             >
               Next project: {nextProject.title}
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
