@@ -23,10 +23,10 @@ export function normalizePhone(value: string): string {
 }
 
 /**
- * Validates international phone numbers with explicit country code:
- * must start with `+`, country code 1-9, and 7 to 15 total digits.
+ * Validates Indian phone numbers with explicit +91 country code:
+ * must start with +91 followed by 10 digits (e.g. +91 88056 37613).
  */
-export const PHONE_REGEX = /^\+[1-9]\d{6,14}$/;
+export const PHONE_REGEX = /^\+91[1-9]\d{9}$/;
 
 export const enquiryPayloadSchema = z.object({
   name: z
@@ -46,7 +46,7 @@ export const enquiryPayloadSchema = z.object({
         .string()
         .regex(
           PHONE_REGEX,
-          "Include country code and valid number (e.g. +91 98765 43210 or +1 555 010 9999)."
+          "Enter a valid phone number with +91 country code (+91 XXXXX XXXXX)."
         )
     ),
   email: z
@@ -75,8 +75,8 @@ export const enquiryPayloadSchema = z.object({
       message: "Please confirm consent so our studio can respond to your enquiry.",
     }),
   }),
-  // Honeypot field: must remain empty
-  website: z.string().optional().default(""),
+  // Hidden honeypot anti-spam field: must remain empty
+  hp_reference: z.string().optional().default(""),
 });
 
 export type EnquiryFormInput = z.input<typeof enquiryPayloadSchema>;

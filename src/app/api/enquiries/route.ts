@@ -54,9 +54,9 @@ export async function POST(request: NextRequest) {
   if (
     rawBody &&
     typeof rawBody === "object" &&
-    "website" in rawBody &&
-    typeof (rawBody as { website?: unknown }).website === "string" &&
-    (rawBody as { website: string }).website.trim().length > 0
+    "hp_reference" in rawBody &&
+    typeof (rawBody as { hp_reference?: unknown }).hp_reference === "string" &&
+    (rawBody as { hp_reference: string }).hp_reference.trim().length > 0
   ) {
     return NextResponse.json(
       {

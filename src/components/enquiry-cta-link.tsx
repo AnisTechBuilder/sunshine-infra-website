@@ -4,8 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from "react";
 
-export function scrollToEnquiryAndFocusName() {
-  const section = document.getElementById("enquiry");
+export function scrollToInquiryAndFocusName(targetId: "inquiry" | "enquiry" = "inquiry") {
+  const section =
+    document.getElementById(targetId) ??
+    document.getElementById("inquiry") ??
+    document.getElementById("enquiry");
   if (section) {
     section.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -13,7 +16,7 @@ export function scrollToEnquiryAndFocusName() {
   if (nameInput) {
     window.setTimeout(() => {
       nameInput.focus({ preventScroll: true });
-    }, 250);
+    }, 300);
   }
 }
 
@@ -25,11 +28,11 @@ interface EnquiryCtaLinkProps
 }
 
 /**
- * Navigates to `/contact#enquiry` from other pages, or smoothly scrolls to
- * `#enquiry` and focuses the Name field when already on `/contact`.
+ * Scrolls smoothly to `#inquiry` when on `/` (or `#enquiry` when on `/contact`),
+ * otherwise navigates directly to `/#inquiry` (or `/contact#enquiry`).
  */
 export function EnquiryCtaLink({
-  href = "/contact#enquiry",
+  href = "/#inquiry",
   children,
   onClick,
   onAfterNavigate,
@@ -37,6 +40,8 @@ export function EnquiryCtaLink({
 }: EnquiryCtaLinkProps) {
   const pathname = usePathname();
   const hasQuery = href.includes("?");
+  const targetsHomeInquiry = href === "/#inquiry" || href === "#inquiry";
+  const targetsContactEnquiry = href === "/contact#enquiry" || href === "#enquiry";
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     if (onClick) {
@@ -44,15 +49,20 @@ export function EnquiryCtaLink({
     }
     if (event.defaultPrevented) return;
 
-    if (pathname === "/contact" && !hasQuery) {
+    if (pathname === "/" && targetsHomeInquiry && !hasQuery) {
+      event.preventDefault();
+      if (window.location.hash !== "#inquiry") {
+        window.history.replaceState(null, "", "#inquiry");
+      }
+      scrollToInquiryAndFocusName("inquiry");
+      onAfterNavigate?.();
+    } else if (pathname === "/contact" && targetsContactEnquiry && !hasQuery) {
       event.preventDefault();
       if (window.location.hash !== "#enquiry") {
         window.history.replaceState(null, "", "#enquiry");
       }
-      scrollToEnquiryAndFocusName();
-      if (onAfterNavigate) {
-        onAfterNavigate();
-      }
+      scrollToInquiryAndFocusName("enquiry");
+      onAfterNavigate?.();
     }
   }
 

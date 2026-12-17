@@ -13,7 +13,7 @@ import {
   extractFieldErrors,
   type EnquiryFieldErrors,
 } from "@/lib/enquiry-schema";
-import { scrollToEnquiryAndFocusName } from "@/components/enquiry-cta-link";
+import { scrollToInquiryAndFocusName } from "@/components/enquiry-cta-link";
 
 interface EnquiryFormProps {
   defaultService?: EnquiryServiceOption;
@@ -31,7 +31,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
   const [service, setService] = useState<string>(defaultService ?? "");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
-  const [website, setWebsite] = useState(""); // Honeypot field
+  const [hpReference, setHpReference] = useState("");
 
   const [fieldErrors, setFieldErrors] = useState<EnquiryFieldErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
@@ -40,8 +40,10 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
 
   useEffect(() => {
     function handleHashFocus() {
-      if (window.location.hash === "#enquiry") {
-        scrollToEnquiryAndFocusName();
+      if (window.location.hash === "#inquiry") {
+        scrollToInquiryAndFocusName("inquiry");
+      } else if (window.location.hash === "#enquiry") {
+        scrollToInquiryAndFocusName("enquiry");
       }
     }
     handleHashFocus();
@@ -60,10 +62,9 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
       service,
       message,
       consent,
-      website,
+      hp_reference: hpReference,
     };
 
-    // Client-side validation mirroring server schema
     const parsed = enquiryPayloadSchema.safeParse(payload);
     if (!parsed.success) {
       setFieldErrors(extractFieldErrors(parsed.error));
@@ -111,7 +112,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
       setService(defaultService ?? "");
       setMessage("");
       setConsent(false);
-      setWebsite("");
+      setHpReference("");
     } catch {
       setServerError(
         "A network error prevented submission. Please check your connection and try again."
@@ -126,19 +127,19 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
       <div
         role="status"
         aria-live="polite"
-        className="bg-sand-linen border border-champagne-gold p-8 md:p-10 flex flex-col gap-6"
+        className="bg-sand-linen border border-champagne-gold p-6 sm:p-8 md:p-10 flex flex-col gap-6"
       >
         <div className="w-12 border-t-2 border-champagne-gold" />
         <div className="flex flex-col gap-2">
           <span className="font-label text-label-md uppercase text-antique-gold">
-            Thank You
+            Enquiry Confirmed
           </span>
           <h3 className="font-headline text-headline-md text-on-surface">
             Thank you — your enquiry has been received
           </h3>
           <p className="font-body text-body-md text-on-surface-variant text-pretty">
             Our office will review your project details and reply shortly. If you prefer an
-            immediate conversation, you can also reach our studio directly on WhatsApp.
+            immediate conversation, reach us directly on WhatsApp.
           </p>
         </div>
 
@@ -161,7 +162,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             href={CONTACT_INFO.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-champagne-gold text-on-accent px-6 py-3 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-antique-gold"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] bg-champagne-gold text-on-accent px-6 py-3 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-antique-gold"
           >
             <MessageCircle className="w-4 h-4" aria-hidden="true" />
             Chat on WhatsApp
@@ -169,7 +170,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
           <button
             type="button"
             onClick={() => setSuccess(null)}
-            className="inline-flex items-center justify-center border border-matte-black px-6 py-3 font-label text-label-md uppercase text-on-surface transition-colors duration-state-change hover:bg-matte-black hover:text-warm-ivory"
+            className="inline-flex items-center justify-center min-h-[44px] border border-matte-black px-6 py-3 font-label text-label-md uppercase text-on-surface transition-colors duration-state-change hover:bg-matte-black hover:text-warm-ivory"
           >
             Submit another enquiry
           </button>
@@ -182,26 +183,24 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-sand-linen/60 border border-outline-variant p-6 md:p-10 flex flex-col gap-6"
+      className="bg-warm-ivory border border-outline-variant p-6 sm:p-8 md:p-10 flex flex-col gap-6"
     >
-      {/* Honeypot anti-spam field — hidden from legitimate users */}
-      <div className="sr-only" aria-hidden="true">
-        <label htmlFor="enquiry-website">Website</label>
-        <input
-          id="enquiry-website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={website}
-          onChange={(e) => setWebsite(e.target.value)}
-        />
-      </div>
+      {/* Hidden honeypot anti-spam control — invisible to users and screen readers */}
+      <input
+        type="text"
+        name="hp_reference"
+        value={hpReference}
+        onChange={(e) => setHpReference(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
 
       {serverError && (
         <div
           role="alert"
-          className="bg-warm-ivory border-l-4 border-matte-black border border-outline-variant p-4"
+          className="bg-sand-linen border-l-4 border-matte-black border border-outline-variant p-4"
         >
           <p className="font-label text-label-sm uppercase text-matte-black mb-1">
             Submission Notice
@@ -211,7 +210,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Name */}
+        {/* Full Name */}
         <div className="flex flex-col gap-2">
           <label
             htmlFor="enquiry-name"
@@ -230,7 +229,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             onChange={(e) => setName(e.target.value)}
             aria-invalid={Boolean(fieldErrors.name)}
             aria-describedby={fieldErrors.name ? "enquiry-name-error" : undefined}
-            className="w-full bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors"
+            className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors"
           />
           {fieldErrors.name && (
             <p id="enquiry-name-error" className="font-body text-body-sm text-red-800">
@@ -251,14 +250,15 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             id="enquiry-phone"
             name="phone"
             type="tel"
+            inputMode="tel"
             required
             autoComplete="tel"
-            placeholder="+91 98765 43210"
+            placeholder={CONTACT_INFO.phoneHint}
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             aria-invalid={Boolean(fieldErrors.phone)}
             aria-describedby={fieldErrors.phone ? "enquiry-phone-error" : "enquiry-phone-hint"}
-            className="w-full bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors"
+            className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors"
           />
           {fieldErrors.phone ? (
             <p id="enquiry-phone-error" className="font-body text-body-sm text-red-800">
@@ -266,7 +266,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             </p>
           ) : (
             <p id="enquiry-phone-hint" className="font-body text-body-sm text-on-surface-variant">
-              Include country code starting with + (e.g. +91 98765 43210).
+              {CONTACT_INFO.phoneHint}
             </p>
           )}
         </div>
@@ -285,13 +285,14 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             id="enquiry-email"
             name="email"
             type="email"
+            inputMode="email"
             autoComplete="email"
             placeholder="name@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? "enquiry-email-error" : undefined}
-            className="w-full bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors"
+            className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors"
           />
           {fieldErrors.email && (
             <p id="enquiry-email-error" className="font-body text-body-sm text-red-800">
@@ -316,7 +317,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             onChange={(e) => setService(e.target.value)}
             aria-invalid={Boolean(fieldErrors.service)}
             aria-describedby={fieldErrors.service ? "enquiry-service-error" : undefined}
-            className="w-full bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface focus:outline-none focus:border-champagne-gold transition-colors"
+            className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface focus:outline-none focus:border-champagne-gold transition-colors"
           >
             <option value="">Select a discipline</option>
             {ENQUIRY_SERVICES.map((option) => (
@@ -339,7 +340,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
           htmlFor="enquiry-message"
           className="font-label text-label-md uppercase text-on-surface"
         >
-          Project Details
+          Project Details <span className="text-on-surface-variant">(Optional)</span>
         </label>
         <textarea
           id="enquiry-message"
@@ -361,7 +362,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
 
       {/* Consent Checkbox */}
       <div className="flex flex-col gap-2">
-        <label className="flex items-start gap-3 cursor-pointer">
+        <label className="flex items-start gap-3 min-h-[44px] py-1 cursor-pointer">
           <input
             id="enquiry-consent"
             name="consent"
@@ -370,7 +371,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             onChange={(e) => setConsent(e.target.checked)}
             aria-invalid={Boolean(fieldErrors.consent)}
             aria-describedby={fieldErrors.consent ? "enquiry-consent-error" : undefined}
-            className="mt-1 h-4 w-4 border border-outline accent-matte-black shrink-0"
+            className="mt-1 h-5 w-5 border border-outline accent-matte-black shrink-0"
           />
           <span className="font-body text-body-sm text-on-surface-variant text-pretty">
             I agree to SUNSHINE INFRA contacting me about my enquiry and to the processing of my
@@ -391,11 +392,11 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
         )}
       </div>
 
-      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center bg-primary text-on-primary px-8 py-4 rounded-none font-label text-label-lg uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold hover:text-on-accent disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] bg-primary text-on-primary px-8 py-4 rounded-none font-label text-label-lg uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold hover:text-on-accent disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {isSubmitting ? "Submitting Enquiry..." : "Submit Project Enquiry"}
         </button>
