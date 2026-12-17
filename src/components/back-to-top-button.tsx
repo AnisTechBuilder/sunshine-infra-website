@@ -27,10 +27,10 @@ export function BackToTopButton() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
-      className="fixed bottom-12 right-6 z-40 inline-flex items-center gap-2 bg-matte-black text-warm-ivory border border-champagne-gold/70 px-4 py-2.5 font-label text-label-sm uppercase shadow-sm transition-colors duration-state-change hover:bg-champagne-gold hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
+      className="fixed bottom-20 right-4 md:bottom-24 md:right-6 z-40 inline-flex items-center gap-2 min-h-[44px] bg-warm-ivory text-on-surface border border-champagne-gold px-3.5 py-2 font-label text-label-sm uppercase shadow-sm transition-colors duration-state-change hover:bg-champagne-gold hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
     >
       <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
-      <span>Back to top</span>
+      <span className="hidden sm:inline">Back to top</span>
     </button>
   );
 }

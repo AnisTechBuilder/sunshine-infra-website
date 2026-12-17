@@ -1,0 +1,32 @@
+import { CONTACT_INFO, PAGE_SEO, SITE_META } from "@content/site-content";
+import { getSiteBaseUrl } from "@/lib/site-url";
+
+export function StructuredData() {
+  const baseUrl = getSiteBaseUrl();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": ["ArchitecturalStructure", "LocalBusiness", "GeneralContractor"],
+    name: SITE_META.fullBrandTitle,
+    description: PAGE_SEO.home.description,
+    url: baseUrl,
+    logo: `${baseUrl}/icon.svg`,
+    image: `${baseUrl}${PAGE_SEO.ogImagePlaceholder}`,
+    telephone: CONTACT_INFO.phone,
+    email: CONTACT_INFO.email,
+    sameAs: [CONTACT_INFO.whatsappUrl],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: CONTACT_INFO.addressLine1,
+      addressCountry: "IN",
+    },
+    areaServed: "IN",
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}

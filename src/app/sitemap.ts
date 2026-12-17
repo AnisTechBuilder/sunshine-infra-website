@@ -1,12 +1,9 @@
 import type { MetadataRoute } from "next";
 import { EXPERTISE_DISCIPLINES, PROJECTS } from "@content/site-content";
-
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL && process.env.NEXT_PUBLIC_SITE_URL.trim() !== ""
-    ? process.env.NEXT_PUBLIC_SITE_URL.trim().replace(/\/+$/, "")
-    : "http://localhost:3000";
+import { getSiteBaseUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = getSiteBaseUrl();
   const now = new Date();
 
   const staticPublicPaths = [

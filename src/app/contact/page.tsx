@@ -25,7 +25,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   return (
     <main className="pt-20">
       {/* Header */}
-      <section className="bg-warm-ivory py-section-md md:py-section-lg border-b border-outline-variant">
+      <section className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg border-b border-outline-variant">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
             <div className="md:col-span-7 flex flex-col gap-4">
@@ -33,7 +33,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <span className="font-label text-label-md uppercase text-on-surface-variant">
                 New Commissions
               </span>
-              <h1 className="font-display text-display-xl-mobile md:text-display-lg text-on-surface text-balance">
+              <h1 className="font-display text-[clamp(1.875rem,4vw,3rem)] leading-[1.18] text-on-surface text-balance">
                 Start a conversation with our studio
               </h1>
             </div>
@@ -47,13 +47,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         </div>
       </section>
 
-      {/* Office Block + Enquiry Form */}
-      <section id="enquiry" className="bg-warm-ivory py-section-md md:py-section-lg scroll-mt-24">
+      {/* Office Block + Map Placeholder + Enquiry Form */}
+      <section
+        id="enquiry"
+        className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg pb-24 sm:pb-section-lg scroll-mt-24"
+      >
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left: Studio Contact & WhatsApp */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left: Studio Contact, WhatsApp & Map Placeholder */}
             <aside className="lg:col-span-4 flex flex-col gap-8">
-              <div className="bg-sand-linen border-t-2 border-champagne-gold p-8 flex flex-col gap-6">
+              <div className="bg-sand-linen border-t-2 border-champagne-gold p-6 sm:p-8 flex flex-col gap-6">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-label text-label-md uppercase text-on-surface">
                     Studio Office
@@ -108,18 +111,34 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     href={CONTACT_INFO.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 bg-matte-black text-warm-ivory px-5 py-3.5 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-champagne-gold hover:text-on-accent"
+                    className="inline-flex items-center justify-center gap-2.5 min-h-[44px] bg-matte-black text-warm-ivory px-5 py-3.5 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-champagne-gold hover:text-on-accent"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Chat on WhatsApp
                   </a>
                   <a
                     href={CONTACT_INFO.emailHref}
-                    className="inline-flex items-center justify-center gap-2.5 border border-matte-black text-on-surface px-5 py-3 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-matte-black hover:text-warm-ivory"
+                    className="inline-flex items-center justify-center gap-2.5 min-h-[44px] border border-matte-black text-on-surface px-5 py-3 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-matte-black hover:text-warm-ivory"
                   >
                     <Mail className="w-4 h-4" />
                     Email Studio
                   </a>
+                </div>
+              </div>
+
+              {/* Map Placeholder */}
+              <div className="border border-outline-variant bg-sand-linen/60 p-6 flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-label text-label-sm uppercase text-on-surface">
+                    Studio Location Map
+                  </span>
+                  <PlaceholderBadge label="Map Placeholder" />
+                </div>
+                <div className="aspect-[4/3] w-full bg-warm-ivory border border-dashed border-outline-variant flex flex-col items-center justify-center p-5 text-center gap-2">
+                  <MapPin className="w-5 h-5 text-antique-gold" aria-hidden="true" />
+                  <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+                    {CONTACT_INFO.mapPlaceholderNote}
+                  </p>
                 </div>
               </div>
 
@@ -143,7 +162,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <span className="font-label text-label-md uppercase text-antique-gold">
                   Project Enquiry Form
                 </span>
-                <h2 className="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface">
+                <h2 className="font-headline text-[clamp(1.5rem,3vw,1.75rem)] text-on-surface">
                   Tell us about your project
                 </h2>
               </div>
