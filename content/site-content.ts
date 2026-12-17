@@ -165,7 +165,7 @@ export const CONTACT_INFO = {
 };
 
 export const PAGE_SEO = {
-  ogImagePlaceholder: "/images/hero-villa.jpg",
+  ogImagePlaceholder: "/images/og-share.png",
   ogImageAlt: "SUNSHINE INFRA – architecture and interiors",
   home: {
     title: "SUNSHINE INFRA – Saad Nadaf Architects | Architecture, Interiors & Civil Construction",

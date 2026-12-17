@@ -7,6 +7,7 @@ import {
   LEGAL_NAV_LINKS,
   SITE_META,
 } from "@content/site-content";
+import { BrandLogo } from "@/components/brand-logo";
 
 export function SiteFooter() {
   const currentYear = new Date().getFullYear();
@@ -17,11 +18,13 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4 flex flex-col gap-4">
-            <div className="w-10 border-t border-champagne-gold" />
-            <p className="font-headline text-headline-md text-warm-ivory">{SITE_META.brandName}</p>
-            <p className="font-label text-label-md uppercase text-champagne-gold">
-              {SITE_META.studioSubtitle}
-            </p>
+            <Link
+              href="/"
+              aria-label="SUNSHINE INFRA – home."
+              className="inline-flex items-center self-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold"
+            >
+              <BrandLogo variant="light" size="footer" decorative />
+            </Link>
             <p className="font-body text-body-sm text-on-dark-muted max-w-xs text-pretty">
               {SITE_META.tagline}
             </p>

@@ -10,7 +10,7 @@ export function StructuredData() {
     name: SITE_META.fullBrandTitle,
     description: PAGE_SEO.home.description,
     url: baseUrl,
-    logo: `${baseUrl}/icon.svg`,
+    logo: `${baseUrl}/brand/sunshine-infra-logo.png`,
     image: `${baseUrl}${PAGE_SEO.ogImagePlaceholder}`,
     telephone: CONTACT_INFO.phone,
     email: CONTACT_INFO.email,

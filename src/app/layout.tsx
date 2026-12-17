@@ -35,6 +35,13 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_META.brandName}`,
   },
   description: PAGE_SEO.home.description,
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     title: PAGE_SEO.home.title,
     description: PAGE_SEO.home.description,
@@ -43,6 +50,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: absoluteOgImage,
+        width: 1200,
+        height: 630,
         alt: PAGE_SEO.ogImageAlt,
       },
     ],

@@ -5,26 +5,16 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ENABLE_PORTAL, HEADER_NAV_LINKS, SITE_META } from "@content/site-content";
+import { BrandLogo } from "@/components/brand-logo";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const isHomePage = pathname === "/";
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const openButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    function handleScroll() {
-      setIsScrolled(window.scrollY > 40);
-    }
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -70,26 +60,19 @@ export function SiteHeader() {
     };
   }, [mobileMenuOpen]);
 
-  const useTransparentHeroHeader = isHomePage && !isScrolled && !mobileMenuOpen;
-
   return (
     <header
       id="site-header"
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-header-transition ease-header-transition ${
-        useTransparentHeroHeader
-          ? "bg-transparent text-warm-ivory"
-          : "bg-warm-ivory text-on-surface border-b border-outline-variant"
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-warm-ivory text-on-surface border-b border-outline-variant transition-colors duration-header-transition ease-header-transition"
     >
       <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin h-20 flex items-center justify-between gap-4 md:gap-8">
-        {/* Wordmark */}
+        {/* Official Logo */}
         <Link
           href="/"
-          className="flex flex-col shrink-0 min-h-[44px] justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold"
+          aria-label="SUNSHINE INFRA – home."
+          className="flex items-center shrink-0 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold"
         >
-          <span className="font-headline text-[clamp(1.125rem,2vw,1.375rem)] tracking-wide uppercase">
-            {SITE_META.brandName}
-          </span>
+          <BrandLogo variant="primary" size="header" decorative />
         </Link>
 
         {/* Primary Navigation (Desktop) */}
@@ -141,7 +124,7 @@ export function SiteHeader() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-panel"
             onClick={() => setMobileMenuOpen(true)}
-            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] border border-current/35 transition-colors duration-state-change hover:border-champagne-gold hover:text-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
+            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] border border-matte-black/30 text-on-surface transition-colors duration-state-change hover:border-champagne-gold hover:text-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
           >
             <Menu className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -159,9 +142,14 @@ export function SiteHeader() {
           className="lg:hidden fixed inset-0 z-50 bg-warm-ivory text-on-surface flex flex-col justify-between px-page-margin-mobile py-6 overflow-y-auto"
         >
           <div className="flex items-center justify-between border-b border-outline-variant pb-4">
-            <span className="font-headline text-headline-sm uppercase tracking-wide">
-              {SITE_META.brandName}
-            </span>
+            <Link
+              href="/"
+              aria-label="SUNSHINE INFRA – home."
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center min-h-[44px]"
+            >
+              <BrandLogo variant="primary" size="header" decorative />
+            </Link>
             <button
               ref={closeButtonRef}
               type="button"

@@ -25,6 +25,8 @@ export function buildMetadata({
       images: [
         {
           url: absoluteOgImage,
+          width: 1200,
+          height: 630,
           alt: PAGE_SEO.ogImageAlt,
         },
       ],
