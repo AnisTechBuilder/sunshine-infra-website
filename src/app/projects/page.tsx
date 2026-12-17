@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PAGE_SEO, PROJECTS, type ProjectFilterCategory } from "@content/site-content";
 import { buildMetadata } from "@/lib/seo";
 import { ProjectsGallery } from "@/components/projects-gallery";
-import { CtaBand } from "@/components/cta-band";
+import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 import { PlaceholderBadge } from "@/components/placeholder-badge";
 
 export const metadata: Metadata = buildMetadata(PAGE_SEO.projects);
@@ -25,15 +27,9 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
   const initialFilter: ProjectFilterCategory =
     requested && VALID_FILTERS.includes(requested) ? requested : "All";
 
-  const statusCounts = {
-    Completed: PROJECTS.filter((p) => p.status === "Completed").length,
-    Ongoing: PROJECTS.filter((p) => p.status === "Ongoing").length,
-    Concept: PROJECTS.filter((p) => p.status === "Concept").length,
-  };
-
   return (
     <main className="pt-20">
-      <section className="bg-warm-ivory py-section-md md:py-section-lg border-b border-outline-variant">
+      <section className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg border-b border-outline-variant">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
             <div className="md:col-span-7 flex flex-col gap-4">
@@ -42,33 +38,61 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
                 <span className="font-label text-label-md uppercase text-on-surface-variant">
                   Portfolio
                 </span>
-                <PlaceholderBadge label="Placeholder Portfolio Records" />
+                <PlaceholderBadge label="SAMPLE PROJECTS" />
               </div>
-              <h1 className="font-display text-display-xl-mobile md:text-display-lg text-on-surface text-balance">
+              <h1 className="font-display text-[clamp(1.875rem,4vw,3rem)] leading-[1.18] text-on-surface text-balance">
                 Selected commissions &amp; studies
               </h1>
             </div>
             <div className="md:col-span-4 md:col-start-9 flex flex-col gap-3">
               <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                Every entry distinguishes project status—Completed, Ongoing, or Concept—and omits
-                private client details unless explicitly approved.
+                All entries below are illustrative sample projects until verified studio
+                commissions are supplied by the owner. Private client details are never published
+                without permission.
               </p>
               <p className="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">
-                {statusCounts.Completed} Completed · {statusCounts.Ongoing} Ongoing ·{" "}
-                {statusCounts.Concept} Concept (Placeholders)
+                {PROJECTS.length} Sample Entries · Filter by discipline below
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-warm-ivory py-section-md md:py-section-lg">
+      <section className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
           <ProjectsGallery initialFilter={initialFilter} />
         </div>
       </section>
 
-      <CtaBand />
+      {/* Closing navigation links: Back to Home + Start an Inquiry */}
+      <section className="bg-sand-beige py-section-sm md:py-section-md border-t border-outline-variant">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="flex flex-col gap-2">
+            <span className="font-label text-label-md uppercase text-on-surface">
+              Continue Exploring
+            </span>
+            <h2 className="font-headline text-[clamp(1.375rem,2.6vw,1.75rem)] text-on-surface">
+              Have a site or interior brief in mind?
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] border border-matte-black px-6 py-3 font-label text-label-md uppercase text-on-surface transition-colors hover:bg-matte-black hover:text-warm-ivory"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              Back to Home
+            </Link>
+            <EnquiryCtaLink
+              href="/#inquiry"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-primary text-on-primary px-7 py-3 font-label text-label-md uppercase transition-colors hover:bg-antique-gold hover:text-on-accent"
+            >
+              <span>Start an Inquiry</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </EnquiryCtaLink>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

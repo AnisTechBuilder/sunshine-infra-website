@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Briefcase, Camera, Mail, MessageCircle } from "lucide-react";
 import {
   CONTACT_INFO,
+  ENABLE_PORTAL,
   FOOTER_NAV_LINKS,
   LEGAL_NAV_LINKS,
   SITE_META,
@@ -11,11 +12,11 @@ export function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-matte-black text-warm-ivory pt-20 pb-12">
-      <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
+    <footer className="bg-matte-black text-warm-ivory pt-20 pb-20 sm:pb-12">
+      <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12 md:gap-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
-          <div className="md:col-span-4 flex flex-col gap-4">
+          <div className="sm:col-span-2 lg:col-span-4 flex flex-col gap-4">
             <div className="w-10 border-t border-champagne-gold" />
             <p className="font-headline text-headline-md text-warm-ivory">{SITE_META.brandName}</p>
             <p className="font-label text-label-md uppercase text-champagne-gold">
@@ -27,16 +28,16 @@ export function SiteFooter() {
           </div>
 
           {/* Navigation Column */}
-          <div className="md:col-span-2 flex flex-col gap-4">
+          <div className="lg:col-span-2 flex flex-col gap-4">
             <span className="font-label text-label-md uppercase text-champagne-gold">
               Navigation
             </span>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-1.5">
               {FOOTER_NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
-                    href={item.href === "/contact" ? "/contact#enquiry" : item.href}
-                    className="font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change"
+                    href={item.href}
+                    className="inline-flex items-center min-h-[36px] font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change"
                   >
                     {item.label}
                   </Link>
@@ -46,14 +47,14 @@ export function SiteFooter() {
           </div>
 
           {/* Legal Column */}
-          <div className="md:col-span-2 flex flex-col gap-4">
+          <div className="lg:col-span-2 flex flex-col gap-4">
             <span className="font-label text-label-md uppercase text-champagne-gold">Legal</span>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-1.5">
               {LEGAL_NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change"
+                    className="inline-flex items-center min-h-[36px] font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change"
                   >
                     {item.label}
                   </Link>
@@ -63,7 +64,7 @@ export function SiteFooter() {
           </div>
 
           {/* Contact & Social Column */}
-          <div className="md:col-span-4 flex flex-col gap-6">
+          <div className="sm:col-span-2 lg:col-span-4 flex flex-col gap-6">
             <div className="flex flex-col gap-3">
               <span className="font-label text-label-md uppercase text-champagne-gold">
                 Contact
@@ -112,9 +113,9 @@ export function SiteFooter() {
                       rel={isExternal ? "noopener noreferrer" : undefined}
                       aria-label={social.label}
                       title={social.label}
-                      className="inline-flex items-center justify-center w-10 h-10 border border-on-dark-muted text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
+                      className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] border border-on-dark-muted text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="w-4 h-4" aria-hidden="true" />
                     </a>
                   );
                 })}
@@ -127,12 +128,14 @@ export function SiteFooter() {
           <p className="font-body text-body-sm text-on-dark-muted">
             © {currentYear} {SITE_META.fullBrandTitle}. All rights reserved.
           </p>
-          <Link
-            href="/portal"
-            className="font-label text-label-sm uppercase text-champagne-gold hover:text-warm-ivory transition-colors duration-state-change"
-          >
-            Client Portal
-          </Link>
+          {ENABLE_PORTAL && (
+            <Link
+              href="/portal"
+              className="font-label text-label-sm uppercase text-champagne-gold hover:text-warm-ivory transition-colors duration-state-change"
+            >
+              Client Portal
+            </Link>
+          )}
         </div>
       </div>
     </footer>

@@ -24,7 +24,7 @@ export default function AboutPage() {
             </div>
 
             <div className="md:col-span-8 md:col-start-5 flex flex-col gap-6">
-              <h1 className="font-display text-display-xl-mobile md:text-display-lg text-on-surface text-balance">
+              <h1 className="font-display text-[clamp(1.875rem,4vw,3rem)] leading-[1.18] text-on-surface text-balance">
                 {ABOUT_CONTENT.headline}
               </h1>
               <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
@@ -89,14 +89,14 @@ export default function AboutPage() {
             </div>
             <Link
               href="/team"
-              className="group inline-flex items-center gap-2 border-b border-champagne-gold pb-1 font-label text-label-lg uppercase text-on-surface hover:text-on-surface-variant"
+              className="group inline-flex self-start sm:self-auto items-center gap-2 min-h-[44px] border-b border-champagne-gold pb-1 font-label text-label-lg uppercase text-on-surface hover:text-on-surface-variant"
             >
-              Meet our team
+              Our Team
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {ABOUT_CONTENT.values.map((value) => (
               <div
                 key={value.number}

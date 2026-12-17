@@ -22,15 +22,21 @@ export default function NotFound() {
           <div className="flex flex-wrap gap-4 pt-2">
             <Link
               href="/"
-              className="inline-flex items-center justify-center bg-matte-black text-warm-ivory px-6 py-3.5 font-label text-label-md uppercase transition-colors hover:bg-antique-gold hover:text-on-accent"
+              className="inline-flex items-center justify-center min-h-[44px] bg-matte-black text-warm-ivory px-6 py-3.5 font-label text-label-md uppercase transition-colors hover:bg-antique-gold hover:text-on-accent"
             >
               Return Home
             </Link>
-            <EnquiryCtaLink
-              href="/contact#enquiry"
-              className="inline-flex items-center justify-center border border-matte-black text-on-surface px-6 py-3.5 font-label text-label-md uppercase transition-colors hover:bg-matte-black hover:text-warm-ivory"
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center min-h-[44px] border border-matte-black text-on-surface px-6 py-3.5 font-label text-label-md uppercase transition-colors hover:bg-matte-black hover:text-warm-ivory"
             >
               Contact
+            </Link>
+            <EnquiryCtaLink
+              href="/#inquiry"
+              className="inline-flex items-center justify-center min-h-[44px] bg-champagne-gold text-on-accent px-6 py-3.5 font-label text-label-md uppercase transition-colors hover:bg-antique-gold"
+            >
+              Start an Inquiry
             </EnquiryCtaLink>
           </div>
         </div>

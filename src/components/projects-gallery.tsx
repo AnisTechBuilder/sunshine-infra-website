@@ -6,7 +6,6 @@ import { useState } from "react";
 import {
   PROJECTS,
   type ProjectFilterCategory,
-  type ProjectStatus,
 } from "@content/site-content";
 import { PlaceholderBadge } from "@/components/placeholder-badge";
 
@@ -17,12 +16,6 @@ const FILTER_TABS: ProjectFilterCategory[] = [
   "Interior",
   "Civil",
 ];
-
-const STATUS_STYLES: Record<ProjectStatus, string> = {
-  Completed: "bg-matte-black text-warm-ivory border-matte-black",
-  Ongoing: "bg-champagne-gold text-on-accent border-champagne-gold",
-  Concept: "bg-warm-ivory text-on-surface border-outline-variant",
-};
 
 interface ProjectsGalleryProps {
   initialFilter?: ProjectFilterCategory;
@@ -37,12 +30,12 @@ export function ProjectsGallery({ initialFilter = "All" }: ProjectsGalleryProps)
       : PROJECTS.filter((project) => project.filterCategory === activeFilter);
 
   return (
-    <div className="flex flex-col gap-12">
-      {/* Filter Tabs */}
+    <div className="flex flex-col gap-10 md:gap-12">
+      {/* Horizontal scrolling filter tabs on mobile, wrapped on tablet/desktop */}
       <div
         role="tablist"
         aria-label="Filter projects by category"
-        className="flex flex-wrap items-center gap-3 border-b border-outline-variant pb-6"
+        className="flex flex-nowrap sm:flex-wrap items-center gap-3 overflow-x-auto whitespace-nowrap -mx-page-margin-mobile px-page-margin-mobile sm:mx-0 sm:px-0 border-b border-outline-variant pb-5"
       >
         {FILTER_TABS.map((tab) => {
           const isActive = activeFilter === tab;
@@ -53,7 +46,7 @@ export function ProjectsGallery({ initialFilter = "All" }: ProjectsGalleryProps)
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveFilter(tab)}
-              className={`px-5 py-2.5 font-label text-label-md uppercase border transition-colors duration-state-change ${
+              className={`shrink-0 min-h-[44px] px-5 py-2.5 font-label text-label-md uppercase border transition-colors duration-state-change ${
                 isActive
                   ? "bg-matte-black text-warm-ivory border-matte-black"
                   : "bg-transparent text-on-surface border-outline-variant hover:border-champagne-gold"
@@ -66,7 +59,7 @@ export function ProjectsGallery({ initialFilter = "All" }: ProjectsGalleryProps)
       </div>
 
       {/* Project Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 md:gap-y-14">
         {visibleProjects.map((project) => (
           <Link
             key={project.slug}
@@ -77,26 +70,23 @@ export function ProjectsGallery({ initialFilter = "All" }: ProjectsGalleryProps)
               <Image
                 src={project.coverImage}
                 alt={project.coverImageAlt}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-hover-reveal ease-hover-reveal group-hover:scale-105"
+                width={1200}
+                height={900}
+                loading="lazy"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="w-full h-full object-cover transition-transform duration-hover-reveal ease-hover-reveal group-hover:scale-105"
               />
-              <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                <span
-                  className={`px-2.5 py-1 border font-label text-label-sm uppercase ${
-                    STATUS_STYLES[project.status]
-                  }`}
-                >
-                  {project.status}
-                </span>
-                {project.isPlaceholder && <PlaceholderBadge label="Placeholder" tone="dark" />}
-              </div>
+              {project.isPlaceholder && (
+                <div className="absolute top-3 left-3">
+                  <PlaceholderBadge label="SAMPLE PROJECT" tone="dark" />
+                </div>
+              )}
             </div>
 
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="font-label text-label-md uppercase text-on-surface-variant">
-                  {project.category}
+                  {project.category} · {project.status}
                 </p>
                 <span className="font-body text-body-sm text-on-surface-variant">
                   {project.location}

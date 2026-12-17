@@ -5,10 +5,11 @@ import {
   EXPERTISE_DISCIPLINES,
   HOME_CONTENT,
   PROJECTS,
-  TEAM_MEMBERS,
+  TEAM_CONTENT,
 } from "@content/site-content";
-import { CtaBand } from "@/components/cta-band";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
+import { EnquiryForm } from "@/components/enquiry-form";
+import { HeroWalkthroughVideo } from "@/components/hero-walkthrough-video";
 import { PlaceholderBadge } from "@/components/placeholder-badge";
 
 export default function HomePage() {
@@ -16,41 +17,30 @@ export default function HomePage() {
 
   return (
     <main>
-      {/* 2. HERO: Full-bleed architectural photograph at golden hour */}
+      {/* 2. HERO: Full-bleed walkthrough video with poster fallback */}
       <section
         id="hero"
-        className="relative min-h-[760px] md:min-h-[820px] flex items-end bg-matte-black overflow-hidden"
+        className="relative min-h-[620px] sm:min-h-[720px] md:min-h-[820px] flex items-end bg-matte-black overflow-hidden"
       >
-        <Image
-          src={HOME_CONTENT.hero.image}
-          alt={HOME_CONTENT.hero.imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-matte-black/70" />
+        <HeroWalkthroughVideo />
 
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin pt-32 pb-20 md:pb-24">
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin pt-36 pb-16 sm:pb-20 md:pb-24">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="md:col-span-9 flex flex-col gap-6">
+            <div className="md:col-span-9 flex flex-col gap-5 sm:gap-6">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="font-label text-label-md uppercase text-champagne-gold">
                   {HOME_CONTENT.hero.eyebrow}
                 </span>
-                {HOME_CONTENT.hero.isPlaceholder && (
-                  <PlaceholderBadge label="Placeholder Visual" tone="dark" />
-                )}
               </div>
               <h1
                 data-component-id="typography-display"
                 data-component-type="typography"
                 data-component-variant="display"
-                className="font-display text-display-xl-mobile md:text-display-xl text-warm-ivory text-balance max-w-3xl"
+                className="font-display text-[clamp(2rem,5.2vw,4rem)] leading-[1.12] tracking-[-0.015em] text-warm-ivory text-balance max-w-3xl"
               >
                 {HOME_CONTENT.hero.headline}
               </h1>
-              <p className="font-body text-body-lg text-warm-ivory max-w-xl text-pretty">
+              <p className="font-body text-[clamp(1rem,1.6vw,1.125rem)] leading-[1.6] text-warm-ivory/95 max-w-xl text-pretty">
                 {HOME_CONTENT.hero.subheadline}
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -59,7 +49,7 @@ export default function HomePage() {
                   data-component-id="button-primary"
                   data-component-type="button"
                   data-component-variant="primary"
-                  className="shrink-0 inline-flex items-center justify-center bg-champagne-gold text-on-accent px-8 py-4 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ivory"
+                  className="shrink-0 inline-flex items-center justify-center min-h-[48px] bg-champagne-gold text-on-accent px-7 sm:px-8 py-3.5 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ivory"
                 >
                   <span className="font-label text-label-lg uppercase">
                     {HOME_CONTENT.hero.primaryCta.label}
@@ -70,7 +60,7 @@ export default function HomePage() {
                   data-component-id="button-secondary-dark"
                   data-component-type="button"
                   data-component-variant="secondary"
-                  className="shrink-0 inline-flex items-center justify-center border border-warm-ivory text-warm-ivory bg-transparent px-8 py-4 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-warm-ivory hover:text-matte-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
+                  className="shrink-0 inline-flex items-center justify-center min-h-[48px] border border-warm-ivory text-warm-ivory bg-matte-black/30 px-7 sm:px-8 py-3.5 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-warm-ivory hover:text-matte-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
                 >
                   <span className="font-label text-label-lg uppercase">
                     {HOME_CONTENT.hero.secondaryCta.label}
@@ -83,7 +73,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. STUDIO INTRODUCTION: Asymmetric layout with generous whitespace */}
-      <section id="about" className="bg-warm-ivory py-section-md md:py-section-lg">
+      <section id="about" className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-3 flex flex-col gap-4">
@@ -99,8 +89,8 @@ export default function HomePage() {
               </span>
             </div>
 
-            <div className="md:col-span-8 md:col-start-5 flex flex-col gap-8">
-              <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            <div className="md:col-span-8 md:col-start-5 flex flex-col gap-6 sm:gap-8">
+              <h2 className="font-display text-[clamp(1.625rem,3.6vw,3rem)] leading-[1.2] text-on-surface text-balance">
                 {HOME_CONTENT.studioIntro.headline}
               </h2>
               <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
@@ -112,7 +102,7 @@ export default function HomePage() {
                   data-component-id="button-with-icon"
                   data-component-type="button"
                   data-component-variant="with-icon"
-                  className="group inline-flex items-center gap-3 text-on-surface border-b border-champagne-gold pb-1 transition-colors duration-state-change ease-state-change hover:text-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-antique-gold"
+                  className="group inline-flex items-center gap-3 min-h-[44px] text-on-surface border-b border-champagne-gold pb-1 transition-colors duration-state-change ease-state-change hover:text-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-antique-gold"
                 >
                   <span className="font-label text-label-lg uppercase">
                     {HOME_CONTENT.studioIntro.ctaLabel}
@@ -128,15 +118,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. EXPERTISE: Four service cards in a row */}
-      <section id="services" className="bg-sand-linen py-section-md md:py-section-lg">
+      {/* 4. EXPERTISE: Four service cards */}
+      <section id="services" className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12 md:gap-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end">
             <div className="md:col-span-6 flex flex-col gap-3">
               <span className="font-label text-label-md uppercase text-on-surface">
                 {HOME_CONTENT.expertiseSection.eyebrow}
               </span>
-              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              <h2 className="font-headline text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.25] text-on-surface text-balance">
                 {HOME_CONTENT.expertiseSection.title}
               </h2>
             </div>
@@ -147,7 +137,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 items-stretch">
             {EXPERTISE_DISCIPLINES.map((discipline) => (
               <Link
                 key={discipline.slug}
@@ -181,21 +171,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. SELECTED WORK: Asymmetric project grid with large image cards */}
-      <section id="projects" className="bg-warm-ivory py-section-md md:py-section-lg">
+      {/* 5. SELECTED WORK: Sample project grid */}
+      <section id="projects" className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12 md:gap-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-outline-variant pb-8">
             <div className="flex flex-col gap-3">
               <span className="font-label text-label-md uppercase text-on-surface-variant">
                 {HOME_CONTENT.selectedWorkSection.eyebrow}
               </span>
-              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              <h2 className="font-headline text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.25] text-on-surface">
                 {HOME_CONTENT.selectedWorkSection.title}
               </h2>
             </div>
             <Link
               href={HOME_CONTENT.selectedWorkSection.ctaHref}
-              className="group inline-flex self-start sm:self-auto items-center gap-3 text-on-surface border-b border-champagne-gold pb-1 transition-colors duration-state-change hover:text-on-surface-variant"
+              className="group inline-flex self-start sm:self-auto items-center gap-3 min-h-[44px] text-on-surface border-b border-champagne-gold pb-1 transition-colors duration-state-change hover:text-on-surface-variant"
             >
               <span className="font-label text-label-lg uppercase">
                 {HOME_CONTENT.selectedWorkSection.ctaLabel}
@@ -230,24 +220,25 @@ export default function HomePage() {
                       <Image
                         src={project.coverImage}
                         alt={project.coverImageAlt}
-                        fill
+                        width={isWide ? 1600 : 1200}
+                        height={isWide ? 1000 : 900}
+                        loading="lazy"
                         sizes={
                           isWide
                             ? "(max-width: 768px) 100vw, 58vw"
                             : "(max-width: 768px) 100vw, 42vw"
                         }
-                        className="object-cover transition-transform duration-hover-reveal ease-hover-reveal group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-hover-reveal ease-hover-reveal group-hover:scale-105"
                       />
-                      <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                        <PlaceholderBadge label={project.status} tone="dark" />
-                        {project.isPlaceholder && (
-                          <PlaceholderBadge label="Placeholder" tone="dark" />
-                        )}
-                      </div>
+                      {project.isPlaceholder && (
+                        <div className="absolute top-3 left-3">
+                          <PlaceholderBadge label="SAMPLE PROJECT" tone="dark" />
+                        </div>
+                      )}
                     </div>
                     <header className="flex flex-col gap-1">
                       <p className="font-label text-label-md uppercase text-on-surface-variant">
-                        {project.category}
+                        {project.category} · {project.status}
                       </p>
                       <h3 className="font-headline text-headline-md text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change">
                         {project.title}
@@ -261,21 +252,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. PROCESS: Horizontal layout showing four stages */}
-      <section id="process" className="bg-sand-linen py-section-md md:py-section-lg">
+      {/* 6. PROCESS: Four stages */}
+      <section id="process" className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12 md:gap-16">
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="font-label text-label-md uppercase text-on-surface">
               {HOME_CONTENT.processSection.eyebrow}
             </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            <h2 className="font-headline text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.25] text-on-surface">
               {HOME_CONTENT.processSection.title}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
             {HOME_CONTENT.processSection.stages.map((stage) => (
-              <div key={stage.number} className="flex flex-col gap-6">
+              <div key={stage.number} className="flex flex-col gap-5">
                 <div
                   data-component-id="divider-numbered-step"
                   data-component-type="divider"
@@ -298,15 +289,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. TEAM: Calm grid of team portraits */}
-      <section id="team" className="bg-warm-ivory py-section-md md:py-section-lg">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12 md:gap-16">
+      {/* 7. TEAM: Single clean block until approved profiles are provided */}
+      <section id="team" className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-10 md:gap-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end">
             <div className="md:col-span-6 flex flex-col gap-3">
               <span className="font-label text-label-md uppercase text-on-surface-variant">
                 {HOME_CONTENT.teamSection.eyebrow}
               </span>
-              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              <h2 className="font-headline text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.25] text-on-surface">
                 {HOME_CONTENT.teamSection.title}
               </h2>
             </div>
@@ -317,7 +308,7 @@ export default function HomePage() {
               <div>
                 <Link
                   href={HOME_CONTENT.teamSection.ctaHref}
-                  className="group inline-flex items-center gap-2 border-b border-champagne-gold pb-1 font-label text-label-md uppercase text-on-surface hover:text-on-surface-variant"
+                  className="group inline-flex items-center gap-2 min-h-[44px] border-b border-champagne-gold pb-1 font-label text-label-md uppercase text-on-surface hover:text-on-surface-variant"
                 >
                   {HOME_CONTENT.teamSection.ctaLabel}
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -326,52 +317,54 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
-            {TEAM_MEMBERS.map((member) => (
-              <article
-                key={member.id}
-                data-component-id="card-elevated"
-                data-component-type="card"
-                data-component-variant="elevated"
-                className="flex flex-col gap-4 bg-transparent"
-              >
-                <div className="relative aspect-[3/4] w-full bg-surface-container-low border border-outline-variant flex items-center justify-center overflow-hidden">
-                  {member.portraitImage ? (
-                    <Image
-                      src={member.portraitImage}
-                      alt={member.portraitAlt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="flex flex-col items-center gap-2 px-4 text-center">
-                      <span className="font-label text-label-md uppercase text-on-surface">
-                        Portrait
-                      </span>
-                      {member.isPlaceholder && <PlaceholderBadge label="Placeholder" />}
-                    </div>
-                  )}
-                </div>
-                <header className="flex flex-col gap-1">
-                  <h3 className="font-headline text-headline-sm text-on-surface">{member.name}</h3>
-                  <p className="font-label text-label-md uppercase text-on-surface-variant">
-                    {member.role}
-                  </p>
-                </header>
-                <div>
-                  <p className="font-body text-body-sm text-on-surface-variant text-pretty">
-                    {member.bio}
-                  </p>
-                </div>
-              </article>
-            ))}
+          <div className="bg-sand-linen border-t-2 border-champagne-gold p-8 md:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="flex flex-col gap-2 max-w-2xl">
+              <div className="flex items-center gap-3">
+                <h3 className="font-headline text-headline-md text-on-surface">
+                  {TEAM_CONTENT.comingSoonTitle}
+                </h3>
+                <PlaceholderBadge label="Placeholder" />
+              </div>
+              <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                {TEAM_CONTENT.comingSoonDescription}
+              </p>
+            </div>
+            <Link
+              href={HOME_CONTENT.teamSection.ctaHref}
+              className="shrink-0 inline-flex items-center justify-center min-h-[44px] border border-matte-black px-6 py-3 font-label text-label-md uppercase text-on-surface transition-colors hover:bg-matte-black hover:text-warm-ivory"
+            >
+              {HOME_CONTENT.teamSection.ctaLabel}
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* 8. CALL TO ACTION: Full-width sand-beige band */}
-      <CtaBand />
+      {/* 8. INQUIRY: Full enquiry section with id="inquiry" */}
+      <section
+        id="inquiry"
+        className="bg-sand-beige py-section-sm sm:py-section-md md:py-section-lg scroll-mt-20"
+      >
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-4 flex flex-col gap-4">
+              <div className="w-12 border-t-2 border-champagne-gold" />
+              <span className="font-label text-label-md uppercase text-on-surface">
+                {HOME_CONTENT.inquirySection.eyebrow}
+              </span>
+              <h2 className="font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.15] text-on-surface">
+                {HOME_CONTENT.inquirySection.title}
+              </h2>
+              <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                {HOME_CONTENT.inquirySection.subtitle}
+              </p>
+            </div>
+
+            <div className="lg:col-span-8">
+              <EnquiryForm />
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

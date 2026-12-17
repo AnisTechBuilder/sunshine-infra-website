@@ -24,7 +24,7 @@ export function ServiceDisciplineView({ discipline }: ServiceDisciplineViewProps
   return (
     <main className="pt-20">
       {/* Intro Header */}
-      <section className="bg-warm-ivory py-section-md md:py-section-lg border-b border-outline-variant">
+      <section className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg border-b border-outline-variant">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 flex flex-col gap-6">
@@ -34,7 +34,7 @@ export function ServiceDisciplineView({ discipline }: ServiceDisciplineViewProps
                 </span>
                 {discipline.isPlaceholder && <PlaceholderBadge label="Placeholder Visuals" />}
               </div>
-              <h1 className="font-display text-display-xl-mobile md:text-display-lg text-on-surface text-balance">
+              <h1 className="font-display text-[clamp(1.875rem,4vw,3rem)] leading-[1.18] text-on-surface text-balance">
                 {discipline.heroTitle}
               </h1>
               <p className="font-body text-body-lg text-on-surface-variant text-pretty">
@@ -43,13 +43,13 @@ export function ServiceDisciplineView({ discipline }: ServiceDisciplineViewProps
               <div className="flex flex-wrap gap-4 pt-2">
                 <Link
                   href={`/contact?service=${encodeURIComponent(discipline.title)}#enquiry`}
-                  className="inline-flex items-center justify-center bg-champagne-gold text-on-accent px-7 py-4 font-label text-label-lg uppercase transition-colors duration-state-change hover:bg-antique-gold"
+                  className="inline-flex items-center justify-center min-h-[48px] bg-champagne-gold text-on-accent px-7 py-3.5 font-label text-label-lg uppercase transition-colors duration-state-change hover:bg-antique-gold"
                 >
                   Enquire About {discipline.title}
                 </Link>
                 <Link
                   href={`/projects?category=${encodeURIComponent(discipline.filterKey)}`}
-                  className="inline-flex items-center justify-center border border-matte-black text-on-surface px-7 py-4 font-label text-label-lg uppercase transition-colors duration-state-change hover:bg-matte-black hover:text-warm-ivory"
+                  className="inline-flex items-center justify-center min-h-[48px] border border-matte-black text-on-surface px-7 py-3.5 font-label text-label-lg uppercase transition-colors duration-state-change hover:bg-matte-black hover:text-warm-ivory"
                 >
                   View {discipline.filterKey} Work
                 </Link>
@@ -61,9 +61,11 @@ export function ServiceDisciplineView({ discipline }: ServiceDisciplineViewProps
                 <Image
                   src={discipline.image}
                   alt={discipline.imageAlt}
-                  fill
+                  width={1200}
+                  height={900}
+                  priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </div>
@@ -72,12 +74,12 @@ export function ServiceDisciplineView({ discipline }: ServiceDisciplineViewProps
       </section>
 
       {/* Approach & Scope */}
-      <section className="bg-sand-linen py-section-md md:py-section-lg">
+      <section className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-5 flex flex-col gap-5">
               <div className="w-12 border-t-2 border-champagne-gold" />
-              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              <h2 className="font-headline text-[clamp(1.5rem,3vw,2.25rem)] text-on-surface">
                 Studio approach
               </h2>
               {discipline.overview.map((paragraph, index) => (
@@ -124,22 +126,22 @@ export function ServiceDisciplineView({ discipline }: ServiceDisciplineViewProps
         </div>
       </section>
 
-      {/* Related Projects */}
+      {/* Related Sample Projects */}
       {relatedProjects.length > 0 && (
-        <section className="bg-warm-ivory py-section-md md:py-section-lg border-b border-outline-variant">
-          <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12">
+        <section className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg border-b border-outline-variant">
+          <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-10 md:gap-12">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outline-variant pb-6">
               <div className="flex flex-col gap-2">
                 <span className="font-label text-label-md uppercase text-on-surface-variant">
                   Portfolio
                 </span>
-                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                <h2 className="font-headline text-[clamp(1.5rem,3vw,2.25rem)] text-on-surface">
                   {discipline.title} commissions
                 </h2>
               </div>
               <Link
                 href="/projects"
-                className="group inline-flex items-center gap-2 border-b border-champagne-gold pb-1 font-label text-label-lg uppercase text-on-surface hover:text-on-surface-variant"
+                className="group inline-flex items-center gap-2 min-h-[44px] border-b border-champagne-gold pb-1 font-label text-label-lg uppercase text-on-surface hover:text-on-surface-variant"
               >
                 All projects
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -157,18 +159,21 @@ export function ServiceDisciplineView({ discipline }: ServiceDisciplineViewProps
                     <Image
                       src={project.coverImage}
                       alt={project.coverImageAlt}
-                      fill
+                      width={1600}
+                      height={1000}
+                      loading="lazy"
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-hover-reveal group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-hover-reveal group-hover:scale-105"
                     />
-                    <div className="absolute top-3 left-3 flex gap-2">
-                      <PlaceholderBadge label={project.status} tone="dark" />
-                      {project.isPlaceholder && <PlaceholderBadge label="Placeholder" tone="dark" />}
-                    </div>
+                    {project.isPlaceholder && (
+                      <div className="absolute top-3 left-3">
+                        <PlaceholderBadge label="SAMPLE PROJECT" tone="dark" />
+                      </div>
+                    )}
                   </div>
                   <div className="flex flex-col gap-1">
                     <span className="font-label text-label-md uppercase text-on-surface-variant">
-                      {project.category}
+                      {project.category} · {project.status}
                     </span>
                     <h3 className="font-headline text-headline-md text-on-surface group-hover:text-antique-gold transition-colors">
                       {project.title}
@@ -187,7 +192,7 @@ export function ServiceDisciplineView({ discipline }: ServiceDisciplineViewProps
           <span className="font-label text-label-md uppercase text-on-surface-variant">
             Other Disciplines
           </span>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {otherDisciplines.map((item) => (
               <Link
                 key={item.slug}
@@ -202,7 +207,7 @@ export function ServiceDisciplineView({ discipline }: ServiceDisciplineViewProps
                     {item.title}
                   </h3>
                 </div>
-                <span className="inline-flex items-center gap-2 font-label text-label-sm uppercase text-on-surface group-hover:text-antique-gold">
+                <span className="inline-flex items-center gap-2 min-h-[36px] font-label text-label-sm uppercase text-on-surface group-hover:text-antique-gold">
                   Explore discipline <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </Link>

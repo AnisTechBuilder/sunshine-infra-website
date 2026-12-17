@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { HEADER_NAV_LINKS, SITE_META } from "@content/site-content";
+import { ENABLE_PORTAL, HEADER_NAV_LINKS, SITE_META } from "@content/site-content";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 
 export function SiteHeader() {
@@ -12,6 +12,10 @@ export function SiteHeader() {
   const isHomePage = pathname === "/";
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const openButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     function handleScroll() {
@@ -25,6 +29,46 @@ export function SiteHeader() {
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
+
+  // Focus trap, Escape key, and body scroll lock for full-screen mobile menu
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        openButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key === "Tab" && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   const useTransparentHeroHeader = isHomePage && !isScrolled && !mobileMenuOpen;
 
@@ -41,9 +85,9 @@ export function SiteHeader() {
         {/* Wordmark */}
         <Link
           href="/"
-          className="flex flex-col shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold"
+          className="flex flex-col shrink-0 min-h-[44px] justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold"
         >
-          <span className="font-headline text-headline-sm tracking-wide uppercase">
+          <span className="font-headline text-[clamp(1.125rem,2vw,1.375rem)] tracking-wide uppercase">
             {SITE_META.brandName}
           </span>
         </Link>
@@ -71,39 +115,68 @@ export function SiteHeader() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-4 md:gap-6 shrink-0">
-          <Link
-            href="/portal"
-            className="hidden sm:inline-block font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold shrink-0"
-          >
-            Portal Login
-          </Link>
+          {ENABLE_PORTAL && (
+            <Link
+              href="/portal"
+              className="hidden sm:inline-block font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold shrink-0"
+            >
+              Portal Login
+            </Link>
+          )}
           <EnquiryCtaLink
-            href="/contact#enquiry"
+            href="/#inquiry"
             data-component-id="button-primary-gold"
             data-component-type="button"
             data-component-variant="primary"
-            className="hidden md:inline-flex shrink-0 items-center justify-center bg-champagne-gold text-on-accent px-5 py-3 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
+            className="hidden md:inline-flex shrink-0 items-center justify-center min-h-[44px] bg-champagne-gold text-on-accent px-5 py-3 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
           >
             <span className="font-label text-label-sm uppercase">Start a Project</span>
           </EnquiryCtaLink>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Open Button */}
           <button
+            ref={openButtonRef}
             type="button"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-current/30 transition-colors duration-state-change hover:border-champagne-gold hover:text-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
+            aria-controls="mobile-navigation-panel"
+            onClick={() => setMobileMenuOpen(true)}
+            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] border border-current/35 transition-colors duration-state-change hover:border-champagne-gold hover:text-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <Menu className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {/* Mobile / Tablet Drawer */}
+      {/* Full-Screen Mobile / Tablet Navigation Panel */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-warm-ivory text-on-surface border-t border-outline-variant px-page-margin-mobile md:px-page-margin py-8">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-5">
+        <div
+          id="mobile-navigation-panel"
+          ref={drawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="lg:hidden fixed inset-0 z-50 bg-warm-ivory text-on-surface flex flex-col justify-between px-page-margin-mobile py-6 overflow-y-auto"
+        >
+          <div className="flex items-center justify-between border-b border-outline-variant pb-4">
+            <span className="font-headline text-headline-sm uppercase tracking-wide">
+              {SITE_META.brandName}
+            </span>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              aria-label="Close navigation menu"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openButtonRef.current?.focus();
+              }}
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] border border-matte-black/30 text-on-surface hover:border-champagne-gold hover:text-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
+            >
+              <X className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <nav aria-label="Full-screen mobile navigation" className="flex flex-col gap-2 py-8">
             {HEADER_NAV_LINKS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -113,8 +186,9 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`font-label text-label-lg uppercase py-1 border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold ${
-                    isActive ? "text-champagne-gold" : "text-on-surface"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center min-h-[48px] font-label text-label-lg uppercase border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold ${
+                    isActive ? "text-antique-gold" : "text-on-surface"
                   }`}
                 >
                   {item.label}
@@ -123,30 +197,38 @@ export function SiteHeader() {
             })}
             <Link
               href="/team"
-              className={`font-label text-label-lg uppercase py-1 border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold ${
-                pathname === "/team" ? "text-champagne-gold" : "text-on-surface"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center min-h-[48px] font-label text-label-lg uppercase border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold ${
+                pathname === "/team" ? "text-antique-gold" : "text-on-surface"
               }`}
             >
               Our Team
             </Link>
-            <Link
-              href="/portal"
-              className={`font-label text-label-lg uppercase py-1 border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold ${
-                pathname === "/portal" ? "text-champagne-gold" : "text-on-surface"
-              }`}
-            >
-              Portal Login
-            </Link>
-            <div className="pt-2">
-              <EnquiryCtaLink
-                href="/contact#enquiry"
-                onAfterNavigate={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center bg-champagne-gold text-on-accent px-6 py-4 rounded-none uppercase transition-colors duration-state-change hover:bg-antique-gold"
+            {ENABLE_PORTAL && (
+              <Link
+                href="/portal"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center min-h-[48px] font-label text-label-lg uppercase border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold ${
+                  pathname === "/portal" ? "text-antique-gold" : "text-on-surface"
+                }`}
               >
-                <span className="font-label text-label-lg uppercase">Start a Project</span>
-              </EnquiryCtaLink>
-            </div>
+                Portal Login
+              </Link>
+            )}
           </nav>
+
+          <div className="pt-4 pb-4 flex flex-col gap-3">
+            <EnquiryCtaLink
+              href="/#inquiry"
+              onAfterNavigate={() => setMobileMenuOpen(false)}
+              className="w-full inline-flex items-center justify-center min-h-[48px] bg-champagne-gold text-on-accent px-6 py-3.5 rounded-none uppercase transition-colors duration-state-change hover:bg-antique-gold"
+            >
+              <span className="font-label text-label-lg uppercase">Start a Project</span>
+            </EnquiryCtaLink>
+            <p className="font-body text-body-sm text-on-surface-variant text-center">
+              {SITE_META.studioSubtitle}
+            </p>
+          </div>
         </div>
       )}
     </header>
