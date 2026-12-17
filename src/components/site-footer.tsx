@@ -14,9 +14,9 @@ export function SiteFooter() {
   return (
     <footer className="bg-matte-black text-warm-ivory pt-20 pb-20 sm:pb-12">
       <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12 md:gap-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
-          <div className="sm:col-span-2 lg:col-span-4 flex flex-col gap-4">
+          <div className="lg:col-span-4 flex flex-col gap-4">
             <div className="w-10 border-t border-champagne-gold" />
             <p className="font-headline text-headline-md text-warm-ivory">{SITE_META.brandName}</p>
             <p className="font-label text-label-md uppercase text-champagne-gold">
@@ -32,12 +32,12 @@ export function SiteFooter() {
             <span className="font-label text-label-md uppercase text-champagne-gold">
               Navigation
             </span>
-            <ul className="flex flex-col gap-1.5">
+            <ul className="flex flex-col gap-1">
               {FOOTER_NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex items-center min-h-[36px] font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change"
+                    className="inline-flex items-center min-h-[44px] font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change"
                   >
                     {item.label}
                   </Link>
@@ -49,12 +49,12 @@ export function SiteFooter() {
           {/* Legal Column */}
           <div className="lg:col-span-2 flex flex-col gap-4">
             <span className="font-label text-label-md uppercase text-champagne-gold">Legal</span>
-            <ul className="flex flex-col gap-1.5">
+            <ul className="flex flex-col gap-1">
               {LEGAL_NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex items-center min-h-[36px] font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change"
+                    className="inline-flex items-center min-h-[44px] font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change"
                   >
                     {item.label}
                   </Link>
@@ -64,30 +64,36 @@ export function SiteFooter() {
           </div>
 
           {/* Contact & Social Column */}
-          <div className="sm:col-span-2 lg:col-span-4 flex flex-col gap-6">
-            <div className="flex flex-col gap-3">
+          <div className="lg:col-span-4 flex flex-col gap-6">
+            <div className="flex flex-col gap-2">
               <span className="font-label text-label-md uppercase text-champagne-gold">
                 Contact
               </span>
               <a
-                href={CONTACT_INFO.emailHref}
-                className="font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors break-all"
+                href={CONTACT_INFO.phoneHref}
+                className="inline-flex items-center min-h-[44px] font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors tabular-nums"
               >
-                {CONTACT_INFO.email}
+                Phone: {CONTACT_INFO.phone}
               </a>
               <a
                 href={CONTACT_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-body text-body-sm text-on-dark-muted hover:text-champagne-gold transition-colors tabular-nums"
+                className="inline-flex items-center min-h-[44px] font-body text-body-sm text-on-dark-muted hover:text-champagne-gold transition-colors tabular-nums"
               >
-                WhatsApp / Phone: {CONTACT_INFO.phone}
+                WhatsApp: {CONTACT_INFO.whatsappDisplay}
               </a>
-              <p className="font-body text-body-sm text-on-dark-muted text-pretty">
-                {CONTACT_INFO.addressLine1}
-                <br />
-                {CONTACT_INFO.addressLine2}
-              </p>
+              <a
+                href={CONTACT_INFO.emailHref}
+                className="inline-flex items-center min-h-[44px] font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors break-all"
+              >
+                {CONTACT_INFO.email}
+              </a>
+              <address className="not-italic font-body text-body-sm text-on-dark-muted text-pretty pt-1 flex flex-col gap-0.5">
+                <span>{CONTACT_INFO.addressLine1}</span>
+                <span>{CONTACT_INFO.addressLine2}</span>
+                <span>{CONTACT_INFO.pinCodePlaceholder}</span>
+              </address>
             </div>
 
             <div className="flex flex-col gap-3">

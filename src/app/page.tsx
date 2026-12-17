@@ -11,6 +11,7 @@ import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { HeroWalkthroughVideo } from "@/components/hero-walkthrough-video";
 import { PlaceholderBadge } from "@/components/placeholder-badge";
+import { StudioContactCard } from "@/components/studio-contact-card";
 
 export default function HomePage() {
   const featuredProjects = PROJECTS.filter((project) => project.featuredOnHome).slice(0, 4);
@@ -342,21 +343,25 @@ export default function HomePage() {
       {/* 8. INQUIRY: Full enquiry section with id="inquiry" */}
       <section
         id="inquiry"
-        className="bg-sand-beige py-section-sm sm:py-section-md md:py-section-lg scroll-mt-20"
+        className="bg-sand-beige py-section-sm sm:py-section-md md:py-section-lg pb-24 sm:pb-section-lg scroll-mt-20"
       >
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div className="lg:col-span-4 flex flex-col gap-4">
-              <div className="w-12 border-t-2 border-champagne-gold" />
-              <span className="font-label text-label-md uppercase text-on-surface">
-                {HOME_CONTENT.inquirySection.eyebrow}
-              </span>
-              <h2 className="font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.15] text-on-surface">
-                {HOME_CONTENT.inquirySection.title}
-              </h2>
-              <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                {HOME_CONTENT.inquirySection.subtitle}
-              </p>
+            <div className="lg:col-span-4 flex flex-col gap-6">
+              <div className="flex flex-col gap-4">
+                <div className="w-12 border-t-2 border-champagne-gold" />
+                <span className="font-label text-label-md uppercase text-on-surface">
+                  {HOME_CONTENT.inquirySection.eyebrow}
+                </span>
+                <h2 className="font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.15] text-on-surface">
+                  {HOME_CONTENT.inquirySection.title}
+                </h2>
+                <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                  {HOME_CONTENT.inquirySection.subtitle}
+                </p>
+              </div>
+
+              <StudioContactCard variant="ivory" />
             </div>
 
             <div className="lg:col-span-8">

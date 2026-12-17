@@ -124,23 +124,38 @@ export const LEGAL_NAV_LINKS: NavLinkItem[] = [
   { label: "Accessibility", href: "/accessibility" },
 ];
 
-const STUDIO_PHONE_DISPLAY = "+91 88056 37613";
+// CONFIRM with owner which number is the main phone and which is WhatsApp.
+const STUDIO_PHONE_DISPLAY = "+91 880 663 7613";
+const STUDIO_PHONE_HREF = "tel:+918806637613";
+// CONFIRM with owner which number is the main phone and which is WhatsApp.
+const STUDIO_WHATSAPP_DISPLAY = "+91 880 563 7613";
 const STUDIO_WHATSAPP_URL = "https://wa.me/918805637613";
-const STUDIO_EMAIL = "Sunshineinfra10@gmail.com";
+const STUDIO_EMAIL = "sunshineinfra10@gmail.com";
+const STUDIO_ADDRESS_LINE_1 = "100ft Road, near Chetna Petrol Pump";
+const STUDIO_ADDRESS_LINE_2 = "Mane Chowk, Sangli, Maharashtra, India";
+const STUDIO_FULL_ADDRESS = `${STUDIO_ADDRESS_LINE_1}, ${STUDIO_ADDRESS_LINE_2}`;
 
 export const CONTACT_INFO = {
   isPlaceholder: true,
   email: STUDIO_EMAIL,
   emailHref: `mailto:${STUDIO_EMAIL}`,
   phone: STUDIO_PHONE_DISPLAY,
+  phoneHref: STUDIO_PHONE_HREF,
   phoneHint: "+91 XXXXX XXXXX",
-  whatsappDisplay: STUDIO_PHONE_DISPLAY,
+  whatsappDisplay: STUDIO_WHATSAPP_DISPLAY,
   whatsappUrl: STUDIO_WHATSAPP_URL,
-  addressLine1: "Office Address — PLACEHOLDER",
-  addressLine2: "India (Owner to confirm address)",
+  addressLine1: STUDIO_ADDRESS_LINE_1,
+  addressLine2: STUDIO_ADDRESS_LINE_2,
+  pinCodePlaceholder: "PIN Code: PLACEHOLDER (owner to confirm)",
+  addressLocality: "Sangli",
+  addressRegion: "Maharashtra",
+  addressCountry: "IN",
+  fullAddressSingleLine: STUDIO_FULL_ADDRESS,
+  directionsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    STUDIO_FULL_ADDRESS
+  )}`,
   officeHours: "Office hours — PLACEHOLDER (owner to confirm)",
-  mapPlaceholderNote:
-    "MAP PLACEHOLDER — An interactive studio location map will be embedded here once the office address is confirmed.",
+  mapPlaceholderNote: "Map appears here once the address is confirmed.",
   socialLinks: [
     { label: "Instagram (Placeholder)", href: "/contact#social-placeholder", platform: "instagram" as const },
     { label: "LinkedIn (Placeholder)", href: "/contact#social-placeholder", platform: "linkedin" as const },
@@ -234,7 +249,8 @@ export const HOME_CONTENT = {
     videoDesktop: "/videos/hero-walkthrough.mp4",
     videoMobile: "/videos/hero-walkthrough-mobile.mp4",
     image: "/images/hero-poster.jpg",
-    imageAlt: "Bright modern architectural interior foyer and courtyard living space (Placeholder visual)",
+    imageAlt: "Bright modern architectural interior foyer and courtyard living space",
+    photoCredit: "Placeholder studio architectural render — SUNSHINE INFRA – Saad Nadaf Architects",
     isPlaceholder: true,
   },
   studioIntro: {

@@ -17,8 +17,10 @@ export function StructuredData() {
     sameAs: [CONTACT_INFO.whatsappUrl],
     address: {
       "@type": "PostalAddress",
-      streetAddress: CONTACT_INFO.addressLine1,
-      addressCountry: "IN",
+      streetAddress: CONTACT_INFO.fullAddressSingleLine,
+      addressLocality: CONTACT_INFO.addressLocality,
+      addressRegion: CONTACT_INFO.addressRegion,
+      addressCountry: CONTACT_INFO.addressCountry,
     },
     areaServed: "IN",
   };

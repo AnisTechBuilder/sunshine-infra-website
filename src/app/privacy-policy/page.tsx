@@ -55,11 +55,28 @@ export default function PrivacyPolicyPage() {
                   </a>
                 </p>
                 <p>
-                  <strong>Phone / WhatsApp:</strong> {CONTACT_INFO.phone}
+                  <strong>Main Phone:</strong>{" "}
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    className="underline decoration-champagne-gold underline-offset-4 hover:text-antique-gold"
+                  >
+                    {CONTACT_INFO.phone}
+                  </a>
+                </p>
+                <p>
+                  <strong>WhatsApp:</strong>{" "}
+                  <a
+                    href={CONTACT_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-champagne-gold underline-offset-4 hover:text-antique-gold"
+                  >
+                    {CONTACT_INFO.whatsappDisplay}
+                  </a>
                 </p>
                 <p>
                   <strong>Office Address:</strong> {CONTACT_INFO.addressLine1},{" "}
-                  {CONTACT_INFO.addressLine2}
+                  {CONTACT_INFO.addressLine2} ({CONTACT_INFO.pinCodePlaceholder})
                 </p>
               </div>
             </article>
