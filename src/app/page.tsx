@@ -357,7 +357,11 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <StudioContactCard variant="ivory" />
+              <StudioContactCard
+                variant="ivory"
+                showOfficeHours
+                showDirectionsButton
+              />
             </div>
 
             <div className="lg:col-span-8">
