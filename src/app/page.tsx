@@ -18,56 +18,52 @@ export default function HomePage() {
 
   return (
     <main>
-      {/* 2. HERO: Full-bleed walkthrough video with poster fallback */}
+      {/* 2. HERO: Full-bleed sharp walkthrough video, localized text scrim only behind copy */}
       <section
         id="hero"
         className="relative min-h-[620px] sm:min-h-[720px] md:min-h-[820px] flex items-end bg-matte-black overflow-hidden"
       >
         <HeroWalkthroughVideo />
 
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin pt-36 pb-16 sm:pb-20 md:pb-24">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="md:col-span-9 flex flex-col gap-5 sm:gap-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-label text-label-md uppercase text-champagne-gold">
-                  {HOME_CONTENT.hero.eyebrow}
-                </span>
-              </div>
-              <h1
-                data-component-id="typography-display"
-                data-component-type="typography"
-                data-component-variant="display"
-                className="font-display text-[clamp(2rem,5.2vw,4rem)] leading-[1.12] tracking-[-0.015em] text-warm-ivory text-balance max-w-3xl"
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin pt-36 pb-10 sm:pb-14 md:pb-16 flex justify-center md:justify-start">
+          <div className="w-full max-w-2xl bg-gradient-to-t from-matte-black/85 via-matte-black/70 to-matte-black/35 px-6 py-7 sm:px-8 sm:py-9 flex flex-col items-center text-center md:items-start md:text-left gap-4 sm:gap-5">
+            <span className="font-label text-label-md uppercase text-champagne-gold drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+              {HOME_CONTENT.hero.eyebrow}
+            </span>
+            <h1
+              data-component-id="typography-display"
+              data-component-type="typography"
+              data-component-variant="display"
+              className="font-display text-[clamp(2rem,5.2vw,4rem)] leading-[1.12] tracking-[-0.015em] text-warm-ivory text-balance drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+            >
+              {HOME_CONTENT.hero.headline}
+            </h1>
+            <p className="font-body text-[clamp(1rem,1.6vw,1.125rem)] leading-[1.6] text-warm-ivory max-w-xl text-pretty drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
+              {HOME_CONTENT.hero.subheadline}
+            </p>
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+              <Link
+                href={HOME_CONTENT.hero.primaryCta.href}
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                className="shrink-0 inline-flex items-center justify-center min-h-[48px] bg-champagne-gold text-on-accent px-7 sm:px-8 py-3.5 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ivory"
               >
-                {HOME_CONTENT.hero.headline}
-              </h1>
-              <p className="font-body text-[clamp(1rem,1.6vw,1.125rem)] leading-[1.6] text-warm-ivory/95 max-w-xl text-pretty">
-                {HOME_CONTENT.hero.subheadline}
-              </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  href={HOME_CONTENT.hero.primaryCta.href}
-                  data-component-id="button-primary"
-                  data-component-type="button"
-                  data-component-variant="primary"
-                  className="shrink-0 inline-flex items-center justify-center min-h-[48px] bg-champagne-gold text-on-accent px-7 sm:px-8 py-3.5 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ivory"
-                >
-                  <span className="font-label text-label-lg uppercase">
-                    {HOME_CONTENT.hero.primaryCta.label}
-                  </span>
-                </Link>
-                <EnquiryCtaLink
-                  href={HOME_CONTENT.hero.secondaryCta.href}
-                  data-component-id="button-secondary-dark"
-                  data-component-type="button"
-                  data-component-variant="secondary"
-                  className="shrink-0 inline-flex items-center justify-center min-h-[48px] border border-warm-ivory text-warm-ivory bg-matte-black/30 px-7 sm:px-8 py-3.5 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-warm-ivory hover:text-matte-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
-                >
-                  <span className="font-label text-label-lg uppercase">
-                    {HOME_CONTENT.hero.secondaryCta.label}
-                  </span>
-                </EnquiryCtaLink>
-              </div>
+                <span className="font-label text-label-lg uppercase">
+                  {HOME_CONTENT.hero.primaryCta.label}
+                </span>
+              </Link>
+              <EnquiryCtaLink
+                href={HOME_CONTENT.hero.secondaryCta.href}
+                data-component-id="button-secondary-dark"
+                data-component-type="button"
+                data-component-variant="secondary"
+                className="shrink-0 inline-flex items-center justify-center min-h-[48px] border border-warm-ivory text-warm-ivory bg-matte-black/50 px-7 sm:px-8 py-3.5 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-warm-ivory hover:text-matte-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
+              >
+                <span className="font-label text-label-lg uppercase">
+                  {HOME_CONTENT.hero.secondaryCta.label}
+                </span>
+              </EnquiryCtaLink>
             </div>
           </div>
         </div>

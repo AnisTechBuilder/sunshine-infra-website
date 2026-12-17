@@ -130,7 +130,7 @@ export function SiteHeader() {
             data-component-variant="primary"
             className="hidden md:inline-flex shrink-0 items-center justify-center min-h-[44px] bg-champagne-gold text-on-accent px-5 py-3 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
           >
-            <span className="font-label text-label-sm uppercase">Start a Project</span>
+            <span className="font-label text-label-sm uppercase">Inquiry</span>
           </EnquiryCtaLink>
 
           {/* Mobile Menu Open Button */}
@@ -223,7 +223,7 @@ export function SiteHeader() {
               onAfterNavigate={() => setMobileMenuOpen(false)}
               className="w-full inline-flex items-center justify-center min-h-[48px] bg-champagne-gold text-on-accent px-6 py-3.5 rounded-none uppercase transition-colors duration-state-change hover:bg-antique-gold"
             >
-              <span className="font-label text-label-lg uppercase">Start a Project</span>
+              <span className="font-label text-label-lg uppercase">Inquiry</span>
             </EnquiryCtaLink>
             <p className="font-body text-body-sm text-on-surface-variant text-center">
               {SITE_META.studioSubtitle}

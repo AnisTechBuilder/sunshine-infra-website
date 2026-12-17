@@ -87,7 +87,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
               href="/#inquiry"
               className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-primary text-on-primary px-7 py-3 font-label text-label-md uppercase transition-colors hover:bg-antique-gold hover:text-on-accent"
             >
-              <span>Start an Inquiry</span>
+              <span>Inquiry</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </EnquiryCtaLink>
           </div>
