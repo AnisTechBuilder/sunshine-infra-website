@@ -167,7 +167,7 @@ export function ServiceDisciplineView({ discipline }: ServiceDisciplineViewProps
                     />
                     {project.isPlaceholder && (
                       <div className="absolute top-3 left-3">
-                        <PlaceholderBadge label="SAMPLE PROJECT" tone="dark" />
+                        <PlaceholderBadge label="SAMPLE" tone="dark" />
                       </div>
                     )}
                   </div>

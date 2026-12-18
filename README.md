@@ -1,24 +1,30 @@
 # SUNSHINE INFRA – Saad Nadaf Architects
 
-Phase 1 public corporate website and server-side enquiry capture built with **Next.js (App Router, TypeScript)**, **Tailwind CSS**, and **Supabase** (`PostgreSQL` + RLS migrations).
+Corporate website and authenticated studio management portal built with **Next.js (App Router, TypeScript)**, **Tailwind CSS**, and **Supabase** (`PostgreSQL`, `Auth` + TOTP MFA, private `Storage`, and Row Level Security).
 
-## What Is Included in Phase 1
-- **Public Editorial Website** matching the warm ivory (`#F4F0E8`), sand beige (`#DED2C0` / `#E7DECE`), matte black (`#242321`), and champagne gold (`#B99A64` / `#A88650`) design system:
-  - Home (`/`) with the 9-section editorial order from the blueprint and Google Stitch design
-  - About Us (`/about`)
-  - Services overview (`/services`) and discipline pages (`/services/residential`, `/services/commercial`, `/services/interior-design`, `/services/civil-construction`, plus redirects from `/residential`, `/commercial`, `/interior-design`, `/civil-construction`)
-  - Filterable Portfolio (`/projects`) with `All`, `Residential`, `Commercial`, `Interior`, and `Civil` filters and `Completed`, `Ongoing`, and `Concept` status tags
-  - Project Detail template (`/projects/[slug]`)
-  - Our Team (`/team`)
-  - Contact Us (`/contact`) with office details, WhatsApp placeholder button, and enquiry form
-  - Portal Login placeholder notice (`/portal` — authentication & portal modules are scheduled for Phase 2+)
-- **Enquiry Capture API (`POST /api/enquiries`)**:
-  - Shared client & server `zod` validation and text sanitization (`src/lib/enquiry-schema.ts`)
-  - Honeypot (`website`) + per-IP sliding-window rate limiting (`src/lib/rate-limit.ts`)
-  - Server-only Supabase admin client (`src/lib/supabase-server.ts`)
-  - Saves enquiry FIRST to `public.enquiries`, then inserts 3 `Pending` rows (`dashboard`, `email`, `whatsapp`) into `public.enquiry_notifications`
-- **Supabase SQL Migration**:
-  - `supabase/migrations/20261217000001_phase1_enquiries_and_profiles.sql`
+## Features by Phase
+
+### Public Website & Enquiry Capture
+- **Pages**: Home (`/`, with hero walkthrough video & `#inquiry` section), About (`/about`), Services (`/services`, `/services/residential`, `/services/commercial`, `/services/interior-design`, `/services/civil-construction`), Portfolio (`/projects`, `/projects/[slug]` with category/status filters & ongoing progress bars), Our Team (`/team`), Contact (`/contact`), and Legal/Trust (`/privacy-policy`, `/terms`, `/cookies`, `/accessibility`).
+- **Enquiry Backend (`POST /api/enquiries`)**: Shared client & server `zod` validation (`+91` phone format), hidden honeypot, per-IP rate limiting, save-first to `public.enquiries`, and `Pending` rows in `public.enquiry_notifications`.
+
+### Phase A – Portal Auth, Dashboard & Project Management
+- **Protected Routes (`/portal`, `/portal/login`, `/portal/reset-password`, `/portal/projects`)**:
+  - Excluded from `/sitemap.xml`, blocked in `/robots.txt`, and marked `noindex, nofollow`.
+  - Controlled in public header/footer via `ENABLE_PORTAL` (hidden by default unless `NEXT_PUBLIC_ENABLE_PORTAL=true`).
+- **Authentication & Security**:
+  - Supabase Auth email/password with 12+ character strong password policy and secure password reset.
+  - TOTP MFA challenge/enrollment (required for `owner` role).
+  - Login rate limiting and 15-minute lockout after 5 failed attempts.
+  - 30-minute inactivity session timeout.
+  - Audit logging (`login`, `logout`, `failed_login`, `mfa_enrolled`, `mfa_verified`, `session_timeout`, `project_*`) to `public.audit_log` with user ID, timestamp, and IP address.
+- **Role-Based Access (`public.roles` & `public.profiles`)**:
+  - Roles: `owner`, `office_manager`, `architect`, `civil_engineer`, `site_supervisor`, `accountant`, `client`.
+  - Strict Row Level Security (RLS) on every table (`enquiries`, `enquiry_notifications`, `roles`, `profiles`, `audit_log`, `login_attempts`, `projects`, `project_images`, and `storage.objects`).
+- **Project CRUD & Private Photo Storage (`/portal/projects`)**:
+  - Create, edit, publish/unpublish, and delete projects (delete removes project photos from storage).
+  - Progress slider `0–100` (status `completed` automatically sets progress to `100%`).
+  - JPG/PNG/WebP uploads up to 10 MB compressed server-side to WebP via `sharp` into private bucket `project-photos`, served via signed URLs.
 
 ---
 
@@ -32,48 +38,34 @@ npm install
 ### 2. Configure Environment Variables
 Copy `.env.example` to `.env.local` and fill in your real values (never commit `.env.local`):
 
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` *(server-only)*
+- `NEXT_PUBLIC_SITE_URL`
+- `RESEND_API_KEY`, `EMAIL_FROM`, `ENQUIRY_NOTIFICATION_EMAIL` *(server-only, Phase B)*
+- `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_RECIPIENT`, `WHATSAPP_TEMPLATE_NAME` *(server-only, Phase B)*
+- `CRON_SECRET` *(server-only, Phase C)*
+- `ENABLE_PORTAL` *(optional public link toggle)*
+
+### 3. Apply Supabase Migrations
+Run both SQL migrations in order in your Supabase SQL Editor:
+1. `supabase/migrations/20261217000001_phase1_enquiries_and_profiles.sql`
+2. `supabase/migrations/20261218000001_phase_a_auth_projects_storage.sql`
+
+To create the first `owner` user:
+1. Create the user in **Supabase Auth → Users**.
+2. Insert a matching row in `public.profiles` (`user_id`, `display_name`, `email`, `role = 'owner'`, `active = true`).
+3. Sign in at `/portal/login` and complete TOTP MFA enrollment.
+
+### 4. Run Local Verification
 ```bash
-cp .env.example .env.local
-```
-
-| Variable | Scope | Purpose |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Public / Server | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public (Phase 2+) | Supabase anon key (reserved for Phase 2 portal login) |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Server-only** | Used in `/api/enquiries` to insert enquiries & pending notification rows |
-| `RESEND_API_KEY` | **Server-only** (Phase 4) | Transactional email provider key |
-| `EMAIL_FROM` | **Server-only** (Phase 4) | Verified sender email address |
-| `ADMIN_NOTIFICATION_EMAIL` | **Server-only** (Phase 4) | Recipient inbox for enquiry alerts |
-| `WHATSAPP_ACCESS_TOKEN` | **Server-only** (Phase 4) | Meta WhatsApp Business Cloud API token |
-| `WHATSAPP_PHONE_NUMBER_ID` | **Server-only** (Phase 4) | WhatsApp Business phone number ID |
-| `WHATSAPP_ADMIN_RECIPIENT` | **Server-only** (Phase 4) | Recipient WhatsApp number |
-| `WHATSAPP_TEMPLATE_NAME` | **Server-only** (Phase 4) | Approved Meta template name |
-| `NEXT_PUBLIC_SITE_URL` | Public | Base site URL (e.g. `http://localhost:3000`) |
-
-> Note: If Supabase variables are left unset or as placeholders, the enquiry form still validates input and returns a clear `503` message indicating database storage is not yet configured.
-
-### 3. Apply Supabase Migration
-Run `supabase/migrations/20261217000001_phase1_enquiries_and_profiles.sql` in the Supabase SQL Editor (or via `supabase db push`).
-Review the **retention and deletion policy comment** in the migration file with the studio owner before collecting live customer data.
-
-### 4. Run Development Server & Checks
-```bash
-npm run dev        # Start local dev server on http://localhost:3000
-npm run typecheck  # TypeScript check
-npm run lint       # ESLint check
-npm run build      # Production build
+npm run typecheck
+npm run lint
+npm run build
+npm run dev
 ```
 
 ---
 
-## Where to Edit Placeholder Content
-All studio copy, navigation links, office contact details, team profiles, service descriptions, and portfolio project records live in one file:
-
-- `content/site-content.ts`
-
-Generated placeholder architectural images are stored in `public/images/`:
-- `public/images/hero-villa.jpg`
-- `public/images/project-courtyard-villa.jpg`
-- `public/images/project-atelier-interiors.jpg`
-- `public/images/project-atrium-pavilion.jpg`
-- `public/images/project-limestone-terrace.jpg`
+## Content Editing
+All studio copy, contact details, services, and fallback sample projects live in `content/site-content.ts`.

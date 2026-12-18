@@ -4,17 +4,21 @@ import { ArrowRight } from "lucide-react";
 import {
   EXPERTISE_DISCIPLINES,
   HOME_CONTENT,
-  PROJECTS,
   TEAM_CONTENT,
 } from "@content/site-content";
+import { getPublicProjects } from "@/lib/projects-data";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { HeroWalkthroughVideo } from "@/components/hero-walkthrough-video";
 import { PlaceholderBadge } from "@/components/placeholder-badge";
 import { StudioContactCard } from "@/components/studio-contact-card";
 
-export default function HomePage() {
-  const featuredProjects = PROJECTS.filter((project) => project.featuredOnHome).slice(0, 4);
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const allProjects = await getPublicProjects();
+  const featured = allProjects.filter((project) => project.featuredOnHome);
+  const featuredProjects = (featured.length > 0 ? featured : allProjects).slice(0, 4);
 
   return (
     <main>
@@ -195,8 +199,8 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 md:gap-y-16 items-stretch">
-            {featuredProjects.map((project) => {
-              const isWide = project.aspectVariant === "wide";
+            {featuredProjects.map((project, idx) => {
+              const isWide = idx === 0 || idx === 3;
               return (
                 <div
                   key={project.slug}
@@ -227,11 +231,12 @@ export default function HomePage() {
                         }
                         className="w-full h-full object-cover transition-transform duration-hover-reveal ease-hover-reveal group-hover:scale-105"
                       />
-                      {project.isPlaceholder && (
-                        <div className="absolute top-3 left-3">
-                          <PlaceholderBadge label="SAMPLE PROJECT" tone="dark" />
-                        </div>
-                      )}
+                      <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+                        <span className="px-2.5 py-1 bg-matte-black/85 text-warm-ivory border border-champagne-gold/70 font-label text-label-sm uppercase">
+                          {project.status}
+                        </span>
+                        {project.isSample && <PlaceholderBadge label="SAMPLE" tone="dark" />}
+                      </div>
                     </div>
                     <header className="flex flex-col gap-1">
                       <p className="font-label text-label-md uppercase text-on-surface-variant">
@@ -240,6 +245,19 @@ export default function HomePage() {
                       <h3 className="font-headline text-headline-md text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change">
                         {project.title}
                       </h3>
+                      {project.status === "ongoing" && (
+                        <div className="pt-1 flex items-center gap-3">
+                          <div className="flex-1 h-1.5 bg-sand-linen overflow-hidden">
+                            <div
+                              className="h-full bg-champagne-gold"
+                              style={{ width: `${project.progressPercent}%` }}
+                            />
+                          </div>
+                          <span className="font-label text-label-sm text-antique-gold tabular-nums">
+                            {project.progressPercent}%
+                          </span>
+                        </div>
+                      )}
                     </header>
                   </Link>
                 </div>
