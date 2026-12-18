@@ -10,11 +10,22 @@ import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const isHomePage = pathname === "/";
+  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const openButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    function handleScroll() {
+      setIsScrolled(window.scrollY > 40);
+    }
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -60,23 +71,42 @@ export function SiteHeader() {
     };
   }, [mobileMenuOpen]);
 
+  // Hide public site header inside authenticated /portal workspace (portal uses its own header)
+  if (pathname.startsWith("/portal")) {
+    return null;
+  }
+
   return (
     <header
       id="site-header"
-      className="fixed top-0 left-0 right-0 z-50 bg-warm-ivory text-on-surface border-b border-outline-variant transition-colors duration-header-transition ease-header-transition"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
+        isScrolled
+          ? "bg-warm-ivory text-on-surface border-b border-outline-variant shadow-sm"
+          : isHomePage
+          ? "bg-warm-ivory/95 text-on-surface border-b border-outline-variant/60"
+          : "bg-warm-ivory text-on-surface border-b border-outline-variant"
+      }`}
     >
-      <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin h-20 flex items-center justify-between gap-4 md:gap-8">
-        {/* Official Logo */}
+      <div
+        className={`max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex items-center justify-between gap-4 lg:gap-8 transition-all duration-300 ${
+          isScrolled ? "h-16 md:h-20" : "h-20 md:h-24"
+        }`}
+      >
+        {/* Official Logo with light ivory backing so it stands out clearly over hero video */}
         <Link
           href="/"
           aria-label="SUNSHINE INFRA – home."
-          className="flex items-center shrink-0 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold"
+          className="flex items-center shrink-0 min-h-[44px] bg-warm-ivory px-2 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold"
         >
-          <BrandLogo variant="primary" size="header" decorative />
+          <BrandLogo
+            variant="primary"
+            size={isScrolled ? "header-compact" : "header"}
+            decorative
+          />
         </Link>
 
         {/* Primary Navigation (Desktop) */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-10">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8 xl:gap-10">
           {HEADER_NAV_LINKS.map((item) => {
             const isActive =
               item.href === "/"
@@ -86,7 +116,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold ${
+                className={`whitespace-nowrap font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold ${
                   isActive ? "text-champagne-gold" : ""
                 }`}
               >
@@ -97,11 +127,11 @@ export function SiteHeader() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-4 md:gap-6 shrink-0">
+        <div className="flex items-center gap-4 md:gap-5 shrink-0">
           {ENABLE_PORTAL && (
             <Link
-              href="/portal"
-              className="hidden sm:inline-block font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold shrink-0"
+              href="/portal/login"
+              className="hidden sm:inline-block whitespace-nowrap font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold shrink-0"
             >
               Portal Login
             </Link>
@@ -146,7 +176,7 @@ export function SiteHeader() {
               href="/"
               aria-label="SUNSHINE INFRA – home."
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center min-h-[44px]"
+              className="flex items-center min-h-[48px]"
             >
               <BrandLogo variant="primary" size="header" decorative />
             </Link>
@@ -194,10 +224,10 @@ export function SiteHeader() {
             </Link>
             {ENABLE_PORTAL && (
               <Link
-                href="/portal"
+                href="/portal/login"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center min-h-[48px] font-label text-label-lg uppercase border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold ${
-                  pathname === "/portal" ? "text-antique-gold" : "text-on-surface"
+                  pathname.startsWith("/portal") ? "text-antique-gold" : "text-on-surface"
                 }`}
               >
                 Portal Login
