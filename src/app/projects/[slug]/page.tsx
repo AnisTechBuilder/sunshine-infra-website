@@ -89,7 +89,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   Start Date
                 </p>
                 <p className="font-body text-body-sm text-on-surface mt-1">
-                  {project.startDate ?? project.year}
+                  {project.startDate ?? "Date Placeholder"}
                 </p>
               </div>
               <div>
@@ -98,8 +98,8 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                 </p>
                 <p className="font-body text-body-sm text-on-surface mt-1">
                   {project.status === "completed"
-                    ? project.completedDate ?? "Recorded on completion"
-                    : project.targetDate ?? project.area}
+                    ? project.completedDate ?? "Date Placeholder"
+                    : project.targetDate ?? "Date Placeholder"}
                 </p>
               </div>
               <div className="col-span-2 pt-2 border-t border-outline-variant/60">
@@ -107,7 +107,14 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   <span>Progress</span>
                   <span className="tabular-nums">{project.progressPercent}%</span>
                 </div>
-                <div className="w-full h-2 bg-warm-ivory overflow-hidden">
+                <div
+                  role="progressbar"
+                  aria-valuenow={project.progressPercent}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`${project.title} progress`}
+                  className="w-full h-2 bg-warm-ivory overflow-hidden"
+                >
                   <div
                     className="h-full bg-champagne-gold"
                     style={{ width: `${project.progressPercent}%` }}
