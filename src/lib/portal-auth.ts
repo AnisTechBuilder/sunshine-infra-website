@@ -48,7 +48,12 @@ export type AuditEventType =
   | "project_updated"
   | "project_deleted"
   | "project_image_uploaded"
-  | "project_image_deleted";
+  | "project_image_deleted"
+  | "enquiry_updated"
+  | "enquiry_assigned"
+  | "enquiry_note_added"
+  | "notification_retried"
+  | "reminder_sent";
 
 export async function writeAuditLog(params: {
   userId?: string | null;

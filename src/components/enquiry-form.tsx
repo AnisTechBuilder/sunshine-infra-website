@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { MessageCircle } from "lucide-react";
 import {
   CONTACT_INFO,
+  ENQUIRY_BUDGET_RANGES,
   ENQUIRY_SERVICES,
   type EnquiryServiceOption,
 } from "@content/site-content";
@@ -21,14 +22,19 @@ interface EnquiryFormProps {
 
 interface SubmissionSuccess {
   enquiryId: string;
+  reference: string;
   status: string;
 }
 
 export function EnquiryForm({ defaultService }: EnquiryFormProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [sameAsMobile, setSameAsMobile] = useState(true);
+  const [whatsappNumber, setWhatsappNumber] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState<string>(defaultService ?? "");
+  const [location, setLocation] = useState("");
+  const [budgetRange, setBudgetRange] = useState<string>("");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
   const [hpReference, setHpReference] = useState("");
@@ -51,15 +57,33 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
     return () => window.removeEventListener("hashchange", handleHashFocus);
   }, []);
 
+  function handleMobileChange(value: string) {
+    setPhone(value);
+    if (sameAsMobile) {
+      setWhatsappNumber(value);
+    }
+  }
+
+  function handleSameAsMobileToggle(checked: boolean) {
+    setSameAsMobile(checked);
+    if (checked) {
+      setWhatsappNumber(phone);
+    }
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setServerError(null);
 
+    const effectiveWhatsApp = sameAsMobile ? phone : whatsappNumber;
     const payload = {
       name,
       phone,
+      whatsappNumber: effectiveWhatsApp,
       email,
       service,
+      location,
+      budgetRange,
       message,
       consent,
       hp_reference: hpReference,
@@ -87,6 +111,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
       const result = (await response.json()) as {
         ok?: boolean;
         enquiryId?: string;
+        reference?: string;
         status?: string;
         error?: string;
         fieldErrors?: EnquiryFieldErrors;
@@ -104,12 +129,17 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
 
       setSuccess({
         enquiryId: result.enquiryId ?? "RECORDED",
-        status: result.status ?? "New",
+        reference: result.reference ?? result.enquiryId ?? "RECORDED",
+        status: result.status ?? "new",
       });
       setName("");
       setPhone("");
+      setWhatsappNumber("");
+      setSameAsMobile(true);
       setEmail("");
       setService(defaultService ?? "");
+      setLocation("");
+      setBudgetRange("");
       setMessage("");
       setConsent(false);
       setHpReference("");
@@ -146,10 +176,10 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
         <div className="bg-warm-ivory border border-outline-variant p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <p className="font-label text-label-sm uppercase text-on-surface-variant">
-              Enquiry Reference ID
+              Enquiry Reference
             </p>
-            <p className="font-body text-body-sm text-on-surface font-medium tabular-nums break-all">
-              {success.enquiryId}
+            <p className="font-body text-body-md text-on-surface font-medium tabular-nums break-all">
+              {success.reference}
             </p>
           </div>
           <span className="inline-flex self-start sm:self-center px-3 py-1 bg-champagne-gold/20 border border-champagne-gold font-label text-label-sm uppercase text-on-surface">
@@ -238,54 +268,20 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
           )}
         </div>
 
-        {/* Phone */}
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="enquiry-phone"
-            className="font-label text-label-md uppercase text-on-surface"
-          >
-            Phone (with country code) <span className="text-antique-gold">*</span>
-          </label>
-          <input
-            id="enquiry-phone"
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            required
-            autoComplete="tel"
-            placeholder={CONTACT_INFO.phoneHint}
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            aria-invalid={Boolean(fieldErrors.phone)}
-            aria-describedby={fieldErrors.phone ? "enquiry-phone-error" : "enquiry-phone-hint"}
-            className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors"
-          />
-          {fieldErrors.phone ? (
-            <p id="enquiry-phone-error" className="font-body text-body-sm text-red-800">
-              {fieldErrors.phone}
-            </p>
-          ) : (
-            <p id="enquiry-phone-hint" className="font-body text-body-sm text-on-surface-variant">
-              {CONTACT_INFO.phoneHint}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Email (optional) */}
+        {/* Email (Required) */}
         <div className="flex flex-col gap-2">
           <label
             htmlFor="enquiry-email"
             className="font-label text-label-md uppercase text-on-surface"
           >
-            Email <span className="text-on-surface-variant">(Optional)</span>
+            Email <span className="text-antique-gold">*</span>
           </label>
           <input
             id="enquiry-email"
             name="email"
             type="email"
             inputMode="email"
+            required
             autoComplete="email"
             placeholder="name@example.com"
             value={email}
@@ -300,14 +296,93 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             </p>
           )}
         </div>
+      </div>
 
-        {/* Service */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Mobile Number */}
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="enquiry-phone"
+            className="font-label text-label-md uppercase text-on-surface"
+          >
+            Mobile Number <span className="text-antique-gold">*</span>
+          </label>
+          <input
+            id="enquiry-phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            required
+            autoComplete="tel"
+            placeholder={CONTACT_INFO.phoneHint}
+            value={phone}
+            onChange={(e) => handleMobileChange(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.phone)}
+            aria-describedby={fieldErrors.phone ? "enquiry-phone-error" : "enquiry-phone-hint"}
+            className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors"
+          />
+          {fieldErrors.phone ? (
+            <p id="enquiry-phone-error" className="font-body text-body-sm text-red-800">
+              {fieldErrors.phone}
+            </p>
+          ) : (
+            <p id="enquiry-phone-hint" className="font-body text-body-sm text-on-surface-variant">
+              {CONTACT_INFO.phoneHint}
+            </p>
+          )}
+        </div>
+
+        {/* WhatsApp Number */}
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label
+              htmlFor="enquiry-whatsapp"
+              className="font-label text-label-md uppercase text-on-surface"
+            >
+              WhatsApp Number <span className="text-antique-gold">*</span>
+            </label>
+            <label className="inline-flex items-center gap-2 text-body-sm text-on-surface-variant cursor-pointer min-h-[28px]">
+              <input
+                type="checkbox"
+                checked={sameAsMobile}
+                onChange={(e) => handleSameAsMobileToggle(e.target.checked)}
+                className="h-4 w-4 accent-matte-black"
+              />
+              <span>Same as mobile</span>
+            </label>
+          </div>
+          <input
+            id="enquiry-whatsapp"
+            name="whatsappNumber"
+            type="tel"
+            inputMode="tel"
+            required
+            readOnly={sameAsMobile}
+            placeholder={CONTACT_INFO.phoneHint}
+            value={sameAsMobile ? phone : whatsappNumber}
+            onChange={(e) => setWhatsappNumber(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.whatsappNumber)}
+            aria-describedby={fieldErrors.whatsappNumber ? "enquiry-whatsapp-error" : undefined}
+            className={`w-full min-h-[44px] border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors ${
+              sameAsMobile ? "bg-sand-linen/40 text-on-surface-variant" : "bg-warm-ivory"
+            }`}
+          />
+          {fieldErrors.whatsappNumber && (
+            <p id="enquiry-whatsapp-error" className="font-body text-body-sm text-red-800">
+              {fieldErrors.whatsappNumber}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Project Type */}
         <div className="flex flex-col gap-2">
           <label
             htmlFor="enquiry-service"
             className="font-label text-label-md uppercase text-on-surface"
           >
-            Service Required <span className="text-antique-gold">*</span>
+            Project Type <span className="text-antique-gold">*</span>
           </label>
           <select
             id="enquiry-service"
@@ -319,7 +394,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             aria-describedby={fieldErrors.service ? "enquiry-service-error" : undefined}
             className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface focus:outline-none focus:border-champagne-gold transition-colors"
           >
-            <option value="">Select a discipline</option>
+            <option value="">Select project type</option>
             {ENQUIRY_SERVICES.map((option) => (
               <option key={option} value={option}>
                 {option}
@@ -332,21 +407,88 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             </p>
           )}
         </div>
+
+        {/* Location */}
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="enquiry-location"
+            className="font-label text-label-md uppercase text-on-surface"
+          >
+            Site Location (City &amp; Area) <span className="text-antique-gold">*</span>
+          </label>
+          <input
+            id="enquiry-location"
+            name="location"
+            type="text"
+            required
+            placeholder="e.g., Vishrambag, Sangli"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.location)}
+            aria-describedby={fieldErrors.location ? "enquiry-location-error" : undefined}
+            className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors"
+          />
+          {fieldErrors.location && (
+            <p id="enquiry-location-error" className="font-body text-body-sm text-red-800">
+              {fieldErrors.location}
+            </p>
+          )}
+        </div>
+
+        {/* Budget Range */}
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="enquiry-budget"
+            className="font-label text-label-md uppercase text-on-surface"
+          >
+            Budget Range <span className="text-antique-gold">*</span>
+          </label>
+          <select
+            id="enquiry-budget"
+            name="budgetRange"
+            required
+            value={budgetRange}
+            onChange={(e) => setBudgetRange(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.budgetRange)}
+            aria-describedby={fieldErrors.budgetRange ? "enquiry-budget-error" : undefined}
+            className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface focus:outline-none focus:border-champagne-gold transition-colors"
+          >
+            <option value="">Select budget range</option>
+            {ENQUIRY_BUDGET_RANGES.map((range) => (
+              <option key={range} value={range}>
+                {range}
+              </option>
+            ))}
+          </select>
+          {fieldErrors.budgetRange && (
+            <p id="enquiry-budget-error" className="font-body text-body-sm text-red-800">
+              {fieldErrors.budgetRange}
+            </p>
+          )}
+        </div>
       </div>
 
-      {/* Project details */}
+      {/* Requirements (20 to 2000 chars) */}
       <div className="flex flex-col gap-2">
-        <label
-          htmlFor="enquiry-message"
-          className="font-label text-label-md uppercase text-on-surface"
-        >
-          Project Details <span className="text-on-surface-variant">(Optional)</span>
-        </label>
+        <div className="flex items-center justify-between gap-2">
+          <label
+            htmlFor="enquiry-message"
+            className="font-label text-label-md uppercase text-on-surface"
+          >
+            Requirements <span className="text-antique-gold">*</span>
+          </label>
+          <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
+            {message.length}/2000
+          </span>
+        </div>
         <textarea
           id="enquiry-message"
           name="message"
+          required
+          minLength={20}
+          maxLength={2000}
           rows={5}
-          placeholder="Share your site location, approximate plot or interior area, timeline, and scope expectations."
+          placeholder="Describe plot size or built-up area, number of floors or rooms, desired style, and expected timeline (20–2,000 characters)."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           aria-invalid={Boolean(fieldErrors.message)}

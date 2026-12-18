@@ -736,3 +736,26 @@ export const ENQUIRY_SERVICES = [
 ] as const;
 
 export type EnquiryServiceOption = (typeof ENQUIRY_SERVICES)[number];
+
+export const ENQUIRY_BUDGET_RANGES = [
+  "Under ₹10 lakh",
+  "₹10–25 lakh",
+  "₹25–50 lakh",
+  "₹50 lakh–1 crore",
+  "Above ₹1 crore",
+  "Not sure",
+] as const;
+
+export type EnquiryBudgetRange = (typeof ENQUIRY_BUDGET_RANGES)[number];
+
+export const ENQUIRY_STATUS_OPTIONS = [
+  { value: "new", label: "New" },
+  { value: "contacted", label: "Contacted" },
+  { value: "follow_up", label: "Follow-up" },
+  { value: "quotation_sent", label: "Quotation Sent" },
+  { value: "converted", label: "Converted" },
+  { value: "closed", label: "Closed" },
+] as const;
+
+export type EnquiryStatus = (typeof ENQUIRY_STATUS_OPTIONS)[number]["value"];
+export type EnquiryPriority = "normal" | "high";

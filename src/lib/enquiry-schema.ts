@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ENQUIRY_SERVICES } from "@content/site-content";
+import { ENQUIRY_BUDGET_RANGES, ENQUIRY_SERVICES } from "@content/site-content";
 
 /**
  * Strips control characters (except newlines/tabs in messages) and trims whitespace.
@@ -46,29 +46,53 @@ export const enquiryPayloadSchema = z.object({
         .string()
         .regex(
           PHONE_REGEX,
-          "Enter a valid phone number with +91 country code (+91 XXXXX XXXXX)."
+          "Enter a valid mobile number with +91 country code (+91 XXXXX XXXXX)."
+        )
+    ),
+  whatsappNumber: z
+    .string()
+    .transform((v) => normalizePhone(v))
+    .pipe(
+      z
+        .string()
+        .regex(
+          PHONE_REGEX,
+          "Enter a valid WhatsApp number with +91 country code (+91 XXXXX XXXXX)."
         )
     ),
   email: z
     .string()
-    .optional()
-    .default("")
     .transform((v) => sanitizeText(v))
-    .refine(
-      (v) => v === "" || z.string().email().max(254).safeParse(v).success,
-      "Please enter a valid email address or leave it blank."
+    .pipe(
+      z
+        .string()
+        .min(1, "Email address is required.")
+        .email("Please enter a valid email address.")
+        .max(254, "Email address must be 254 characters or fewer.")
     ),
   service: z.enum(ENQUIRY_SERVICES, {
-    errorMap: () => ({ message: "Please select a service discipline." }),
+    errorMap: () => ({ message: "Please select a project type." }),
+  }),
+  location: z
+    .string()
+    .transform((v) => sanitizeText(v))
+    .pipe(
+      z
+        .string()
+        .min(2, "Please enter the project city and area.")
+        .max(180, "Location must be 180 characters or fewer.")
+    ),
+  budgetRange: z.enum(ENQUIRY_BUDGET_RANGES, {
+    errorMap: () => ({ message: "Please select an estimated budget range." }),
   }),
   message: z
     .string()
-    .optional()
-    .default("")
     .transform((v) => sanitizeText(v, true))
-    .refine(
-      (v) => v.length <= 4000,
-      "Project details must be 4,000 characters or fewer."
+    .pipe(
+      z
+        .string()
+        .min(20, "Please describe your project requirements in at least 20 characters.")
+        .max(2000, "Project requirements must be 2,000 characters or fewer.")
     ),
   consent: z.literal(true, {
     errorMap: () => ({
@@ -85,8 +109,11 @@ export type ValidatedEnquiry = z.output<typeof enquiryPayloadSchema>;
 export interface EnquiryFieldErrors {
   name?: string;
   phone?: string;
+  whatsappNumber?: string;
   email?: string;
   service?: string;
+  location?: string;
+  budgetRange?: string;
   message?: string;
   consent?: string;
 }

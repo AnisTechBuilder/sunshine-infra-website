@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { canManageProjects, canViewProjectsModule, getPortalSessionContext } from "@/lib/portal-auth";
 import { getPortalProjects } from "@/lib/projects-data";
+import { getUnreadEnquiriesCount } from "@/lib/enquiries-data";
 import { PortalShell } from "@/components/portal-shell";
 import { PortalProjectsManager } from "@/components/portal-projects-manager";
 
@@ -30,10 +31,13 @@ export default async function PortalProjectsPage() {
     redirect("/portal");
   }
 
-  const projects = await getPortalProjects(ctx);
+  const [projects, unreadCount] = await Promise.all([
+    getPortalProjects(ctx),
+    getUnreadEnquiriesCount(ctx),
+  ]);
   const role = ctx.role ?? "owner";
   const roleLabel = ctx.roleDef?.label ?? "Setup Required";
-  const allowedModules = ctx.roleDef?.modules ?? ["dashboard", "projects"];
+  const allowedModules = ctx.roleDef?.modules ?? ["dashboard", "enquiries", "projects"];
 
   return (
     <PortalShell
@@ -41,6 +45,7 @@ export default async function PortalProjectsPage() {
       roleLabel={roleLabel}
       role={role}
       allowedModules={allowedModules}
+      initialUnreadEnquiries={unreadCount}
     >
       <PortalProjectsManager
         initialProjects={projects}
