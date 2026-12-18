@@ -4,6 +4,11 @@ import Image from "next/image";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Edit3, Plus, Trash2, Upload } from "lucide-react";
 import type { PortalProjectRecord } from "@/lib/projects-data";
+import {
+  isAllowedProjectImageMime,
+  isAllowedProjectImageSize,
+  slugifyProjectTitle,
+} from "@/lib/project-schema";
 import type { ProjectCategorySlug, ProjectStatus } from "@content/site-content";
 
 interface PortalProjectsManagerProps {
@@ -44,14 +49,6 @@ const EMPTY_DRAFT: ProjectDraft = {
   isPublished: false,
   isSample: false,
 };
-
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
 
 export function PortalProjectsManager({
   initialProjects,
@@ -128,7 +125,7 @@ export function PortalProjectsManager({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title: draft.title,
-          slug: draft.slug || slugify(draft.title),
+          slug: draft.slug || slugifyProjectTitle(draft.title),
           category: draft.category,
           status: draft.status,
           location: draft.location,
@@ -177,11 +174,11 @@ export function PortalProjectsManager({
     setError(null);
     setNotice(null);
 
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    if (!isAllowedProjectImageMime(file.type)) {
       setError("Only JPG, PNG, and WebP files are accepted.");
       return;
     }
-    if (file.size > 10 * 1024 * 1024) {
+    if (!isAllowedProjectImageSize(file.size)) {
       setError("Each photo must be 10 MB or smaller.");
       return;
     }
@@ -290,7 +287,7 @@ export function PortalProjectsManager({
                   setDraft((p) => ({
                     ...p,
                     title: val,
-                    slug: p.id ? p.slug : slugify(val),
+                    slug: p.id ? p.slug : slugifyProjectTitle(val),
                   }));
                 }}
                 className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-2.5 text-body-md"
@@ -305,7 +302,9 @@ export function PortalProjectsManager({
                 id="proj-slug"
                 required
                 value={draft.slug}
-                onChange={(e) => setDraft((p) => ({ ...p, slug: slugify(e.target.value) }))}
+                onChange={(e) =>
+                  setDraft((p) => ({ ...p, slug: slugifyProjectTitle(e.target.value) }))
+                }
                 className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-2.5 text-body-md"
               />
             </div>

@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createServerSupabaseClient } from "@/lib/supabase-ssr";
-import { extractRequestIp, writeAuditLog } from "@/lib/portal-auth";
+import {
+  extractRequestIp,
+  SESSION_ACTIVITY_COOKIE,
+  SESSION_INACTIVITY_LIMIT_MS,
+  writeAuditLog,
+} from "@/lib/portal-auth";
 
 export const runtime = "nodejs";
 
@@ -34,5 +39,15 @@ export async function POST(request: NextRequest) {
     userAgent: request.headers.get("user-agent") ?? "",
   });
 
-  return NextResponse.json({ ok: true });
+  const res = NextResponse.json({ ok: true });
+  if (parsed.data.eventType === "mfa_enrolled" || parsed.data.eventType === "mfa_verified") {
+    res.cookies.set(SESSION_ACTIVITY_COOKIE, String(Date.now()), {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: Math.floor(SESSION_INACTIVITY_LIMIT_MS / 1000),
+    });
+  }
+  return res;
 }

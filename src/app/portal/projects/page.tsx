@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { canManageProjects, getPortalSessionContext } from "@/lib/portal-auth";
+import { canManageProjects, canViewProjectsModule, getPortalSessionContext } from "@/lib/portal-auth";
 import { getPortalProjects } from "@/lib/projects-data";
 import { PortalShell } from "@/components/portal-shell";
 import { PortalProjectsManager } from "@/components/portal-projects-manager";
@@ -24,6 +24,10 @@ export default async function PortalProjectsPage() {
       ctx.requiresMfaEnrollment)
   ) {
     redirect("/portal/login");
+  }
+
+  if (ctx.configured && ctx.role && !canViewProjectsModule(ctx.role)) {
+    redirect("/portal");
   }
 
   const projects = await getPortalProjects(ctx);

@@ -4,15 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { createBrowserSupabaseClient } from "@/lib/supabase-browser";
-
-function checkPasswordStrength(password: string): string | null {
-  if (password.length < 12) return "Password must be at least 12 characters long.";
-  if (!/[A-Z]/.test(password)) return "Include at least one uppercase letter.";
-  if (!/[a-z]/.test(password)) return "Include at least one lowercase letter.";
-  if (!/\d/.test(password)) return "Include at least one number.";
-  if (!/[^A-Za-z0-9]/.test(password)) return "Include at least one special character.";
-  return null;
-}
+import { PASSWORD_POLICY_HINT, validateStrongPassword } from "@/lib/password-policy";
 
 export default function ResetPasswordPage() {
   const [mode, setMode] = useState<"request" | "update">("request");
@@ -69,7 +61,7 @@ export default function ResetPasswordPage() {
     setError(null);
     setStatus(null);
 
-    const strengthError = checkPasswordStrength(newPassword);
+    const strengthError = validateStrongPassword(newPassword);
     if (strengthError) {
       setError(strengthError);
       return;
@@ -149,7 +141,7 @@ export default function ResetPasswordPage() {
           ) : (
             <form onSubmit={handleUpdatePassword} className="flex flex-col gap-5">
               <p className="font-body text-body-sm text-on-surface-variant">
-                Minimum 12 characters with uppercase, lowercase, number, and symbol.
+                {PASSWORD_POLICY_HINT}
               </p>
               <div className="flex flex-col gap-2">
                 <label htmlFor="new-password" className="font-label text-label-md uppercase">

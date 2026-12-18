@@ -7,6 +7,8 @@ import {
   extractRequestIp,
   PORTAL_ROLES,
   recordLoginFailure,
+  SESSION_ACTIVITY_COOKIE,
+  SESSION_INACTIVITY_LIMIT_MS,
   writeAuditLog,
   type PortalRole,
 } from "@/lib/portal-auth";
@@ -174,11 +176,19 @@ export async function POST(request: NextRequest) {
     metadata: { role, hasVerifiedTotp },
   });
 
-  return NextResponse.json({
+  const res = NextResponse.json({
     ok: true,
     role,
     displayName: profile.display_name,
     requiresMfaChallenge: Boolean(roleDef?.isAdmin && hasVerifiedTotp),
     requiresMfaEnrollment: Boolean(roleDef?.requiresMfa && !hasVerifiedTotp),
   });
+  res.cookies.set(SESSION_ACTIVITY_COOKIE, String(Date.now()), {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: Math.floor(SESSION_INACTIVITY_LIMIT_MS / 1000),
+  });
+  return res;
 }

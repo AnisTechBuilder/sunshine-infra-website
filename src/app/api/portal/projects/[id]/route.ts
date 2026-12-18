@@ -1,35 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
 import {
   canManageProjects,
   extractRequestIp,
   getPortalSessionContext,
   writeAuditLog,
 } from "@/lib/portal-auth";
+import { updateProjectSchema } from "@/lib/project-schema";
 import { getSupabaseAdminClient } from "@/lib/supabase-server";
 
 export const runtime = "nodejs";
-
-const updateProjectSchema = z.object({
-  title: z.string().trim().min(2).max(160).optional(),
-  slug: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
-    .optional(),
-  category: z.enum(["residential", "commercial", "interior", "civil"]).optional(),
-  status: z.enum(["upcoming", "ongoing", "completed"]).optional(),
-  location: z.string().trim().max(180).optional(),
-  summary: z.string().trim().max(600).optional(),
-  description: z.string().trim().max(5000).optional(),
-  progressPercent: z.coerce.number().int().min(0).max(100).optional(),
-  startDate: z.string().optional().nullable(),
-  targetDate: z.string().optional().nullable(),
-  completedDate: z.string().optional().nullable(),
-  isPublished: z.boolean().optional(),
-  isSample: z.boolean().optional(),
-});
 
 export async function PATCH(
   request: NextRequest,
