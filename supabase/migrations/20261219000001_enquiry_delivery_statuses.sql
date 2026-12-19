@@ -1,6 +1,7 @@
 -- ============================================================================
 -- SUNSHINE INFRA – Saad Nadaf Architects
--- Enquiry Delivery Status Migration (Email via Resend & WhatsApp Cloud API)
+-- Enquiries Table Adjustment: Ensure source_page exists and email_status /
+-- whatsapp_status (if present) are nullable for WhatsApp-redirect submissions.
 -- Safe to run on either a fresh database or an existing schema.
 -- ============================================================================
 
@@ -16,10 +17,6 @@ create table if not exists public.enquiries (
   service text not null default 'Other',
   message text,
   source_page text not null default '/',
-  email_status text not null default 'not_configured'
-    check (email_status in ('sent', 'failed', 'not_configured')),
-  whatsapp_status text not null default 'not_configured'
-    check (whatsapp_status in ('sent', 'failed', 'not_configured')),
   consent_given boolean not null default true,
   status text not null default 'new',
   assigned_to uuid references auth.users(id) on delete set null,
@@ -29,20 +26,29 @@ create table if not exists public.enquiries (
 alter table public.enquiries
   add column if not exists source_page text not null default '/';
 
-alter table public.enquiries
-  add column if not exists email_status text not null default 'not_configured';
+do $$
+begin
+  if exists (
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'enquiries'
+      and column_name = 'email_status'
+  ) then
+    alter table public.enquiries alter column email_status drop not null;
+    alter table public.enquiries alter column email_status drop default;
+  end if;
 
-alter table public.enquiries
-  add column if not exists whatsapp_status text not null default 'not_configured';
-
-alter table public.enquiries drop constraint if exists enquiries_email_status_check;
-alter table public.enquiries
-  add constraint enquiries_email_status_check
-  check (email_status in ('sent', 'failed', 'not_configured'));
-
-alter table public.enquiries drop constraint if exists enquiries_whatsapp_status_check;
-alter table public.enquiries
-  add constraint enquiries_whatsapp_status_check
-  check (whatsapp_status in ('sent', 'failed', 'not_configured'));
+  if exists (
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'enquiries'
+      and column_name = 'whatsapp_status'
+  ) then
+    alter table public.enquiries alter column whatsapp_status drop not null;
+    alter table public.enquiries alter column whatsapp_status drop default;
+  end if;
+end $$;
 
 alter table public.enquiries enable row level security;

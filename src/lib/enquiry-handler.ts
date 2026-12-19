@@ -1,12 +1,9 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { enquiryApiSchema, extractFieldErrors } from "@/lib/enquiry-schema";
-import {
-  dispatchAndRecordEnquiryNotifications,
-  type ChannelDeliveryStatus,
-} from "@/lib/notifications";
 import { checkEnquiryRateLimit } from "@/lib/rate-limit";
 import { getSupabaseAdminClient } from "@/lib/supabase-server";
+import { buildEnquiryWhatsAppUrl } from "@/lib/whatsapp-link";
 
 function getClientIp(request: NextRequest): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -22,6 +19,9 @@ function getClientIp(request: NextRequest): string {
 function hashIp(ip: string): string {
   return crypto.createHash("sha256").update(ip).digest("hex");
 }
+
+const SAVE_FAILED_ERROR =
+  "Sorry, we could not save your enquiry. Please call +91 880 663 7613 or try again.";
 
 export async function handleEnquirySubmission(request: NextRequest) {
   const clientIp = getClientIp(request);
@@ -58,7 +58,7 @@ export async function handleEnquirySubmission(request: NextRequest) {
     );
   }
 
-  // Reject honeypot bot submissions silently (no DB write, no notifications, no PII logged)
+  // Reject honeypot bot submissions silently (no DB write, no WhatsApp URL, no logs)
   if (
     rawBody &&
     typeof rawBody === "object" &&
@@ -97,8 +97,7 @@ export async function handleEnquirySubmission(request: NextRequest) {
         ok: false,
         saved: false,
         code: "SUPABASE_NOT_CONFIGURED",
-        error:
-          "Database storage is not configured yet, so your enquiry could not be saved automatically. Please use the WhatsApp or phone buttons below.",
+        error: SAVE_FAILED_ERROR,
       },
       { status: 503 }
     );
@@ -108,7 +107,6 @@ export async function handleEnquirySubmission(request: NextRequest) {
   const nowIso = new Date().toISOString();
   const effectiveWhatsApp = data.whatsappNumber || data.phone;
 
-  // 1. Save the enquiry row to Supabase FIRST with initial channel statuses
   const { data: enquiry, error: enquiryError } = await supabase
     .from("enquiries")
     .insert({
@@ -124,8 +122,6 @@ export async function handleEnquirySubmission(request: NextRequest) {
       message: data.message,
       requirements: data.message,
       source_page: data.sourcePage,
-      email_status: "not_configured",
-      whatsapp_status: "not_configured",
       consent_given: data.consent,
       consent_at: nowIso,
       ip_address: hashIp(clientIp),
@@ -145,99 +141,20 @@ export async function handleEnquirySubmission(request: NextRequest) {
         ok: false,
         saved: false,
         code: "DATABASE_ERROR",
-        error:
-          "We could not save your enquiry right now. Please use the WhatsApp or phone buttons below.",
+        error: SAVE_FAILED_ERROR,
       },
       { status: 500 }
     );
   }
 
   const reference = enquiry.reference ?? enquiry.id;
-
-  // 2. Record initial channel rows in enquiry_notifications (best-effort if table exists)
-  const notificationRows = [
-    {
-      enquiry_id: enquiry.id,
-      channel: "dashboard",
-      status: "sent",
-      attempts: 1,
-      sent_at: nowIso,
-    },
-    {
-      enquiry_id: enquiry.id,
-      channel: "email",
-      status: "pending",
-      attempts: 0,
-    },
-    {
-      enquiry_id: enquiry.id,
-      channel: "whatsapp",
-      status: "pending",
-      attempts: 0,
-    },
-  ];
-
-  const { error: notificationRowError } = await supabase
-    .from("enquiry_notifications")
-    .insert(notificationRows);
-
-  if (notificationRowError) {
-    console.error(
-      `[enquiry:${enquiry.id}] enquiry_notifications insert skipped: ${notificationRowError.code ?? notificationRowError.message}`
-    );
-  }
-
-  // 3. Deliver email (Resend) and WhatsApp (Meta Cloud API) notifications
-  let emailStatus: ChannelDeliveryStatus = "not_configured";
-  let whatsappStatus: ChannelDeliveryStatus = "not_configured";
-
-  try {
-    const outcomes = await dispatchAndRecordEnquiryNotifications({
-      id: enquiry.id,
-      reference,
-      name: data.name,
-      mobile: data.phone,
-      whatsappNumber: effectiveWhatsApp,
-      email: data.email,
-      projectType: data.service,
-      location: data.location,
-      budgetRange: data.budgetRange,
-      requirements: data.message,
-      sourcePage: data.sourcePage,
-      createdAt: enquiry.created_at,
-    });
-
-    for (const outcome of outcomes) {
-      if (outcome.channel === "email") emailStatus = outcome.status;
-      if (outcome.channel === "whatsapp") whatsappStatus = outcome.status;
-    }
-  } catch (err) {
-    console.error(
-      `[enquiry:${enquiry.id}] Unexpected notification dispatch error:`,
-      err instanceof Error ? err.message : "unknown"
-    );
-  }
-
-  // 4. Honest response contract:
-  //    success ONLY when row is saved AND at least one delivery channel succeeded
-  const delivered = emailStatus === "sent" || whatsappStatus === "sent";
-
-  if (!delivered) {
-    return NextResponse.json(
-      {
-        ok: false,
-        saved: true,
-        code: "NOTIFICATION_DELIVERY_FAILED",
-        enquiryId: enquiry.id,
-        reference,
-        emailStatus,
-        whatsappStatus,
-        error:
-          "Your enquiry was saved, but we could not send it automatically. Please use the WhatsApp or phone buttons below.",
-      },
-      { status: 502 }
-    );
-  }
+  const whatsappUrl = buildEnquiryWhatsAppUrl({
+    name: data.name,
+    phone: data.phone,
+    email: data.email,
+    message: data.message,
+    submittedAt: enquiry.created_at,
+  });
 
   return NextResponse.json(
     {
@@ -247,8 +164,7 @@ export async function handleEnquirySubmission(request: NextRequest) {
       reference,
       createdAt: enquiry.created_at,
       status: enquiry.status,
-      emailStatus,
-      whatsappStatus,
+      whatsappUrl,
     },
     { status: 201 }
   );

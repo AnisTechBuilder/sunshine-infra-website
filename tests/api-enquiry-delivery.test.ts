@@ -1,71 +1,55 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+import { buildEnquiryWhatsAppMessage, buildEnquiryWhatsAppUrl } from "@/lib/whatsapp-link";
 
 vi.mock("server-only", () => ({}));
 
-interface MockState {
-  insertedEnquiries: Record<string, unknown>[];
-  updatedEnquiries: { id: string; patch: Record<string, unknown> }[];
-  fetchCalls: { url: string; body: Record<string, unknown> }[];
+interface MockDbBehavior {
+  failInsert?: boolean;
+  unconfigured?: boolean;
 }
 
-const mockState: MockState = {
-  insertedEnquiries: [],
-  updatedEnquiries: [],
-  fetchCalls: [],
-};
+const dbBehavior: MockDbBehavior = {};
+const insertedRows: Record<string, unknown>[] = [];
 
 vi.mock("@/lib/supabase-server", () => ({
-  getSupabaseAdminClient: () => ({
-    from: (table: string) => {
-      if (table === "enquiries") {
-        return {
-          insert: (row: Record<string, unknown>) => {
-            const id = `00000000-0000-0000-0000-00000000000${mockState.insertedEnquiries.length + 1}`;
-            const saved = {
-              id,
-              reference: `SI-2026-000${mockState.insertedEnquiries.length + 1}`,
-              created_at: "2026-12-19T06:15:00.000Z",
-              status: "new",
-              ...row,
-            };
-            mockState.insertedEnquiries.push(saved);
-            return {
-              select: () => ({
-                single: async () => ({ data: saved, error: null }),
-              }),
-            };
-          },
-          update: (patch: Record<string, unknown>) => ({
-            eq: async (_col: string, id: string) => {
-              mockState.updatedEnquiries.push({ id, patch });
-              return { error: null };
+  getSupabaseAdminClient: () => {
+    if (dbBehavior.unconfigured) return null;
+    return {
+      from: (table: string) => {
+        if (table === "enquiries") {
+          return {
+            insert: (row: Record<string, unknown>) => {
+              if (dbBehavior.failInsert) {
+                return {
+                  select: () => ({
+                    single: async () => ({
+                      data: null,
+                      error: { code: "PGRST_ERR", message: "Simulated insert error" },
+                    }),
+                  }),
+                };
+              }
+              const saved = {
+                id: `00000000-0000-0000-0000-00000000000${insertedRows.length + 1}`,
+                reference: `SI-2026-000${insertedRows.length + 1}`,
+                created_at: "2026-12-19T07:30:00.000Z",
+                status: "new",
+                ...row,
+              };
+              insertedRows.push(saved);
+              return {
+                select: () => ({
+                  single: async () => ({ data: saved, error: null }),
+                }),
+              };
             },
-          }),
-        };
-      }
-
-      if (table === "enquiry_notifications") {
-        return {
-          insert: async () => ({ error: null }),
-          select: () => ({
-            eq: () => ({
-              eq: () => ({
-                maybeSingle: async () => ({ data: { status: "pending", attempts: 0 } }),
-              }),
-            }),
-          }),
-          update: () => ({
-            eq: () => ({
-              eq: async () => ({ error: null }),
-            }),
-          }),
-        };
-      }
-
-      return {};
-    },
-  }),
+          };
+        }
+        return {};
+      },
+    };
+  },
 }));
 
 function buildRequest(body: unknown, ip: string): NextRequest {
@@ -79,89 +63,81 @@ function buildRequest(body: unknown, ip: string): NextRequest {
   });
 }
 
-describe("POST /api/enquiry delivery & validation", () => {
-  const originalEnv = { ...process.env };
-  const originalFetch = globalThis.fetch;
-
-  beforeEach(() => {
-    mockState.insertedEnquiries = [];
-    mockState.updatedEnquiries = [];
-    mockState.fetchCalls = [];
-    process.env = { ...originalEnv };
-    delete process.env.NOTIFICATION_DRY_RUN;
-    delete process.env.RESEND_API_KEY;
-    delete process.env.MAIL_FROM;
-    delete process.env.EMAIL_FROM;
-    delete process.env.WHATSAPP_TOKEN;
-    delete process.env.WHATSAPP_ACCESS_TOKEN;
-    delete process.env.WHATSAPP_PHONE_NUMBER_ID;
-    delete process.env.WHATSAPP_TO;
-    delete process.env.WHATSAPP_ADMIN_RECIPIENT;
-  });
-
+describe("POST /api/enquiry (Supabase save + WhatsApp URL)", () => {
   afterEach(() => {
-    process.env = { ...originalEnv };
-    globalThis.fetch = originalFetch;
+    dbBehavior.failInsert = false;
+    dbBehavior.unconfigured = false;
+    insertedRows.length = 0;
   });
 
-  it("1. Valid submission saves row, emails sunshineinfra10@gmail.com with reply_to, and records whatsapp not_configured", async () => {
-    process.env.RESEND_API_KEY = "re_test_key";
-    process.env.MAIL_FROM = "enquiries@sunshineinfra.com";
-
-    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
-      const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : {};
-      mockState.fetchCalls.push({ url: String(input), body });
-      return new Response(JSON.stringify({ id: "resend_msg_123" }), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      });
-    }) as typeof fetch;
-
+  it("1. Valid submission saves to Supabase without email_status and returns ordered WhatsApp URL", async () => {
     const { POST } = await import("@/app/api/enquiry/route");
     const response = await POST(
       buildRequest(
         {
-          name: "  Rohan Patil  ",
+          name: "  José اختبار  ",
           phone: "+91 98230 12345",
-          email: "rohan@example.com",
-          service: "Residential",
-          location: "Vishrambag, Sangli",
-          budgetRange: "₹25–50 lakh",
-          message: "Looking for turnkey architecture and residential villa construction.",
-          sourcePage: "/#inquiry",
-          consent: true,
-          hp_reference: "",
+          email: "jose@example.com",
+          message: "Villa plan مع واجهة حجرية & café terrace",
+          sourcePage: "/contact",
         },
-        "198.51.100.10"
+        "198.51.100.30"
       )
     );
 
-    const json = (await response.json()) as Record<string, unknown>;
+    const json = (await response.json()) as {
+      ok: boolean;
+      saved: boolean;
+      whatsappUrl: string;
+      email_status?: unknown;
+      whatsapp_status?: unknown;
+    };
+
     expect(response.status).toBe(201);
     expect(json.ok).toBe(true);
-    expect(json.emailStatus).toBe("sent");
-    expect(json.whatsappStatus).toBe("not_configured");
-    expect(mockState.insertedEnquiries).toHaveLength(1);
-    expect(mockState.insertedEnquiries[0]?.source_page).toBe("/#inquiry");
-    expect(mockState.fetchCalls).toHaveLength(1);
-    expect(mockState.fetchCalls[0]?.url).toBe("https://api.resend.com/emails");
-    expect(mockState.fetchCalls[0]?.body.to).toEqual(["sunshineinfra10@gmail.com"]);
-    expect(mockState.fetchCalls[0]?.body.reply_to).toBe("rohan@example.com");
-    expect(mockState.updatedEnquiries).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ patch: { email_status: "sent" } }),
-        expect.objectContaining({ patch: { whatsapp_status: "not_configured" } }),
-      ])
+    expect(json.saved).toBe(true);
+    expect(json).not.toHaveProperty("email_status");
+    expect(json).not.toHaveProperty("whatsapp_status");
+    expect(insertedRows).toHaveLength(1);
+    expect(insertedRows[0]).not.toHaveProperty("email_status");
+    expect(insertedRows[0]).not.toHaveProperty("whatsapp_status");
+    expect(insertedRows[0]?.source_page).toBe("/contact");
+
+    // Verify WhatsApp URL format, number, order, and exact decoding (including Arabic & accented characters)
+    expect(json.whatsappUrl.startsWith("https://wa.me/918805637613?text=")).toBe(true);
+    const decoded = decodeURIComponent(json.whatsappUrl.split("?text=")[1] ?? "");
+    const expected = buildEnquiryWhatsAppMessage({
+      name: "José اختبار",
+      phone: "+919823012345",
+      email: "jose@example.com",
+      message: "Villa plan مع واجهة حجرية & café terrace",
+      submittedAt: "2026-12-19T07:30:00.000Z",
+    });
+    expect(decoded).toBe(expected);
+    expect(decoded.indexOf("New website enquiry – SUNSHINE INFRA")).toBe(0);
+    expect(decoded.indexOf("Name: José اختبار")).toBeGreaterThan(0);
+    expect(decoded.indexOf("Phone: +919823012345")).toBeGreaterThan(
+      decoded.indexOf("Name: José اختبار")
+    );
+    expect(decoded.indexOf("Email: jose@example.com")).toBeGreaterThan(
+      decoded.indexOf("Phone: +919823012345")
+    );
+    expect(decoded.indexOf("Message: Villa plan مع واجهة حجرية & café terrace")).toBeGreaterThan(
+      decoded.indexOf("Email: jose@example.com")
+    );
+    expect(decoded.indexOf("Submitted:")).toBeGreaterThan(
+      decoded.indexOf("Message: Villa plan مع واجهة حجرية & café terrace")
     );
   });
 
-  it("2. Empty submission fails validation with 400 and does not touch database or mailers", async () => {
+  it("2. Empty submission returns 400 with field errors and zero DB writes", async () => {
     const { POST } = await import("@/app/api/enquiry/route");
-    const response = await POST(buildRequest({}, "198.51.100.11"));
+    const response = await POST(buildRequest({}, "198.51.100.31"));
     const json = (await response.json()) as {
       ok: boolean;
       code: string;
       fieldErrors?: Record<string, string>;
+      whatsappUrl?: string;
     };
 
     expect(response.status).toBe(400);
@@ -170,63 +146,67 @@ describe("POST /api/enquiry delivery & validation", () => {
     expect(json.fieldErrors?.name).toBeTruthy();
     expect(json.fieldErrors?.phone).toBeTruthy();
     expect(json.fieldErrors?.message).toBeTruthy();
-    expect(mockState.insertedEnquiries).toHaveLength(0);
-    expect(mockState.fetchCalls).toHaveLength(0);
+    expect(json.whatsappUrl).toBeUndefined();
+    expect(insertedRows).toHaveLength(0);
   });
 
-  it("3. Honeypot submission rejects bot silently with 200 and performs zero DB or network writes", async () => {
-    process.env.RESEND_API_KEY = "re_test_key";
-    process.env.MAIL_FROM = "enquiries@sunshineinfra.com";
-
+  it("3. Honeypot submission rejects bot silently with 200 and performs zero DB writes", async () => {
     const { POST } = await import("@/app/api/enquiry/route");
     const response = await POST(
       buildRequest(
         {
           name: "Spam Bot",
           phone: "+91 98765 43210",
-          message: "Automated SEO spam message over twenty characters.",
-          hp_reference: "https://spam.invalid",
+          message: "Bot spam submission",
+          hp_reference: "https://bot.invalid",
         },
-        "198.51.100.12"
+        "198.51.100.32"
       )
     );
 
-    const json = (await response.json()) as Record<string, unknown>;
+    const json = (await response.json()) as { ok: boolean; whatsappUrl?: string };
     expect(response.status).toBe(200);
     expect(json.ok).toBe(true);
-    expect(mockState.insertedEnquiries).toHaveLength(0);
-    expect(mockState.fetchCalls).toHaveLength(0);
+    expect(json.whatsappUrl).toBeUndefined();
+    expect(insertedRows).toHaveLength(0);
   });
 
-  it("4. Run with email key removed saves row with not_configured statuses and returns honest error", async () => {
+  it("4. Supabase insert failure returns error message without WhatsApp URL", async () => {
+    dbBehavior.failInsert = true;
+
     const { POST } = await import("@/app/api/enquiry/route");
     const response = await POST(
       buildRequest(
         {
-          name: "Test Fallback Visitor",
+          name: "Real Visitor",
           phone: "+91 98230 54321",
-          message: "Testing enquiry saving when automated email and WhatsApp keys are missing.",
+          message: "Live delivery test",
           sourcePage: "/contact",
         },
-        "198.51.100.13"
+        "198.51.100.33"
       )
     );
 
-    const json = (await response.json()) as Record<string, unknown>;
-    expect(response.status).toBe(502);
+    const json = (await response.json()) as { ok: boolean; error: string; whatsappUrl?: string };
+    expect(response.status).toBe(500);
     expect(json.ok).toBe(false);
-    expect(json.saved).toBe(true);
-    expect(json.emailStatus).toBe("not_configured");
-    expect(json.whatsappStatus).toBe("not_configured");
+    expect(json.whatsappUrl).toBeUndefined();
     expect(json.error).toBe(
-      "Your enquiry was saved, but we could not send it automatically. Please use the WhatsApp or phone buttons below."
+      "Sorry, we could not save your enquiry. Please call +91 880 663 7613 or try again."
     );
-    expect(mockState.insertedEnquiries).toHaveLength(1);
-    expect(mockState.updatedEnquiries).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ patch: { email_status: "not_configured" } }),
-        expect.objectContaining({ patch: { whatsapp_status: "not_configured" } }),
-      ])
-    );
+  });
+
+  it("5. buildEnquiryWhatsAppUrl handles Unicode encoding cleanly without email line when email omitted", () => {
+    const url = buildEnquiryWhatsAppUrl({
+      name: "Saïd",
+      phone: "+918805637613",
+      email: "",
+      message: "مرحبا تصميم منزل",
+      submittedAt: "2026-12-19T07:30:00.000Z",
+    });
+    const decoded = decodeURIComponent(url.split("?text=")[1] ?? "");
+    expect(decoded).not.toContain("Email:");
+    expect(decoded).toContain("Name: Saïd");
+    expect(decoded).toContain("Message: مرحبا تصميم منزل");
   });
 });

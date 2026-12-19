@@ -66,43 +66,48 @@ const baseMessageSchema = z
   .pipe(
     z
       .string()
-      .min(20, "Please describe your project requirements in at least 20 characters.")
+      .min(5, "Please describe your project requirements (at least 5 characters).")
       .max(2000, "Project requirements must be 2,000 characters or fewer.")
   );
 
+const optionalWhatsappSchema = z
+  .string()
+  .optional()
+  .default("")
+  .transform((v) => normalizePhone(v))
+  .refine(
+    (v) => v === "" || PHONE_REGEX.test(v),
+    "Enter a valid WhatsApp number with +91 country code (+91 XXXXX XXXXX)."
+  );
+
+const optionalServiceSchema = z
+  .union([z.enum(ENQUIRY_SERVICES), z.literal("")])
+  .optional()
+  .default("Other")
+  .transform((v) => (v === "" ? "Other" : v));
+
+const optionalBudgetSchema = z
+  .union([z.enum(ENQUIRY_BUDGET_RANGES), z.literal("")])
+  .optional()
+  .default("Not sure")
+  .transform((v) => (v === "" ? "Not sure" : v));
+
 /**
- * Full client-side UI form schema (all form controls).
+ * Full client-side UI form schema (requires name, +91 phone, message, and consent;
+ * email, whatsappNumber, project type, location, and budget range remain optional).
  */
 export const enquiryPayloadSchema = z.object({
   name: baseNameSchema,
   phone: basePhoneSchema,
-  whatsappNumber: z
-    .string()
-    .transform((v) => normalizePhone(v))
-    .pipe(
-      z
-        .string()
-        .regex(
-          PHONE_REGEX,
-          "Enter a valid WhatsApp number with +91 country code (+91 XXXXX XXXXX)."
-        )
-    ),
+  whatsappNumber: optionalWhatsappSchema,
   email: optionalEmailSchema,
-  service: z.enum(ENQUIRY_SERVICES, {
-    errorMap: () => ({ message: "Please select a project type." }),
-  }),
+  service: optionalServiceSchema,
   location: z
     .string()
-    .transform((v) => sanitizeText(v))
-    .pipe(
-      z
-        .string()
-        .min(2, "Please enter the project city and area.")
-        .max(180, "Location must be 180 characters or fewer.")
-    ),
-  budgetRange: z.enum(ENQUIRY_BUDGET_RANGES, {
-    errorMap: () => ({ message: "Please select an estimated budget range." }),
-  }),
+    .optional()
+    .default("")
+    .transform((v) => sanitizeText(v).slice(0, 180)),
+  budgetRange: optionalBudgetSchema,
   message: baseMessageSchema,
   consent: z.literal(true, {
     errorMap: () => ({
@@ -119,29 +124,21 @@ export const enquiryPayloadSchema = z.object({
 
 /**
  * Server API schema for POST /api/enquiry:
- * strictly requires name, phone, and message (trimmed + bounded) while validating
+ * strictly requires name, phone, and message (trimmed + bounded) while accepting
  * optional email, whatsappNumber, service, location, budgetRange, consent, and sourcePage.
  */
 export const enquiryApiSchema = z.object({
   name: baseNameSchema,
   phone: basePhoneSchema,
-  whatsappNumber: z
-    .string()
-    .optional()
-    .default("")
-    .transform((v) => normalizePhone(v))
-    .refine(
-      (v) => v === "" || PHONE_REGEX.test(v),
-      "Enter a valid WhatsApp number with +91 country code (+91 XXXXX XXXXX)."
-    ),
+  whatsappNumber: optionalWhatsappSchema,
   email: optionalEmailSchema,
-  service: z.enum(ENQUIRY_SERVICES).optional().default("Other"),
+  service: optionalServiceSchema,
   location: z
     .string()
     .optional()
     .default("")
     .transform((v) => sanitizeText(v).slice(0, 180)),
-  budgetRange: z.enum(ENQUIRY_BUDGET_RANGES).optional().default("Not sure"),
+  budgetRange: optionalBudgetSchema,
   message: baseMessageSchema,
   consent: z
     .boolean()

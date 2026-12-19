@@ -42,10 +42,6 @@ Copy `.env.example` to `.env.local` and fill in your real values (never commit `
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY` *(server-only)*
 - `NEXT_PUBLIC_SITE_URL`
-- `RESEND_API_KEY`, `EMAIL_FROM`, `ENQUIRY_NOTIFICATION_EMAIL` *(server-only, Phase B)*
-- `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ADMIN_RECIPIENT`, `WHATSAPP_TEMPLATE_NAME` *(server-only, Phase B)*
-- `CRON_SECRET` *(server-only, Phase C)*
-- `ENABLE_PORTAL` *(optional public link toggle)*
 
 ### 3. Apply Supabase Migrations
 Run both SQL migrations in order in your Supabase SQL Editor:

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { MessageCircle, Phone } from "lucide-react";
 import {
   CONTACT_INFO,
@@ -15,6 +15,7 @@ import {
   extractFieldErrors,
   type EnquiryFieldErrors,
 } from "@/lib/enquiry-schema";
+import { buildEnquiryWhatsAppUrl } from "@/lib/whatsapp-link";
 import { scrollToInquiryAndFocusName } from "@/components/enquiry-cta-link";
 
 interface EnquiryFormProps {
@@ -25,7 +26,11 @@ interface SubmissionSuccess {
   enquiryId: string;
   reference: string;
   status: string;
+  whatsappUrl: string;
 }
+
+const SAVE_FAILED_MESSAGE =
+  "Sorry, we could not save your enquiry. Please call +91 880 663 7613 or try again.";
 
 export function EnquiryForm({ defaultService }: EnquiryFormProps) {
   const pathname = usePathname() || "/";
@@ -43,7 +48,6 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
 
   const [fieldErrors, setFieldErrors] = useState<EnquiryFieldErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
-  const [savedNoticeId, setSavedNoticeId] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState<SubmissionSuccess | null>(null);
 
@@ -59,27 +63,6 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
     window.addEventListener("hashchange", handleHashFocus);
     return () => window.removeEventListener("hashchange", handleHashFocus);
   }, []);
-
-  const prefilledWhatsappUrl = useMemo(() => {
-    const lines = [
-      "Hello SUNSHINE INFRA – Saad Nadaf Architects,",
-      name.trim() ? `Name: ${name.trim()}` : null,
-      phone.trim() ? `Phone: ${phone.trim()}` : null,
-      email.trim() ? `Email: ${email.trim()}` : null,
-      service ? `Project Type: ${service}` : null,
-      location.trim() ? `Location: ${location.trim()}` : null,
-      budgetRange ? `Budget: ${budgetRange}` : null,
-      message.trim() ? `Project Details: ${message.trim()}` : null,
-      savedNoticeId ? `Reference: ${savedNoticeId}` : null,
-    ].filter(Boolean);
-
-    const text =
-      lines.length > 1
-        ? lines.join("\n")
-        : "Hello SUNSHINE INFRA – Saad Nadaf Architects, I would like to discuss a new project.";
-
-    return `${CONTACT_INFO.whatsappUrl}?text=${encodeURIComponent(text)}`;
-  }, [name, phone, email, service, location, budgetRange, message, savedNoticeId]);
 
   function handleMobileChange(value: string) {
     setPhone(value);
@@ -98,7 +81,6 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setServerError(null);
-    setSavedNoticeId(null);
 
     const effectiveWhatsApp = sameAsMobile ? phone : whatsappNumber;
     const payload = {
@@ -136,10 +118,10 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
 
       const result = (await response.json()) as {
         ok?: boolean;
-        saved?: boolean;
         enquiryId?: string;
         reference?: string;
         status?: string;
+        whatsappUrl?: string;
         error?: string;
         fieldErrors?: EnquiryFieldErrors;
       };
@@ -147,21 +129,30 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
       if (!response.ok || !result.ok) {
         if (result.fieldErrors) {
           setFieldErrors(result.fieldErrors);
+          setServerError(result.error ?? "Please review the highlighted fields before submitting.");
+        } else {
+          setServerError(SAVE_FAILED_MESSAGE);
         }
-        if (result.saved && (result.reference || result.enquiryId)) {
-          setSavedNoticeId(result.reference ?? result.enquiryId ?? null);
-        }
-        setServerError(
-          result.error ??
-            "Your enquiry could not be delivered right now. Please use the WhatsApp or phone buttons below."
-        );
         return;
       }
+
+      const finalWhatsappUrl =
+        result.whatsappUrl ??
+        buildEnquiryWhatsAppUrl({
+          name: parsed.data.name,
+          phone: parsed.data.phone,
+          email: parsed.data.email,
+          message: parsed.data.message,
+        });
+
+      // Open WhatsApp in a new tab / app only after Supabase save succeeds
+      window.open(finalWhatsappUrl, "_blank", "noopener,noreferrer");
 
       setSuccess({
         enquiryId: result.enquiryId ?? "RECORDED",
         reference: result.reference ?? result.enquiryId ?? "RECORDED",
         status: result.status ?? "new",
+        whatsappUrl: finalWhatsappUrl,
       });
       setName("");
       setPhone("");
@@ -175,9 +166,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
       setConsent(false);
       setHpReference("");
     } catch {
-      setServerError(
-        "A network error prevented submission. Please use the WhatsApp or phone buttons below."
-      );
+      setServerError(SAVE_FAILED_MESSAGE);
     } finally {
       setIsSubmitting(false);
     }
@@ -194,14 +183,13 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
           <div className="w-12 border-t-2 border-champagne-gold" />
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-md uppercase text-antique-gold">
-              Enquiry Confirmed
+              Enquiry Saved
             </span>
             <h3 className="font-headline text-headline-md text-on-surface">
-              Thank you — your enquiry has been sent to our studio
+              Thank you. Your enquiry is saved. WhatsApp will open with your message. Please tap Send.
             </h3>
-            <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Our office has received your project details and will reply shortly. If you prefer an
-              immediate conversation, reach us directly via WhatsApp or phone below.
+            <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+              Note: You must tap Send inside WhatsApp to deliver the message to our studio team.
             </p>
           </div>
 
@@ -219,7 +207,17 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             </span>
           </div>
 
-          <div>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={success.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] bg-champagne-gold text-on-accent px-6 py-3 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Send on WhatsApp</span>
+            </a>
+
             <button
               type="button"
               onClick={() => setSuccess(null)}
@@ -253,14 +251,9 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
               className="bg-sand-linen border-l-4 border-matte-black border border-outline-variant p-4 flex flex-col gap-2"
             >
               <p className="font-label text-label-sm uppercase text-matte-black">
-                Delivery Notice
+                Submission Notice
               </p>
               <p className="font-body text-body-sm text-on-surface">{serverError}</p>
-              {savedNoticeId && (
-                <p className="font-label text-label-sm uppercase text-on-surface-variant">
-                  Saved Reference: {savedNoticeId}
-                </p>
-              )}
             </div>
           )}
 
@@ -293,7 +286,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
               )}
             </div>
 
-            {/* Email (Optional, used as Reply-To) */}
+            {/* Email (Optional) */}
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="enquiry-email"
@@ -363,7 +356,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
                   htmlFor="enquiry-whatsapp"
                   className="font-label text-label-md uppercase text-on-surface"
                 >
-                  WhatsApp Number <span className="text-antique-gold">*</span>
+                  WhatsApp Number <span className="text-on-surface-variant">(Optional)</span>
                 </label>
                 <label className="inline-flex items-center gap-2 text-body-sm text-on-surface-variant cursor-pointer min-h-[28px]">
                   <input
@@ -380,7 +373,6 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
                 name="whatsappNumber"
                 type="tel"
                 inputMode="tel"
-                required
                 readOnly={sameAsMobile}
                 placeholder={CONTACT_INFO.phoneHint}
                 value={sameAsMobile ? phone : whatsappNumber}
@@ -406,12 +398,11 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
                 htmlFor="enquiry-service"
                 className="font-label text-label-md uppercase text-on-surface"
               >
-                Project Type <span className="text-antique-gold">*</span>
+                Project Type <span className="text-on-surface-variant">(Optional)</span>
               </label>
               <select
                 id="enquiry-service"
                 name="service"
-                required
                 value={service}
                 onChange={(e) => setService(e.target.value)}
                 aria-invalid={Boolean(fieldErrors.service)}
@@ -438,13 +429,12 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
                 htmlFor="enquiry-location"
                 className="font-label text-label-md uppercase text-on-surface"
               >
-                Site Location (City &amp; Area) <span className="text-antique-gold">*</span>
+                Site Location <span className="text-on-surface-variant">(Optional)</span>
               </label>
               <input
                 id="enquiry-location"
                 name="location"
                 type="text"
-                required
                 placeholder="e.g., Vishrambag, Sangli"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
@@ -465,12 +455,11 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
                 htmlFor="enquiry-budget"
                 className="font-label text-label-md uppercase text-on-surface"
               >
-                Budget Range <span className="text-antique-gold">*</span>
+                Budget Range <span className="text-on-surface-variant">(Optional)</span>
               </label>
               <select
                 id="enquiry-budget"
                 name="budgetRange"
-                required
                 value={budgetRange}
                 onChange={(e) => setBudgetRange(e.target.value)}
                 aria-invalid={Boolean(fieldErrors.budgetRange)}
@@ -492,14 +481,14 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             </div>
           </div>
 
-          {/* Requirements (20 to 2000 chars) */}
+          {/* Requirements / Message */}
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="enquiry-message"
                 className="font-label text-label-md uppercase text-on-surface"
               >
-                Requirements <span className="text-antique-gold">*</span>
+                Message / Requirements <span className="text-antique-gold">*</span>
               </label>
               <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
                 {message.length}/2000
@@ -509,10 +498,10 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
               id="enquiry-message"
               name="message"
               required
-              minLength={20}
+              minLength={5}
               maxLength={2000}
               rows={5}
-              placeholder="Describe plot size or built-up area, number of floors or rooms, desired style, and expected timeline (20–2,000 characters)."
+              placeholder="Describe your plot size or built-up area, scope, and timeline."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               aria-invalid={Boolean(fieldErrors.message)}
@@ -564,7 +553,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
               disabled={isSubmitting}
               className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] bg-primary text-on-primary px-8 py-4 rounded-none font-label text-label-lg uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold hover:text-on-accent disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              {isSubmitting ? "Sending Enquiry..." : "Submit Project Enquiry"}
+              {isSubmitting ? "Saving Enquiry..." : "Submit Project Enquiry"}
             </button>
             <p className="font-body text-body-sm text-on-surface-variant">
               Fields marked <span className="text-antique-gold">*</span> are required.
@@ -573,36 +562,24 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
         </form>
       )}
 
-      {/* Direct WhatsApp & Click-to-Call fallbacks below the form */}
+      {/* Direct Call link below the form */}
       <div className="bg-sand-linen border border-outline-variant p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <span className="font-label text-label-sm uppercase text-on-surface-variant">
-            Direct Studio Contact
+            Direct Studio Telephone
           </span>
           <p className="font-body text-body-sm text-on-surface">
-            Prefer WhatsApp or a phone call? Reach our Sangli office directly.
+            Prefer calling directly? Reach our Sangli office by phone.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <a
-            href={prefilledWhatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] bg-champagne-gold text-on-accent px-5 py-2.5 font-label text-label-sm uppercase transition-colors hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
-          >
-            <MessageCircle className="w-4 h-4" aria-hidden="true" />
-            <span>Chat on WhatsApp</span>
-          </a>
-
-          <a
-            href={CONTACT_INFO.phoneHref}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] border border-matte-black bg-warm-ivory text-matte-black px-5 py-2.5 font-label text-label-sm uppercase transition-colors hover:bg-matte-black hover:text-warm-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matte-black"
-          >
-            <Phone className="w-4 h-4" aria-hidden="true" />
-            <span>Call {CONTACT_INFO.phone}</span>
-          </a>
-        </div>
+        <a
+          href={CONTACT_INFO.phoneHref}
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] border border-matte-black bg-warm-ivory text-matte-black px-5 py-2.5 font-label text-label-sm uppercase transition-colors hover:bg-matte-black hover:text-warm-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matte-black shrink-0"
+        >
+          <Phone className="w-4 h-4" aria-hidden="true" />
+          <span>Call {CONTACT_INFO.phone}</span>
+        </a>
       </div>
     </div>
   );
