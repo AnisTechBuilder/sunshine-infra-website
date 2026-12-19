@@ -1,4 +1,3 @@
-import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { enquiryApiSchema, extractFieldErrors } from "@/lib/enquiry-schema";
 import { checkEnquiryRateLimit } from "@/lib/rate-limit";
@@ -14,10 +13,6 @@ function getClientIp(request: NextRequest): string {
   const realIp = request.headers.get("x-real-ip")?.trim();
   if (realIp) return realIp;
   return "local-client";
-}
-
-function hashIp(ip: string): string {
-  return crypto.createHash("sha256").update(ip).digest("hex");
 }
 
 const SAVE_FAILED_ERROR =
@@ -104,34 +99,34 @@ export async function handleEnquirySubmission(request: NextRequest) {
   }
 
   const data = parsed.data;
-  const nowIso = new Date().toISOString();
-  const effectiveWhatsApp = data.whatsappNumber || data.phone;
+  const extraNotes = [
+    data.whatsappNumber && data.whatsappNumber !== data.phone
+      ? `WhatsApp: ${data.whatsappNumber}`
+      : null,
+    data.location ? `Location: ${data.location}` : null,
+    data.budgetRange && data.budgetRange !== "Not sure"
+      ? `Budget: ${data.budgetRange}`
+      : null,
+  ].filter(Boolean);
+
+  const storedMessage =
+    extraNotes.length > 0 ? `${data.message}\n\n[${extraNotes.join(" | ")}]` : data.message;
 
   const { data: enquiry, error: enquiryError } = await supabase
     .from("enquiries")
     .insert({
       name: data.name,
       phone: data.phone,
-      mobile: data.phone,
-      whatsapp_number: effectiveWhatsApp,
       email: data.email === "" ? null : data.email,
       service: data.service,
-      project_type: data.service,
-      location: data.location,
-      budget_range: data.budgetRange,
-      message: data.message,
-      requirements: data.message,
+      message: storedMessage,
       source_page: data.sourcePage,
       consent_given: data.consent,
-      consent_at: nowIso,
-      ip_address: hashIp(clientIp),
       status: "new",
-      priority: "normal",
-      is_read: false,
       assigned_to: null,
       source: "website",
     })
-    .select("id, reference, created_at, status")
+    .select("id, created_at, status")
     .single();
 
   if (enquiryError || !enquiry) {
@@ -147,7 +142,7 @@ export async function handleEnquirySubmission(request: NextRequest) {
     );
   }
 
-  const reference = enquiry.reference ?? enquiry.id;
+  const reference = `SI-${String(enquiry.id).slice(0, 8).toUpperCase()}`;
   const whatsappUrl = buildEnquiryWhatsAppUrl({
     name: data.name,
     phone: data.phone,

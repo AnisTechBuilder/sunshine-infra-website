@@ -31,8 +31,7 @@ vi.mock("@/lib/supabase-server", () => ({
                 };
               }
               const saved = {
-                id: `00000000-0000-0000-0000-00000000000${insertedRows.length + 1}`,
-                reference: `SI-2026-000${insertedRows.length + 1}`,
+                id: `12345678-0000-0000-0000-00000000000${insertedRows.length + 1}`,
                 created_at: "2026-12-19T07:30:00.000Z",
                 status: "new",
                 ...row,
@@ -70,7 +69,7 @@ describe("POST /api/enquiry (Supabase save + WhatsApp URL)", () => {
     insertedRows.length = 0;
   });
 
-  it("1. Valid submission saves to Supabase without email_status and returns ordered WhatsApp URL", async () => {
+  it("1. Valid submission saves exact migration columns without email_status and returns ordered WhatsApp URL", async () => {
     const { POST } = await import("@/app/api/enquiry/route");
     const response = await POST(
       buildRequest(
@@ -88,6 +87,7 @@ describe("POST /api/enquiry (Supabase save + WhatsApp URL)", () => {
     const json = (await response.json()) as {
       ok: boolean;
       saved: boolean;
+      reference: string;
       whatsappUrl: string;
       email_status?: unknown;
       whatsapp_status?: unknown;
@@ -96,11 +96,13 @@ describe("POST /api/enquiry (Supabase save + WhatsApp URL)", () => {
     expect(response.status).toBe(201);
     expect(json.ok).toBe(true);
     expect(json.saved).toBe(true);
+    expect(json.reference).toBe("SI-12345678");
     expect(json).not.toHaveProperty("email_status");
     expect(json).not.toHaveProperty("whatsapp_status");
     expect(insertedRows).toHaveLength(1);
     expect(insertedRows[0]).not.toHaveProperty("email_status");
     expect(insertedRows[0]).not.toHaveProperty("whatsapp_status");
+    expect(insertedRows[0]).not.toHaveProperty("mobile");
     expect(insertedRows[0]?.source_page).toBe("/contact");
 
     // Verify WhatsApp URL format, number, order, and exact decoding (including Arabic & accented characters)
