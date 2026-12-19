@@ -28,27 +28,54 @@ export function normalizePhone(value: string): string {
  */
 export const PHONE_REGEX = /^\+91[1-9]\d{9}$/;
 
+const baseNameSchema = z
+  .string()
+  .transform((v) => sanitizeText(v))
+  .pipe(
+    z
+      .string()
+      .min(2, "Please enter your full name (at least 2 characters).")
+      .max(120, "Name must be 120 characters or fewer.")
+  );
+
+const basePhoneSchema = z
+  .string()
+  .transform((v) => normalizePhone(v))
+  .pipe(
+    z
+      .string()
+      .regex(
+        PHONE_REGEX,
+        "Enter a valid mobile number with +91 country code (+91 XXXXX XXXXX)."
+      )
+  );
+
+const optionalEmailSchema = z
+  .string()
+  .optional()
+  .default("")
+  .transform((v) => sanitizeText(v))
+  .refine(
+    (v) => v === "" || z.string().email().max(254).safeParse(v).success,
+    "Please enter a valid email address or leave it blank."
+  );
+
+const baseMessageSchema = z
+  .string()
+  .transform((v) => sanitizeText(v, true))
+  .pipe(
+    z
+      .string()
+      .min(20, "Please describe your project requirements in at least 20 characters.")
+      .max(2000, "Project requirements must be 2,000 characters or fewer.")
+  );
+
+/**
+ * Full client-side UI form schema (all form controls).
+ */
 export const enquiryPayloadSchema = z.object({
-  name: z
-    .string()
-    .transform((v) => sanitizeText(v))
-    .pipe(
-      z
-        .string()
-        .min(2, "Please enter your full name (at least 2 characters).")
-        .max(120, "Name must be 120 characters or fewer.")
-    ),
-  phone: z
-    .string()
-    .transform((v) => normalizePhone(v))
-    .pipe(
-      z
-        .string()
-        .regex(
-          PHONE_REGEX,
-          "Enter a valid mobile number with +91 country code (+91 XXXXX XXXXX)."
-        )
-    ),
+  name: baseNameSchema,
+  phone: basePhoneSchema,
   whatsappNumber: z
     .string()
     .transform((v) => normalizePhone(v))
@@ -60,16 +87,7 @@ export const enquiryPayloadSchema = z.object({
           "Enter a valid WhatsApp number with +91 country code (+91 XXXXX XXXXX)."
         )
     ),
-  email: z
-    .string()
-    .transform((v) => sanitizeText(v))
-    .pipe(
-      z
-        .string()
-        .min(1, "Email address is required.")
-        .email("Please enter a valid email address.")
-        .max(254, "Email address must be 254 characters or fewer.")
-    ),
+  email: optionalEmailSchema,
   service: z.enum(ENQUIRY_SERVICES, {
     errorMap: () => ({ message: "Please select a project type." }),
   }),
@@ -85,21 +103,58 @@ export const enquiryPayloadSchema = z.object({
   budgetRange: z.enum(ENQUIRY_BUDGET_RANGES, {
     errorMap: () => ({ message: "Please select an estimated budget range." }),
   }),
-  message: z
-    .string()
-    .transform((v) => sanitizeText(v, true))
-    .pipe(
-      z
-        .string()
-        .min(20, "Please describe your project requirements in at least 20 characters.")
-        .max(2000, "Project requirements must be 2,000 characters or fewer.")
-    ),
+  message: baseMessageSchema,
   consent: z.literal(true, {
     errorMap: () => ({
       message: "Please confirm consent so our studio can respond to your enquiry.",
     }),
   }),
-  // Hidden honeypot anti-spam field: must remain empty
+  sourcePage: z
+    .string()
+    .optional()
+    .default("/")
+    .transform((v) => sanitizeText(v).slice(0, 120) || "/"),
+  hp_reference: z.string().optional().default(""),
+});
+
+/**
+ * Server API schema for POST /api/enquiry:
+ * strictly requires name, phone, and message (trimmed + bounded) while validating
+ * optional email, whatsappNumber, service, location, budgetRange, consent, and sourcePage.
+ */
+export const enquiryApiSchema = z.object({
+  name: baseNameSchema,
+  phone: basePhoneSchema,
+  whatsappNumber: z
+    .string()
+    .optional()
+    .default("")
+    .transform((v) => normalizePhone(v))
+    .refine(
+      (v) => v === "" || PHONE_REGEX.test(v),
+      "Enter a valid WhatsApp number with +91 country code (+91 XXXXX XXXXX)."
+    ),
+  email: optionalEmailSchema,
+  service: z.enum(ENQUIRY_SERVICES).optional().default("Other"),
+  location: z
+    .string()
+    .optional()
+    .default("")
+    .transform((v) => sanitizeText(v).slice(0, 180)),
+  budgetRange: z.enum(ENQUIRY_BUDGET_RANGES).optional().default("Not sure"),
+  message: baseMessageSchema,
+  consent: z
+    .boolean()
+    .optional()
+    .default(true)
+    .refine((v) => v === true, {
+      message: "Please confirm consent so our studio can respond to your enquiry.",
+    }),
+  sourcePage: z
+    .string()
+    .optional()
+    .default("/")
+    .transform((v) => sanitizeText(v).slice(0, 120) || "/"),
   hp_reference: z.string().optional().default(""),
 });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { enquiryPayloadSchema, normalizePhone } from "@/lib/enquiry-schema";
+import { enquiryApiSchema, enquiryPayloadSchema, normalizePhone } from "@/lib/enquiry-schema";
 import { checkEnquiryRateLimit } from "@/lib/rate-limit";
 
 const VALID_BASE = {
@@ -12,10 +12,11 @@ const VALID_BASE = {
   budgetRange: "₹25–50 lakh" as const,
   message: "Looking for 2-storey residential planning and civil turnkey execution.",
   consent: true as const,
+  sourcePage: "/",
   hp_reference: "",
 };
 
-describe("Enquiry form schema (Phase B)", () => {
+describe("Enquiry form schema (Task 2)", () => {
   it("normalizes and validates +91 mobile and WhatsApp numbers", () => {
     expect(normalizePhone("+91 88056 37613")).toBe("+918805637613");
     expect(enquiryPayloadSchema.safeParse(VALID_BASE).success).toBe(true);
@@ -30,8 +31,14 @@ describe("Enquiry form schema (Phase B)", () => {
     expect(badWhatsApp.success).toBe(false);
   });
 
-  it("requires email, location, budget range, and 20-2000 char requirements", () => {
-    expect(enquiryPayloadSchema.safeParse({ ...VALID_BASE, email: "" }).success).toBe(false);
+  it("allows optional email while validating format when provided", () => {
+    expect(enquiryPayloadSchema.safeParse({ ...VALID_BASE, email: "" }).success).toBe(true);
+    expect(enquiryPayloadSchema.safeParse({ ...VALID_BASE, email: "bad-email" }).success).toBe(
+      false
+    );
+  });
+
+  it("requires name, phone, location, budget range, and 20-2000 char message on UI", () => {
     expect(enquiryPayloadSchema.safeParse({ ...VALID_BASE, location: "" }).success).toBe(false);
     expect(enquiryPayloadSchema.safeParse({ ...VALID_BASE, budgetRange: "" }).success).toBe(false);
     expect(enquiryPayloadSchema.safeParse({ ...VALID_BASE, message: "Too short" }).success).toBe(
@@ -40,9 +47,10 @@ describe("Enquiry form schema (Phase B)", () => {
     expect(
       enquiryPayloadSchema.safeParse({ ...VALID_BASE, message: "a".repeat(2001) }).success
     ).toBe(false);
+    expect(enquiryApiSchema.safeParse({ name: "Visitor", phone: "+91 88056 37613", message: "Minimal valid project enquiry description." }).success).toBe(true);
   });
 
-  it("requires consent checkbox", () => {
+  it("requires consent checkbox on UI", () => {
     const missingConsent = enquiryPayloadSchema.safeParse({
       ...VALID_BASE,
       consent: false,

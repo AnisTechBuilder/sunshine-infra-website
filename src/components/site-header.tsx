@@ -31,6 +31,30 @@ export function SiteHeader() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  function handleAnchorClick(
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    closeDrawer = false
+  ) {
+    if (closeDrawer) {
+      setMobileMenuOpen(false);
+    }
+    if (href === "#team" && isHomePage) {
+      event.preventDefault();
+      const targetId = "team";
+      const scrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      window.requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+          window.history.replaceState(null, "", "#team");
+        }
+      });
+    }
+  }
+
   // Focus trap, Escape key, and body scroll lock for full-screen mobile menu
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -106,17 +130,21 @@ export function SiteHeader() {
         </Link>
 
         {/* Primary Navigation (Desktop) */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8 xl:gap-10">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7 xl:gap-9">
           {HEADER_NAV_LINKS.map((item) => {
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const isAnchor = item.href.startsWith("#");
+            const resolvedHref = isAnchor ? (isHomePage ? item.href : `/${item.href}`) : item.href;
+            const isActive = isAnchor
+              ? false
+              : item.href === "/"
+              ? pathname === "/"
+              : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}
-                href={item.href}
-                className={`whitespace-nowrap font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold ${
+                href={resolvedHref}
+                onClick={(event) => handleAnchorClick(event, item.href)}
+                className={`whitespace-nowrap font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold ${
                   isActive ? "text-champagne-gold" : ""
                 }`}
               >
@@ -196,16 +224,19 @@ export function SiteHeader() {
 
           <nav aria-label="Full-screen mobile navigation" className="flex flex-col gap-2 py-8">
             {HEADER_NAV_LINKS.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const isAnchor = item.href.startsWith("#");
+              const resolvedHref = isAnchor ? (isHomePage ? item.href : `/${item.href}`) : item.href;
+              const isActive = isAnchor
+                ? false
+                : item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center min-h-[48px] font-label text-label-lg uppercase border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold ${
+                  href={resolvedHref}
+                  onClick={(event) => handleAnchorClick(event, item.href, true)}
+                  className={`flex items-center min-h-[48px] font-label text-label-lg uppercase border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-gold ${
                     isActive ? "text-antique-gold" : "text-on-surface"
                   }`}
                 >
@@ -213,15 +244,6 @@ export function SiteHeader() {
                 </Link>
               );
             })}
-            <Link
-              href="/team"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center min-h-[48px] font-label text-label-lg uppercase border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold ${
-                pathname === "/team" ? "text-antique-gold" : "text-on-surface"
-              }`}
-            >
-              Our Team
-            </Link>
             {ENABLE_PORTAL && (
               <Link
                 href="/portal/login"

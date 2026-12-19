@@ -2,6 +2,8 @@ import "server-only";
 import { getSiteBaseUrl } from "@/lib/site-url";
 import { getSupabaseAdminClient } from "@/lib/supabase-server";
 
+export type ChannelDeliveryStatus = "sent" | "failed" | "not_configured";
+
 export interface EnquiryNotificationPayload {
   id: string;
   reference: string;
@@ -13,23 +15,23 @@ export interface EnquiryNotificationPayload {
   location: string;
   budgetRange: string;
   requirements: string;
+  sourcePage?: string;
   createdAt: string;
 }
 
 export interface DispatchOutcome {
   channel: "dashboard" | "email" | "whatsapp";
-  status: "sent" | "failed";
+  status: ChannelDeliveryStatus;
   providerMessageId: string | null;
   error: string | null;
   dryRun?: boolean;
 }
 
+const STUDIO_PRIMARY_EMAIL = "sunshineinfra10@gmail.com";
+
 function isDryRunEnabled(override?: boolean): boolean {
-  if (override) return true;
-  return (
-    process.env.NOTIFICATION_DRY_RUN === "true" ||
-    process.env.NODE_ENV === "test"
-  );
+  if (override === true) return true;
+  return process.env.NOTIFICATION_DRY_RUN === "true";
 }
 
 function escapeHtml(text: string): string {
@@ -43,20 +45,28 @@ function escapeHtml(text: string): string {
 
 export function formatEnquiryEmailContent(enquiry: EnquiryNotificationPayload) {
   const portalUrl = `${getSiteBaseUrl()}/portal/enquiries?id=${encodeURIComponent(enquiry.id)}`;
-  const subject = `[SUNSHINE INFRA] New Enquiry ${enquiry.reference} – ${enquiry.projectType} (${enquiry.location})`;
+  const locationLabel = enquiry.location || "Not specified";
+  const subject = `[SUNSHINE INFRA] New Enquiry ${enquiry.reference} – ${enquiry.projectType} (${locationLabel})`;
+  const submittedAt = new Date(enquiry.createdAt).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
 
   const text = [
     `New Website Project Enquiry: ${enquiry.reference}`,
+    `Submitted At: ${submittedAt} IST`,
+    `Source Page: ${enquiry.sourcePage || "/"}`,
     `---------------------------------------------------`,
     `Full Name: ${enquiry.name}`,
-    `Mobile: ${enquiry.mobile}`,
+    `Phone: ${enquiry.mobile}`,
     `WhatsApp: ${enquiry.whatsappNumber}`,
-    `Email: ${enquiry.email}`,
+    `Visitor Email: ${enquiry.email || "Not provided"}`,
     `Project Type: ${enquiry.projectType}`,
-    `Location: ${enquiry.location}`,
+    `Location: ${locationLabel}`,
     `Budget Range: ${enquiry.budgetRange}`,
     ``,
-    `Requirements:`,
+    `Message / Requirements:`,
     enquiry.requirements,
     ``,
     `Open in Dashboard: ${portalUrl}`,
@@ -66,18 +76,19 @@ export function formatEnquiryEmailContent(enquiry: EnquiryNotificationPayload) {
     <div style="font-family: Inter, Arial, sans-serif; background:#F4F0E8; color:#242321; padding:24px;">
       <div style="max-width:620px; margin:0 auto; background:#ffffff; border:1px solid #DED2C0; border-top:4px solid #B99A64; padding:24px;">
         <p style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#A88650; margin:0 0 8px;">SUNSHINE INFRA – Saad Nadaf Architects</p>
-        <h1 style="font-size:22px; margin:0 0 16px;">New Enquiry ${escapeHtml(enquiry.reference)}</h1>
+        <h1 style="font-size:22px; margin:0 0 6px;">New Enquiry ${escapeHtml(enquiry.reference)}</h1>
+        <p style="font-size:12px; color:#77716A; margin:0 0 18px;">Submitted ${escapeHtml(submittedAt)} IST · Source: ${escapeHtml(enquiry.sourcePage || "/")}</p>
         <table style="width:100%; border-collapse:collapse; font-size:14px;">
           <tr><td style="padding:6px 0; color:#77716A; width:140px;">Name</td><td style="padding:6px 0;"><strong>${escapeHtml(enquiry.name)}</strong></td></tr>
-          <tr><td style="padding:6px 0; color:#77716A;">Mobile</td><td style="padding:6px 0;">${escapeHtml(enquiry.mobile)}</td></tr>
+          <tr><td style="padding:6px 0; color:#77716A;">Phone</td><td style="padding:6px 0;">${escapeHtml(enquiry.mobile)}</td></tr>
           <tr><td style="padding:6px 0; color:#77716A;">WhatsApp</td><td style="padding:6px 0;">${escapeHtml(enquiry.whatsappNumber)}</td></tr>
-          <tr><td style="padding:6px 0; color:#77716A;">Email</td><td style="padding:6px 0;">${escapeHtml(enquiry.email)}</td></tr>
+          <tr><td style="padding:6px 0; color:#77716A;">Email</td><td style="padding:6px 0;">${escapeHtml(enquiry.email || "Not provided")}</td></tr>
           <tr><td style="padding:6px 0; color:#77716A;">Project Type</td><td style="padding:6px 0;">${escapeHtml(enquiry.projectType)}</td></tr>
-          <tr><td style="padding:6px 0; color:#77716A;">Location</td><td style="padding:6px 0;">${escapeHtml(enquiry.location)}</td></tr>
+          <tr><td style="padding:6px 0; color:#77716A;">Location</td><td style="padding:6px 0;">${escapeHtml(locationLabel)}</td></tr>
           <tr><td style="padding:6px 0; color:#77716A;">Budget Range</td><td style="padding:6px 0;">${escapeHtml(enquiry.budgetRange)}</td></tr>
         </table>
         <div style="margin-top:16px; padding:12px; background:#F4F0E8; border:1px solid #DED2C0;">
-          <p style="margin:0 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#77716A;">Requirements</p>
+          <p style="margin:0 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#77716A;">Message / Requirements</p>
           <p style="margin:0; white-space:pre-line; font-size:14px;">${escapeHtml(enquiry.requirements)}</p>
         </div>
         <p style="margin:20px 0 0;">
@@ -91,7 +102,11 @@ export function formatEnquiryEmailContent(enquiry: EnquiryNotificationPayload) {
 }
 
 export function formatWhatsAppTemplateBody(enquiry: EnquiryNotificationPayload) {
-  const recipient = (process.env.WHATSAPP_ADMIN_RECIPIENT ?? "").replace(/[^\d]/g, "");
+  const rawRecipient =
+    process.env.WHATSAPP_TO?.trim() ||
+    process.env.WHATSAPP_ADMIN_RECIPIENT?.trim() ||
+    "918805637613";
+  const recipient = rawRecipient.replace(/[^\d]/g, "");
   const templateName = process.env.WHATSAPP_TEMPLATE_NAME?.trim() || "new_enquiry_alert";
 
   return {
@@ -108,7 +123,7 @@ export function formatWhatsAppTemplateBody(enquiry: EnquiryNotificationPayload) 
             { type: "text", text: enquiry.name },
             { type: "text", text: enquiry.mobile },
             { type: "text", text: enquiry.projectType },
-            { type: "text", text: enquiry.location },
+            { type: "text", text: enquiry.location || "Not specified" },
             { type: "text", text: enquiry.budgetRange },
             { type: "text", text: enquiry.reference },
             { type: "text", text: "Please check the portal dashboard for full enquiry details." },
@@ -122,7 +137,7 @@ export function formatWhatsAppTemplateBody(enquiry: EnquiryNotificationPayload) 
 async function fetchWithRetry(
   url: string,
   init: RequestInit,
-  maxRetries = 2
+  maxRetries = 1
 ): Promise<Response> {
   let lastError: unknown;
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
@@ -160,19 +175,32 @@ export async function sendResendEmailNotification(
   }
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.EMAIL_FROM?.trim();
-  const to = options?.overrideRecipient?.trim() || process.env.ENQUIRY_NOTIFICATION_EMAIL?.trim();
+  const from = process.env.MAIL_FROM?.trim() || process.env.EMAIL_FROM?.trim();
+  const to =
+    options?.overrideRecipient?.trim() ||
+    process.env.ENQUIRY_NOTIFICATION_EMAIL?.trim() ||
+    STUDIO_PRIMARY_EMAIL;
 
-  if (!apiKey || !from || !to) {
+  if (!apiKey || !from) {
     return {
       channel: "email",
-      status: "failed",
+      status: "not_configured",
       providerMessageId: null,
-      error: "Email notification credentials (RESEND_API_KEY, EMAIL_FROM, ENQUIRY_NOTIFICATION_EMAIL) are not configured.",
+      error: "Email delivery is not configured (RESEND_API_KEY or MAIL_FROM missing).",
     };
   }
 
   const { subject, html, text } = formatEnquiryEmailContent(enquiry);
+  const requestPayload: Record<string, unknown> = {
+    from,
+    to: [to],
+    subject: options?.subjectPrefix ? `${options.subjectPrefix} ${subject}` : subject,
+    html,
+    text,
+  };
+  if (enquiry.email && enquiry.email.trim().length > 0) {
+    requestPayload.reply_to = enquiry.email.trim();
+  }
 
   try {
     const response = await fetchWithRetry("https://api.resend.com/emails", {
@@ -181,13 +209,7 @@ export async function sendResendEmailNotification(
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        subject: options?.subjectPrefix ? `${options.subjectPrefix} ${subject}` : subject,
-        html,
-        text,
-      }),
+      body: JSON.stringify(requestPayload),
     });
 
     const data = (await response.json().catch(() => ({}))) as {
@@ -197,11 +219,13 @@ export async function sendResendEmailNotification(
     };
 
     if (!response.ok || !data.id) {
+      const reason = data.message ?? data.error?.message ?? `Resend HTTP ${response.status}`;
+      console.error(`[enquiry:${enquiry.id}] Email delivery failed: ${reason}`);
       return {
         channel: "email",
         status: "failed",
         providerMessageId: null,
-        error: data.message ?? data.error?.message ?? `Resend HTTP ${response.status}`,
+        error: reason,
       };
     }
 
@@ -212,11 +236,13 @@ export async function sendResendEmailNotification(
       error: null,
     };
   } catch (err) {
+    const reason = err instanceof Error ? err.message : "Failed to call Resend API.";
+    console.error(`[enquiry:${enquiry.id}] Email delivery exception: ${reason}`);
     return {
       channel: "email",
       status: "failed",
       providerMessageId: null,
-      error: err instanceof Error ? err.message : "Failed to call Resend API.",
+      error: reason,
     };
   }
 }
@@ -235,17 +261,20 @@ export async function sendWhatsAppAdminNotification(
     };
   }
 
-  const token = process.env.WHATSAPP_ACCESS_TOKEN?.trim();
+  const token =
+    process.env.WHATSAPP_TOKEN?.trim() || process.env.WHATSAPP_ACCESS_TOKEN?.trim();
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
-  const recipient = (process.env.WHATSAPP_ADMIN_RECIPIENT ?? "").replace(/[^\d]/g, "");
+  const rawRecipient =
+    process.env.WHATSAPP_TO?.trim() || process.env.WHATSAPP_ADMIN_RECIPIENT?.trim();
+  const recipient = (rawRecipient ?? "").replace(/[^\d]/g, "");
 
   if (!token || !phoneNumberId || !recipient) {
     return {
       channel: "whatsapp",
-      status: "failed",
+      status: "not_configured",
       providerMessageId: null,
       error:
-        "WhatsApp Business Cloud credentials (WHATSAPP_ACCESS_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_ADMIN_RECIPIENT) are not configured.",
+        "WhatsApp Business Cloud API is not configured (WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, or WHATSAPP_TO missing).",
     };
   }
 
@@ -271,11 +300,13 @@ export async function sendWhatsAppAdminNotification(
 
     const msgId = data.messages?.[0]?.id;
     if (!response.ok || !msgId) {
+      const reason = data.error?.message ?? `WhatsApp Cloud API HTTP ${response.status}`;
+      console.error(`[enquiry:${enquiry.id}] WhatsApp delivery failed: ${reason}`);
       return {
         channel: "whatsapp",
         status: "failed",
         providerMessageId: null,
-        error: data.error?.message ?? `WhatsApp Cloud API HTTP ${response.status}`,
+        error: reason,
       };
     }
 
@@ -286,11 +317,13 @@ export async function sendWhatsAppAdminNotification(
       error: null,
     };
   } catch (err) {
+    const reason = err instanceof Error ? err.message : "Failed to call WhatsApp Cloud API.";
+    console.error(`[enquiry:${enquiry.id}] WhatsApp delivery exception: ${reason}`);
     return {
       channel: "whatsapp",
       status: "failed",
       providerMessageId: null,
-      error: err instanceof Error ? err.message : "Failed to call WhatsApp Cloud API.",
+      error: reason,
     };
   }
 }
@@ -327,10 +360,12 @@ export async function dispatchAndRecordEnquiryNotifications(
           ? await sendResendEmailNotification(enquiry)
           : await sendWhatsAppAdminNotification(enquiry);
 
+      const dbStatus = result.status === "sent" ? "sent" : "failed";
+
       await admin
         .from("enquiry_notifications")
         .update({
-          status: result.status,
+          status: dbStatus,
           attempts: Number(existing?.attempts ?? 0) + 1,
           provider_message_id: result.providerMessageId,
           error: result.error,
@@ -338,6 +373,18 @@ export async function dispatchAndRecordEnquiryNotifications(
         })
         .eq("enquiry_id", enquiry.id)
         .eq("channel", channel);
+
+      if (channel === "email") {
+        await admin
+          .from("enquiries")
+          .update({ email_status: result.status })
+          .eq("id", enquiry.id);
+      } else {
+        await admin
+          .from("enquiries")
+          .update({ whatsapp_status: result.status })
+          .eq("id", enquiry.id);
+      }
 
       outcomes.push(result);
     }
