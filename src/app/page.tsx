@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import {
   EXPERTISE_DISCIPLINES,
   HOME_CONTENT,
-  TEAM_CONTENT,
 } from "@content/site-content";
 import { getPublicProjects } from "@/lib/projects-data";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
@@ -12,6 +11,7 @@ import { EnquiryForm } from "@/components/enquiry-form";
 import { HeroWalkthroughVideo } from "@/components/hero-walkthrough-video";
 import { PlaceholderBadge } from "@/components/placeholder-badge";
 import { StudioContactCard } from "@/components/studio-contact-card";
+import { TeamSection } from "@/components/team-section";
 
 export const dynamic = "force-dynamic";
 
@@ -118,6 +118,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* OUR TEAM */}
+      <TeamSection />
 
       {/* 4. EXPERTISE: Four service cards */}
       <section id="services" className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg">
@@ -300,56 +303,6 @@ export default async function HomePage() {
                 </p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. TEAM: Single clean block until approved profiles are provided */}
-      <section id="team" className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-10 md:gap-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end">
-            <div className="md:col-span-6 flex flex-col gap-3">
-              <span className="font-label text-label-md uppercase text-on-surface-variant">
-                {HOME_CONTENT.teamSection.eyebrow}
-              </span>
-              <h2 className="font-headline text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.25] text-on-surface">
-                {HOME_CONTENT.teamSection.title}
-              </h2>
-            </div>
-            <div className="md:col-span-5 md:col-start-8 flex flex-col gap-4">
-              <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                {HOME_CONTENT.teamSection.description}
-              </p>
-              <div>
-                <Link
-                  href={HOME_CONTENT.teamSection.ctaHref}
-                  className="group inline-flex items-center gap-2 min-h-[44px] border-b border-champagne-gold pb-1 font-label text-label-md uppercase text-on-surface hover:text-on-surface-variant"
-                >
-                  {HOME_CONTENT.teamSection.ctaLabel}
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-sand-linen border-t-2 border-champagne-gold p-8 md:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="flex flex-col gap-2 max-w-2xl">
-              <div className="flex items-center gap-3">
-                <h3 className="font-headline text-headline-md text-on-surface">
-                  {TEAM_CONTENT.comingSoonTitle}
-                </h3>
-                <PlaceholderBadge label="Placeholder" />
-              </div>
-              <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                {TEAM_CONTENT.comingSoonDescription}
-              </p>
-            </div>
-            <Link
-              href={HOME_CONTENT.teamSection.ctaHref}
-              className="shrink-0 inline-flex items-center justify-center min-h-[44px] border border-matte-black px-6 py-3 font-label text-label-md uppercase text-on-surface transition-colors hover:bg-matte-black hover:text-warm-ivory"
-            >
-              {HOME_CONTENT.teamSection.ctaLabel}
-            </Link>
           </div>
         </div>
       </section>

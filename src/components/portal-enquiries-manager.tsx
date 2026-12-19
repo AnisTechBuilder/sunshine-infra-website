@@ -7,7 +7,6 @@ import {
   Clock,
   Download,
   RefreshCw,
-  RotateCw,
   Send,
 } from "lucide-react";
 import {
@@ -49,7 +48,6 @@ export function PortalEnquiriesManager({
   // Note & action state
   const [noteInput, setNoteInput] = useState("");
   const [saving, setSaving] = useState(false);
-  const [retryingKey, setRetryingKey] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -189,36 +187,6 @@ export function PortalEnquiriesManager({
       setStatusMessage("Internal note added.");
     } finally {
       setSaving(false);
-    }
-  }
-
-  async function handleRetryNotification(enquiryId: string, channel: "email" | "whatsapp") {
-    setError(null);
-    setStatusMessage(null);
-    setRetryingKey(`${enquiryId}:${channel}`);
-    try {
-      const res = await fetch(`/api/portal/enquiries/${enquiryId}/retry`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ channel }),
-      });
-      const result = (await res.json()) as {
-        ok?: boolean;
-        error?: string;
-        outcome?: { status: string; error?: string | null };
-      };
-      if (!res.ok || !result.ok) {
-        setError(result.error ?? "Retry failed.");
-        return;
-      }
-      await fetchEnquiries();
-      setStatusMessage(
-        result.outcome?.status === "sent"
-          ? `${channel.toUpperCase()} notification delivered.`
-          : `${channel.toUpperCase()} retry recorded: ${result.outcome?.error ?? "failed"}`
-      );
-    } finally {
-      setRetryingKey(null);
     }
   }
 
@@ -683,23 +651,6 @@ export function PortalEnquiriesManager({
                           {notif.error}
                         </p>
                       )}
-                      {notif.status !== "sent" &&
-                        (notif.channel === "email" || notif.channel === "whatsapp") && (
-                          <button
-                            type="button"
-                            disabled={retryingKey === `${selectedEnquiry.id}:${notif.channel}`}
-                            onClick={() =>
-                              void handleRetryNotification(
-                                selectedEnquiry.id,
-                                notif.channel as "email" | "whatsapp"
-                              )
-                            }
-                            className="mt-auto inline-flex items-center justify-center gap-1.5 min-h-[38px] border border-matte-black px-3 py-1 font-label text-label-sm uppercase hover:bg-matte-black hover:text-warm-ivory"
-                          >
-                            <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Retry {notif.channel}</span>
-                          </button>
-                        )}
                     </div>
                   ))}
                 </div>

@@ -109,6 +109,7 @@ export const SITE_META = {
 export const HEADER_NAV_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Team", href: "#team" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
   { label: "Contact", href: "/contact" },
