@@ -16,9 +16,16 @@ export const TEAM_MEMBERS = [
   {
     name: "Er. Namira Tamboli",
     role: "Design Engineer",
-    qualification: "B.Tech (Civil)",
+    qualification: "B.Tech (Civil Engineer)",
     photo: "/team/namira.jpg",
     alt: "Er. Namira Tamboli, Design Engineer of SUNSHINE INFRA",
+  },
+  {
+    name: "Er. Saeed Patel",
+    role: "Civil Engineer",
+    qualification: "B.Tech (Civil)",
+    photo: "/team/saeed-patel.jpg",
+    alt: "Er. Saeed Patel, Civil Engineer of SUNSHINE INFRA",
   },
   {
     name: "Shubhada Kharat",
