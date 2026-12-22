@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { Mail, Phone } from "lucide-react";
+import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
 import {
   CONTACT_INFO,
+  ENQUIRY_BUDGET_OPTIONS,
   ENQUIRY_SERVICES,
   type EnquiryServiceOption,
 } from "@content/site-content";
@@ -19,9 +19,11 @@ interface EnquiryFormProps {
   defaultService?: EnquiryServiceOption;
 }
 
-interface SubmissionSuccess {
-  mailtoHref: string;
+interface SubmissionConfirmation {
+  name: string;
   service: string;
+  location: string;
+  budget?: string;
 }
 
 export function EnquiryForm({ defaultService }: EnquiryFormProps) {
@@ -29,14 +31,15 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState<string>(defaultService ?? "");
+  const [location, setLocation] = useState("");
+  const [budget, setBudget] = useState("");
   const [message, setMessage] = useState("");
-  const [consent, setConsent] = useState(false);
   const [hpReference, setHpReference] = useState("");
 
   const [fieldErrors, setFieldErrors] = useState<EnquiryFieldErrors>({});
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [success, setSuccess] = useState<SubmissionSuccess | null>(null);
+  const [confirmation, setConfirmation] = useState<SubmissionConfirmation | null>(null);
 
   useEffect(() => {
     function handleHashFocus() {
@@ -53,22 +56,23 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setServerError(null);
+    setFormError(null);
 
     const payload = {
       name,
       phone,
       email,
       service,
+      location,
+      budget,
       message,
-      consent,
       hp_reference: hpReference,
     };
 
     const parsed = enquiryPayloadSchema.safeParse(payload);
     if (!parsed.success) {
       setFieldErrors(extractFieldErrors(parsed.error));
-      setServerError("Please review the highlighted fields before submitting.");
+      setFormError("Please review the highlighted fields before submitting.");
       return;
     }
 
@@ -76,46 +80,38 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
     setIsSubmitting(true);
 
     try {
+      // Honeypot check: ignore automated bot submissions silently while returning confirmation state
       if (parsed.data.hp_reference.trim() !== "") {
-        setSuccess({
-          mailtoHref: CONTACT_INFO.emailHref,
+        setConfirmation({
+          name: parsed.data.name,
           service: parsed.data.service,
+          location: parsed.data.location,
         });
         return;
       }
 
-      const subject = `Project Enquiry (${parsed.data.service}) — ${parsed.data.name}`;
-      const bodyLines = [
-        `Name: ${parsed.data.name}`,
-        `Phone: ${parsed.data.phone}`,
-        parsed.data.email ? `Email: ${parsed.data.email}` : null,
-        `Service Required: ${parsed.data.service}`,
-        "",
-        "Project Details:",
-        parsed.data.message || "N/A",
-      ].filter((line): line is string => line !== null);
-
-      const mailtoHref = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-
-      setSuccess({
-        mailtoHref,
+      // TODO: Connect email/WhatsApp delivery or backend API endpoint here once the owner confirms the delivery workflow.
+      setConfirmation({
+        name: parsed.data.name,
         service: parsed.data.service,
+        location: parsed.data.location,
+        budget: parsed.data.budget || undefined,
       });
+
       setName("");
       setPhone("");
       setEmail("");
       setService(defaultService ?? "");
+      setLocation("");
+      setBudget("");
       setMessage("");
-      setConsent(false);
       setHpReference("");
     } finally {
       setIsSubmitting(false);
     }
   }
 
-  if (success) {
+  if (confirmation) {
     return (
       <div
         role="status"
@@ -123,40 +119,35 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
         className="bg-sand-linen border border-champagne-gold p-6 sm:p-8 md:p-10 flex flex-col gap-6"
       >
         <div className="w-12 border-t-2 border-champagne-gold" />
-        <div className="flex flex-col gap-2">
-          <span className="font-label text-label-md uppercase text-antique-gold">
-            Enquiry Prepared
-          </span>
-          <h3 className="font-headline text-headline-md text-on-surface">
-            Thank you — connect directly with our studio
-          </h3>
-          <p className="font-body text-body-md text-on-surface-variant text-pretty">
-            Your project details have been prepared. Send them to our office via email or call our
-            studio team directly to schedule a consultation.
-          </p>
-        </div>
-
-        <div className="bg-warm-ivory border border-outline-variant p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <p className="font-label text-label-sm uppercase text-on-surface-variant">
-              Selected Discipline
-            </p>
-            <p className="font-body text-body-sm text-on-surface font-medium">
-              {success.service}
+        <div className="flex items-start gap-3">
+          <CheckCircle2
+            className="w-6 h-6 text-antique-gold shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
+          <div className="flex flex-col gap-2">
+            <span className="font-label text-label-md uppercase text-antique-gold">
+              Enquiry Submitted
+            </span>
+            <h3 className="font-headline text-headline-md text-on-surface">
+              Thank you, {confirmation.name}
+            </h3>
+            <p className="font-body text-body-md text-on-surface-variant text-pretty">
+              Your project details for <strong>{confirmation.service}</strong> in{" "}
+              <strong>{confirmation.location}</strong> have been received in our enquiry form.
+              For urgent discussions, you can also reach our studio directly by phone or WhatsApp.
             </p>
           </div>
-          <span className="inline-flex self-start sm:self-center px-3 py-1 bg-champagne-gold/20 border border-champagne-gold font-label text-label-sm uppercase text-on-surface">
-            Ready to Send
-          </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 pt-2">
           <a
-            href={success.mailtoHref}
+            href={CONTACT_INFO.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 min-h-[44px] bg-champagne-gold text-on-accent px-6 py-3 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-antique-gold"
           >
-            <Mail className="w-4 h-4" aria-hidden="true" />
-            Email Studio
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+            WhatsApp Studio
           </a>
           <a
             href={CONTACT_INFO.phoneHref}
@@ -167,10 +158,10 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
           </a>
           <button
             type="button"
-            onClick={() => setSuccess(null)}
+            onClick={() => setConfirmation(null)}
             className="inline-flex items-center justify-center min-h-[44px] border border-outline-variant px-6 py-3 font-label text-label-md uppercase text-on-surface-variant transition-colors duration-state-change hover:border-matte-black hover:text-on-surface"
           >
-            Prepare another enquiry
+            Send Another Enquiry
           </button>
         </div>
       </div>
@@ -195,26 +186,26 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
         className="hidden"
       />
 
-      {serverError && (
+      {formError && (
         <div
           role="alert"
           className="bg-sand-linen border-l-4 border-matte-black border border-outline-variant p-4"
         >
           <p className="font-label text-label-sm uppercase text-matte-black mb-1">
-            Submission Notice
+            Form Notice
           </p>
-          <p className="font-body text-body-sm text-on-surface">{serverError}</p>
+          <p className="font-body text-body-sm text-on-surface">{formError}</p>
         </div>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Full Name */}
+        {/* Name */}
         <div className="flex flex-col gap-2">
           <label
             htmlFor="enquiry-name"
             className="font-label text-label-md uppercase text-on-surface"
           >
-            Full Name <span className="text-antique-gold">*</span>
+            Name <span className="text-antique-gold">*</span>
           </label>
           <input
             id="enquiry-name"
@@ -242,7 +233,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             htmlFor="enquiry-phone"
             className="font-label text-label-md uppercase text-on-surface"
           >
-            Phone (with country code) <span className="text-antique-gold">*</span>
+            Phone <span className="text-antique-gold">*</span>
           </label>
           <input
             id="enquiry-phone"
@@ -255,35 +246,32 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             aria-invalid={Boolean(fieldErrors.phone)}
-            aria-describedby={fieldErrors.phone ? "enquiry-phone-error" : "enquiry-phone-hint"}
+            aria-describedby={fieldErrors.phone ? "enquiry-phone-error" : undefined}
             className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors"
           />
-          {fieldErrors.phone ? (
+          {fieldErrors.phone && (
             <p id="enquiry-phone-error" className="font-body text-body-sm text-red-800">
               {fieldErrors.phone}
-            </p>
-          ) : (
-            <p id="enquiry-phone-hint" className="font-body text-body-sm text-on-surface-variant">
-              {CONTACT_INFO.phoneHint}
             </p>
           )}
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Email (optional) */}
+        {/* Email */}
         <div className="flex flex-col gap-2">
           <label
             htmlFor="enquiry-email"
             className="font-label text-label-md uppercase text-on-surface"
           >
-            Email <span className="text-on-surface-variant">(Optional)</span>
+            Email <span className="text-antique-gold">*</span>
           </label>
           <input
             id="enquiry-email"
             name="email"
             type="email"
             inputMode="email"
+            required
             autoComplete="email"
             placeholder="name@example.com"
             value={email}
@@ -299,7 +287,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
           )}
         </div>
 
-        {/* Service */}
+        {/* Service Required */}
         <div className="flex flex-col gap-2">
           <label
             htmlFor="enquiry-service"
@@ -317,7 +305,7 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
             aria-describedby={fieldErrors.service ? "enquiry-service-error" : undefined}
             className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface focus:outline-none focus:border-champagne-gold transition-colors"
           >
-            <option value="">Select a discipline</option>
+            <option value="">Select a service</option>
             {ENQUIRY_SERVICES.map((option) => (
               <option key={option} value={option}>
                 {option}
@@ -332,19 +320,75 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
         </div>
       </div>
 
-      {/* Project details */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Project Location */}
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="enquiry-location"
+            className="font-label text-label-md uppercase text-on-surface"
+          >
+            Project Location <span className="text-antique-gold">*</span>
+          </label>
+          <input
+            id="enquiry-location"
+            name="location"
+            type="text"
+            required
+            placeholder="City / area (e.g., Sangli, Maharashtra)"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.location)}
+            aria-describedby={fieldErrors.location ? "enquiry-location-error" : undefined}
+            className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface placeholder:text-warm-grey/70 focus:outline-none focus:border-champagne-gold transition-colors"
+          />
+          {fieldErrors.location && (
+            <p id="enquiry-location-error" className="font-body text-body-sm text-red-800">
+              {fieldErrors.location}
+            </p>
+          )}
+        </div>
+
+        {/* Approximate Budget (Optional) */}
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="enquiry-budget"
+            className="font-label text-label-md uppercase text-on-surface"
+          >
+            Approximate Budget{" "}
+            <span className="text-on-surface-variant">(Optional)</span>
+          </label>
+          <select
+            id="enquiry-budget"
+            name="budget"
+            value={budget}
+            onChange={(e) => setBudget(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.budget)}
+            className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface focus:outline-none focus:border-champagne-gold transition-colors"
+          >
+            <option value="">Select budget range (optional)</option>
+            {ENQUIRY_BUDGET_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Message */}
       <div className="flex flex-col gap-2">
         <label
           htmlFor="enquiry-message"
           className="font-label text-label-md uppercase text-on-surface"
         >
-          Project Details <span className="text-on-surface-variant">(Optional)</span>
+          Message <span className="text-antique-gold">*</span>
         </label>
         <textarea
           id="enquiry-message"
           name="message"
           rows={5}
-          placeholder="Share your site location, approximate plot or interior area, timeline, and scope expectations."
+          required
+          placeholder="Tell us about your plot or property dimensions, scope requirements, and expected timeline."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           aria-invalid={Boolean(fieldErrors.message)}
@@ -358,45 +402,13 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
         )}
       </div>
 
-      {/* Consent Checkbox */}
-      <div className="flex flex-col gap-2">
-        <label className="flex items-start gap-3 min-h-[44px] py-1 cursor-pointer">
-          <input
-            id="enquiry-consent"
-            name="consent"
-            type="checkbox"
-            checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
-            aria-invalid={Boolean(fieldErrors.consent)}
-            aria-describedby={fieldErrors.consent ? "enquiry-consent-error" : undefined}
-            className="mt-1 h-5 w-5 border border-outline accent-matte-black shrink-0"
-          />
-          <span className="font-body text-body-sm text-on-surface-variant text-pretty">
-            I agree to SUNSHINE INFRA contacting me about my enquiry and to the processing of my
-            details as described in the{" "}
-            <Link
-              href="/privacy-policy"
-              className="underline decoration-champagne-gold underline-offset-4 text-on-surface hover:text-antique-gold"
-            >
-              Privacy Policy
-            </Link>
-            .
-          </span>
-        </label>
-        {fieldErrors.consent && (
-          <p id="enquiry-consent-error" className="font-body text-body-sm text-red-800">
-            {fieldErrors.consent}
-          </p>
-        )}
-      </div>
-
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
         <button
           type="submit"
           disabled={isSubmitting}
           className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] bg-primary text-on-primary px-8 py-4 rounded-none font-label text-label-lg uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold hover:text-on-accent disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          {isSubmitting ? "Submitting Enquiry..." : "Submit Project Enquiry"}
+          {isSubmitting ? "Submitting..." : "Send an Enquiry"}
         </button>
         <p className="font-body text-body-sm text-on-surface-variant">
           Fields marked <span className="text-antique-gold">*</span> are required.

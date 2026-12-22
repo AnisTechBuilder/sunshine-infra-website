@@ -1,24 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import {
-  EXPERTISE_DISCIPLINES,
-  HOME_CONTENT,
-  PROJECTS,
-  TEAM_CONTENT,
-} from "@content/site-content";
+import { HOME_CONTENT, SERVICES } from "@content/site-content";
+import { AchievementCounters } from "@/components/achievement-counters";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { GoogleMapEmbed } from "@/components/google-map-embed";
 import { HeroWalkthroughVideo } from "@/components/hero-walkthrough-video";
-import { PlaceholderBadge } from "@/components/placeholder-badge";
+import { ProjectsGallery } from "@/components/projects-gallery";
 import { StudioContactCard } from "@/components/studio-contact-card";
+import { WhyChooseUsSection } from "@/components/why-choose-us";
 
 export default function HomePage() {
-  const featuredProjects = PROJECTS.filter((project) => project.featuredOnHome).slice(0, 4);
-
   return (
     <main>
-      {/* 2. HERO: Full-bleed sharp walkthrough video, localized text scrim only behind copy */}
+      {/* 1. HERO: Full-bleed sharp walkthrough video */}
       <section
         id="hero"
         className="relative min-h-[620px] sm:min-h-[720px] md:min-h-[820px] flex items-end bg-matte-black overflow-hidden"
@@ -69,7 +65,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. STUDIO INTRODUCTION: Asymmetric layout with generous whitespace */}
+      {/* 2. COUNTERS: Built and kept hidden until customer confirms verified figures */}
+      <AchievementCounters />
+
+      {/* 3. ABOUT US */}
       <section id="about" className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -115,7 +114,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. EXPERTISE: Four service cards */}
+      {/* 4. SERVICES: All 8 service cards with image, title, description, Learn More */}
       <section id="services" className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12 md:gap-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end">
@@ -127,50 +126,73 @@ export default function HomePage() {
                 {HOME_CONTENT.expertiseSection.title}
               </h2>
             </div>
-            <div className="md:col-span-5 md:col-start-8">
+            <div className="md:col-span-5 md:col-start-8 flex flex-col gap-4">
               <p className="font-body text-body-md text-on-surface text-pretty">
                 {HOME_CONTENT.expertiseSection.description}
               </p>
+              <div>
+                <Link
+                  href={HOME_CONTENT.expertiseSection.ctaHref}
+                  className="group inline-flex items-center gap-2 min-h-[44px] border-b border-champagne-gold pb-1 font-label text-label-md uppercase text-on-surface hover:text-antique-gold"
+                >
+                  {HOME_CONTENT.expertiseSection.ctaLabel}
+                  <ArrowRight
+                    className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 items-stretch">
-            {EXPERTISE_DISCIPLINES.map((discipline) => (
-              <Link
-                key={discipline.slug}
-                href={`/services/${discipline.slug}`}
-                data-component-id="card-action"
-                data-component-type="card"
-                data-component-variant="action"
-                className="group h-full flex flex-col justify-between gap-6 bg-warm-ivory border-t-2 border-champagne-gold pt-6 pb-8 px-6 transition-transform duration-hover-reveal ease-hover-reveal hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-antique-gold"
+            {SERVICES.map((service) => (
+              <article
+                key={service.slug}
+                className="group h-full flex flex-col bg-warm-ivory border border-outline-variant border-t-2 border-t-champagne-gold"
               >
-                <div className="flex flex-col gap-4">
-                  <span className="font-label text-label-md uppercase text-on-surface tabular-nums">
-                    {discipline.number}
-                  </span>
-                  <h3 className="font-headline text-headline-md text-on-surface">
-                    {discipline.title}
-                  </h3>
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-container border-b border-outline-variant">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                    className="w-full h-full object-cover transition-transform duration-hover-reveal ease-hover-reveal group-hover:scale-105"
+                  />
                 </div>
-                <div>
-                  <p className="font-body text-body-md text-on-surface text-pretty">
-                    {discipline.shortDescription}
-                  </p>
+                <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+                  <div className="flex flex-col gap-3">
+                    <span className="font-label text-label-sm uppercase text-antique-gold tabular-nums">
+                      {service.number}
+                    </span>
+                    <h3 className="font-headline text-headline-sm text-on-surface">
+                      {service.title}
+                    </h3>
+                    <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+                      {service.shortDescription}
+                    </p>
+                  </div>
+                  <div className="pt-2 border-t border-outline-variant/60">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex items-center gap-2 min-h-[44px] font-label text-label-sm uppercase text-on-surface group-hover:text-antique-gold transition-colors duration-state-change"
+                    >
+                      Learn More
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
-                <div className="pt-2">
-                  <span className="font-label text-label-sm uppercase text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change">
-                    View discipline
-                  </span>
-                </div>
-              </Link>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. SELECTED WORK: Sample project grid */}
+      {/* 5. PROJECTS: Ongoing, Completed & Upcoming with category filters */}
       <section id="projects" className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12 md:gap-16">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-10 md:gap-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-outline-variant pb-8">
             <div className="flex flex-col gap-3">
               <span className="font-label text-label-md uppercase text-on-surface-variant">
@@ -194,63 +216,15 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 md:gap-y-16 items-stretch">
-            {featuredProjects.map((project) => {
-              const isWide = project.aspectVariant === "wide";
-              return (
-                <div
-                  key={project.slug}
-                  className={isWide ? "md:col-span-7" : "md:col-span-5"}
-                >
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    data-component-id="card-interactive"
-                    data-component-type="card"
-                    data-component-variant="interactive"
-                    className="group flex flex-col gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-antique-gold"
-                  >
-                    <div
-                      className={`relative w-full bg-surface-container border border-outline-variant overflow-hidden ${
-                        isWide ? "aspect-[16/10]" : "aspect-[4/3]"
-                      }`}
-                    >
-                      <Image
-                        src={project.coverImage}
-                        alt={project.coverImageAlt}
-                        width={isWide ? 1600 : 1200}
-                        height={isWide ? 1000 : 900}
-                        loading="lazy"
-                        sizes={
-                          isWide
-                            ? "(max-width: 768px) 100vw, 58vw"
-                            : "(max-width: 768px) 100vw, 42vw"
-                        }
-                        className="w-full h-full object-cover transition-transform duration-hover-reveal ease-hover-reveal group-hover:scale-105"
-                      />
-                      {project.isPlaceholder && (
-                        <div className="absolute top-3 left-3">
-                          <PlaceholderBadge label="SAMPLE PROJECT" tone="dark" />
-                        </div>
-                      )}
-                    </div>
-                    <header className="flex flex-col gap-1">
-                      <p className="font-label text-label-md uppercase text-on-surface-variant">
-                        {project.category} · {project.status}
-                      </p>
-                      <h3 className="font-headline text-headline-md text-on-surface group-hover:text-on-surface-variant transition-colors duration-state-change">
-                        {project.title}
-                      </h3>
-                    </header>
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
+          <ProjectsGallery compact />
         </div>
       </section>
 
-      {/* 6. PROCESS: Four stages */}
-      <section id="process" className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg">
+      {/* 6. WHY CHOOSE US */}
+      <WhyChooseUsSection background="linen" />
+
+      {/* 7. PROCESS: Four stages */}
+      <section id="process" className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12 md:gap-16">
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="font-label text-label-md uppercase text-on-surface">
@@ -286,10 +260,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. TEAM: Single clean block until approved profiles are provided */}
-      <section id="team" className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-10 md:gap-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end">
+      {/* 8. TEAM PREVIEW: Links cleanly to /team */}
+      <section id="team" className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg">
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
             <div className="md:col-span-6 flex flex-col gap-3">
               <span className="font-label text-label-md uppercase text-on-surface-variant">
                 {HOME_CONTENT.teamSection.eyebrow}
@@ -297,46 +271,27 @@ export default function HomePage() {
               <h2 className="font-headline text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.25] text-on-surface">
                 {HOME_CONTENT.teamSection.title}
               </h2>
-            </div>
-            <div className="md:col-span-5 md:col-start-8 flex flex-col gap-4">
-              <p className="font-body text-body-md text-on-surface-variant text-pretty">
+              <p className="font-body text-body-md text-on-surface-variant text-pretty max-w-xl">
                 {HOME_CONTENT.teamSection.description}
               </p>
-              <div>
-                <Link
-                  href={HOME_CONTENT.teamSection.ctaHref}
-                  className="group inline-flex items-center gap-2 min-h-[44px] border-b border-champagne-gold pb-1 font-label text-label-md uppercase text-on-surface hover:text-on-surface-variant"
-                >
-                  {HOME_CONTENT.teamSection.ctaLabel}
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
             </div>
-          </div>
-
-          <div className="bg-sand-linen border-t-2 border-champagne-gold p-8 md:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="flex flex-col gap-2 max-w-2xl">
-              <div className="flex items-center gap-3">
-                <h3 className="font-headline text-headline-md text-on-surface">
-                  {TEAM_CONTENT.comingSoonTitle}
-                </h3>
-                <PlaceholderBadge label="Placeholder" />
-              </div>
-              <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                {TEAM_CONTENT.comingSoonDescription}
-              </p>
+            <div className="md:col-span-6 flex md:justify-end">
+              <Link
+                href={HOME_CONTENT.teamSection.ctaHref}
+                className="group inline-flex items-center gap-3 min-h-[48px] bg-matte-black text-warm-ivory px-7 py-3.5 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-champagne-gold hover:text-on-accent"
+              >
+                <span>{HOME_CONTENT.teamSection.ctaLabel}</span>
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-state-change group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
             </div>
-            <Link
-              href={HOME_CONTENT.teamSection.ctaHref}
-              className="shrink-0 inline-flex items-center justify-center min-h-[44px] border border-matte-black px-6 py-3 font-label text-label-md uppercase text-on-surface transition-colors hover:bg-matte-black hover:text-warm-ivory"
-            >
-              {HOME_CONTENT.teamSection.ctaLabel}
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* 8. INQUIRY: Full enquiry section with id="inquiry" */}
+      {/* 9. INQUIRY & STUDIO CONTACT */}
       <section
         id="inquiry"
         className="bg-sand-beige py-section-sm sm:py-section-md md:py-section-lg pb-24 sm:pb-section-lg scroll-mt-20"
@@ -362,6 +317,7 @@ export default function HomePage() {
                 showOfficeHours
                 showDirectionsButton
               />
+              <GoogleMapEmbed compact />
             </div>
 
             <div className="lg:col-span-8">

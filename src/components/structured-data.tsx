@@ -1,4 +1,4 @@
-import { CONTACT_INFO, PAGE_SEO, SITE_META } from "@content/site-content";
+import { PAGE_SEO, SITE_META, STUDIO_CONTACT } from "@content/site-content";
 import { getSiteBaseUrl } from "@/lib/site-url";
 
 export function StructuredData() {
@@ -12,14 +12,15 @@ export function StructuredData() {
     url: baseUrl,
     logo: `${baseUrl}/brand/sunshine-infra-logo.png`,
     image: `${baseUrl}${PAGE_SEO.ogImagePlaceholder}`,
-    telephone: CONTACT_INFO.phone,
-    email: CONTACT_INFO.email,
+    telephone: STUDIO_CONTACT.phone,
+    email: STUDIO_CONTACT.email,
+    sameAs: [STUDIO_CONTACT.whatsappUrl],
     address: {
       "@type": "PostalAddress",
-      streetAddress: CONTACT_INFO.fullAddressSingleLine,
-      addressLocality: CONTACT_INFO.addressLocality,
-      addressRegion: CONTACT_INFO.addressRegion,
-      addressCountry: CONTACT_INFO.addressCountry,
+      streetAddress: STUDIO_CONTACT.fullAddressSingleLine,
+      addressLocality: STUDIO_CONTACT.addressLocality,
+      addressRegion: STUDIO_CONTACT.addressRegion,
+      addressCountry: STUDIO_CONTACT.addressCountry,
     },
     areaServed: "IN",
   };

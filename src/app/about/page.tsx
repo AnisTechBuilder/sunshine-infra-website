@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { ABOUT_CONTENT, HOME_CONTENT, PAGE_SEO } from "@content/site-content";
 import { buildMetadata } from "@/lib/seo";
 import { CtaBand } from "@/components/cta-band";
-import { PlaceholderBadge } from "@/components/placeholder-badge";
+import { WhyChooseUsSection } from "@/components/why-choose-us";
 
 export const metadata: Metadata = buildMetadata(PAGE_SEO.about);
 
@@ -20,7 +20,6 @@ export default function AboutPage() {
               <span className="font-label text-label-md uppercase text-on-surface-variant">
                 {ABOUT_CONTENT.eyebrow}
               </span>
-              <PlaceholderBadge label="Placeholder Copy" />
             </div>
 
             <div className="md:col-span-8 md:col-start-5 flex flex-col gap-6">
@@ -35,7 +34,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Story, Vision & Mission */}
+      {/* Company Profile, Focus & Approach */}
       <section className="bg-sand-linen py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -75,7 +74,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Values */}
+      {/* Principles & Team Link */}
       <section className="bg-warm-ivory py-section-md md:py-section-lg border-b border-outline-variant">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-outline-variant pb-6">
@@ -92,7 +91,7 @@ export default function AboutPage() {
               className="group inline-flex self-start sm:self-auto items-center gap-2 min-h-[44px] border-b border-champagne-gold pb-1 font-label text-label-lg uppercase text-on-surface hover:text-on-surface-variant"
             >
               Our Team
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
 
@@ -115,8 +114,11 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Why Choose Us */}
+      <WhyChooseUsSection background="linen" />
+
       {/* Process Summary */}
-      <section className="bg-sand-linen py-section-md">
+      <section className="bg-warm-ivory py-section-md">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-10">
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-md uppercase text-on-surface">
@@ -129,7 +131,7 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {HOME_CONTENT.processSection.stages.map((stage) => (
-              <div key={stage.number} className="flex flex-col gap-3 bg-warm-ivory p-6">
+              <div key={stage.number} className="flex flex-col gap-3 bg-sand-linen/70 p-6">
                 <span className="font-label text-label-md uppercase text-antique-gold tabular-nums">
                   {stage.number}
                 </span>

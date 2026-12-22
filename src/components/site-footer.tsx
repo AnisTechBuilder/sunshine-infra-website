@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Briefcase, Camera, Mail } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import {
-  CONTACT_INFO,
   FOOTER_NAV_LINKS,
   LEGAL_NAV_LINKS,
   SITE_META,
+  STUDIO_CONTACT,
 } from "@content/site-content";
 import { BrandLogo } from "@/components/brand-logo";
 
@@ -65,28 +65,36 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Contact & Social Column */}
+          {/* Contact & Connect Column */}
           <div className="lg:col-span-4 flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <span className="font-label text-label-md uppercase text-champagne-gold">
                 Contact
               </span>
               <a
-                href={CONTACT_INFO.phoneHref}
+                href={STUDIO_CONTACT.phoneHref}
                 className="inline-flex items-center min-h-[44px] font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors tabular-nums"
               >
-                Phone: {CONTACT_INFO.phone}
+                Phone: {STUDIO_CONTACT.phone}
               </a>
               <a
-                href={CONTACT_INFO.emailHref}
+                href={STUDIO_CONTACT.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-[44px] font-body text-body-sm text-on-dark-muted hover:text-champagne-gold transition-colors tabular-nums"
+              >
+                WhatsApp: {STUDIO_CONTACT.whatsappDisplay}
+              </a>
+              <a
+                href={STUDIO_CONTACT.emailHref}
                 className="inline-flex items-center min-h-[44px] font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors break-all"
               >
-                {CONTACT_INFO.email}
+                {STUDIO_CONTACT.email}
               </a>
               <address className="not-italic font-body text-body-sm text-on-dark-muted text-pretty pt-1 flex flex-col gap-0.5">
-                <span>{CONTACT_INFO.addressLine1}</span>
-                <span>{CONTACT_INFO.addressLine2}</span>
-                <span>{CONTACT_INFO.pinCodePlaceholder}</span>
+                <span>{STUDIO_CONTACT.addressLine1}</span>
+                <span>{STUDIO_CONTACT.addressLine2}</span>
+                {STUDIO_CONTACT.pinCode ? <span>{STUDIO_CONTACT.pinCode}</span> : null}
               </address>
             </div>
 
@@ -95,13 +103,8 @@ export function SiteFooter() {
                 Connect
               </span>
               <div className="flex flex-wrap items-center gap-3">
-                {CONTACT_INFO.socialLinks.map((social) => {
-                  const Icon =
-                    social.platform === "instagram"
-                      ? Camera
-                      : social.platform === "linkedin"
-                      ? Briefcase
-                      : Mail;
+                {STUDIO_CONTACT.socialLinks.map((social) => {
+                  const Icon = social.platform === "whatsapp" ? MessageCircle : Mail;
                   const isExternal = social.href.startsWith("http");
                   return (
                     <a

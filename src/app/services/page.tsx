@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { EXPERTISE_DISCIPLINES, HOME_CONTENT, PAGE_SEO } from "@content/site-content";
+import { HOME_CONTENT, PAGE_SEO, SERVICES } from "@content/site-content";
 import { buildMetadata } from "@/lib/seo";
 import { CtaBand } from "@/components/cta-band";
-import { PlaceholderBadge } from "@/components/placeholder-badge";
 
 export const metadata: Metadata = buildMetadata(PAGE_SEO.services);
 
@@ -21,7 +20,7 @@ export default function ServicesPage() {
                 Practice Disciplines
               </span>
               <h1 className="font-display text-[clamp(1.875rem,4vw,3rem)] leading-[1.18] text-on-surface text-balance">
-                Integrated architecture, interiors, and civil delivery.
+                Architecture, engineering, interiors, and civil construction services.
               </h1>
             </div>
             <div className="md:col-span-4 md:col-start-9">
@@ -35,13 +34,13 @@ export default function ServicesPage() {
 
       <section className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-10 md:gap-12">
-          {EXPERTISE_DISCIPLINES.map((discipline, index) => (
+          {SERVICES.map((discipline, index) => (
             <article
               key={discipline.slug}
               className="bg-warm-ivory border border-outline-variant grid grid-cols-1 lg:grid-cols-12 items-stretch"
             >
               <div
-                className={`relative aspect-[4/3] lg:aspect-auto lg:min-h-[380px] lg:col-span-5 bg-surface-container overflow-hidden ${
+                className={`relative aspect-[4/3] lg:aspect-auto lg:min-h-[360px] lg:col-span-5 bg-surface-container overflow-hidden ${
                   index % 2 === 1 ? "lg:order-2" : ""
                 }`}
               >
@@ -54,11 +53,6 @@ export default function ServicesPage() {
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="w-full h-full object-cover"
                 />
-                {discipline.isPlaceholder && (
-                  <div className="absolute top-3 left-3">
-                    <PlaceholderBadge label="Placeholder Visual" tone="dark" />
-                  </div>
-                )}
               </div>
 
               <div
@@ -74,7 +68,7 @@ export default function ServicesPage() {
                     {discipline.heroTitle}
                   </h2>
                   <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                    {discipline.heroSummary}
+                    {discipline.shortDescription}
                   </p>
                 </div>
 
@@ -91,14 +85,14 @@ export default function ServicesPage() {
                     href={`/services/${discipline.slug}`}
                     className="group inline-flex items-center gap-2 min-h-[44px] border-b border-champagne-gold pb-1 font-label text-label-lg uppercase text-on-surface hover:text-antique-gold"
                   >
-                    Explore {discipline.title}
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    Learn More
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                   <Link
                     href={`/contact?service=${encodeURIComponent(discipline.title)}#enquiry`}
                     className="inline-flex items-center min-h-[44px] font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface"
                   >
-                    Enquire Now
+                    Request a Quote →
                   </Link>
                 </div>
               </div>

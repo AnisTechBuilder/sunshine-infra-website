@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
                   </a>
                 </p>
                 <p>
-                  <strong>Main Phone:</strong>{" "}
+                  <strong>Phone:</strong>{" "}
                   <a
                     href={CONTACT_INFO.phoneHref}
                     className="underline decoration-champagne-gold underline-offset-4 hover:text-antique-gold"
@@ -64,8 +64,20 @@ export default function PrivacyPolicyPage() {
                   </a>
                 </p>
                 <p>
+                  <strong>WhatsApp:</strong>{" "}
+                  <a
+                    href={CONTACT_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-champagne-gold underline-offset-4 hover:text-antique-gold"
+                  >
+                    {CONTACT_INFO.whatsappDisplay}
+                  </a>
+                </p>
+                <p>
                   <strong>Office Address:</strong> {CONTACT_INFO.addressLine1},{" "}
-                  {CONTACT_INFO.addressLine2} ({CONTACT_INFO.pinCodePlaceholder})
+                  {CONTACT_INFO.addressLine2}
+                  {CONTACT_INFO.pinCode ? `, ${CONTACT_INFO.pinCode}` : ""}
                 </p>
               </div>
             </article>
@@ -77,8 +89,9 @@ export default function PrivacyPolicyPage() {
               <p className="text-on-surface-variant text-pretty">
                 When you contact us or prepare a project enquiry on this website, we collect the
                 details you choose to share: your <strong>name</strong>,{" "}
-                <strong>phone number</strong>, optional <strong>email address</strong>, selected{" "}
-                <strong>service discipline</strong>, and <strong>project details</strong>.
+                <strong>phone number</strong>, <strong>email address</strong>,{" "}
+                <strong>service required</strong>, <strong>project location</strong>, optional{" "}
+                <strong>approximate budget</strong>, and <strong>message</strong>.
               </p>
             </article>
 
