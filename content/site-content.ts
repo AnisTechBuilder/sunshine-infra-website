@@ -87,8 +87,6 @@ export interface TeamMember {
   isPlaceholder: boolean;
 }
 
-export const ENABLE_PORTAL = false;
-
 export const SITE_META = {
   brandName: "SUNSHINE INFRA",
   studioSubtitle: "Saad Nadaf Architects",
@@ -105,6 +103,7 @@ export const HEADER_NAV_LINKS: NavLinkItem[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
+  { label: "Team", href: "/team" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -124,12 +123,9 @@ export const LEGAL_NAV_LINKS: NavLinkItem[] = [
   { label: "Accessibility", href: "/accessibility" },
 ];
 
-// CONFIRM with owner which number is the main phone and which is WhatsApp.
+// Studio phone and email contact details
 const STUDIO_PHONE_DISPLAY = "+91 880 663 7613";
 const STUDIO_PHONE_HREF = "tel:+918806637613";
-// CONFIRM with owner which number is the main phone and which is WhatsApp.
-const STUDIO_WHATSAPP_DISPLAY = "+91 880 563 7613";
-const STUDIO_WHATSAPP_URL = "https://wa.me/918805637613";
 const STUDIO_EMAIL = "sunshineinfra10@gmail.com";
 const STUDIO_ADDRESS_LINE_1 = "100ft Road, near Chetna Petrol Pump";
 const STUDIO_ADDRESS_LINE_2 = "Mane Chowk, Sangli, Maharashtra, India";
@@ -142,8 +138,6 @@ export const CONTACT_INFO = {
   phone: STUDIO_PHONE_DISPLAY,
   phoneHref: STUDIO_PHONE_HREF,
   phoneHint: "+91 XXXXX XXXXX",
-  whatsappDisplay: STUDIO_WHATSAPP_DISPLAY,
-  whatsappUrl: STUDIO_WHATSAPP_URL,
   addressLine1: STUDIO_ADDRESS_LINE_1,
   addressLine2: STUDIO_ADDRESS_LINE_2,
   pinCodePlaceholder: "PIN Code: PLACEHOLDER (owner to confirm)",
@@ -159,7 +153,6 @@ export const CONTACT_INFO = {
   socialLinks: [
     { label: "Instagram (Placeholder)", href: "/contact#social-placeholder", platform: "instagram" as const },
     { label: "LinkedIn (Placeholder)", href: "/contact#social-placeholder", platform: "linkedin" as const },
-    { label: "WhatsApp", href: STUDIO_WHATSAPP_URL, platform: "whatsapp" as const },
     { label: "Email Studio", href: `mailto:${STUDIO_EMAIL}`, platform: "email" as const },
   ],
 };
@@ -195,12 +188,7 @@ export const PAGE_SEO = {
   contact: {
     title: "Contact Us",
     description:
-      "Submit a project enquiry with SUNSHINE INFRA – Saad Nadaf Architects via our online enquiry form, email, or WhatsApp.",
-  },
-  portal: {
-    title: "Portal Login",
-    description:
-      "Client and Studio Management Portal information for SUNSHINE INFRA – Saad Nadaf Architects.",
+      "Submit a project enquiry with SUNSHINE INFRA – Saad Nadaf Architects via our online enquiry form, phone, or email.",
   },
   privacyPolicy: {
     title: "Privacy Policy (Draft)",

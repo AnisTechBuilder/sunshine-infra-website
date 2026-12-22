@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { ENABLE_PORTAL, HEADER_NAV_LINKS, SITE_META } from "@content/site-content";
+import { HEADER_NAV_LINKS, SITE_META } from "@content/site-content";
 import { BrandLogo } from "@/components/brand-logo";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 
@@ -76,7 +76,7 @@ export function SiteHeader() {
         </Link>
 
         {/* Primary Navigation (Desktop) */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-10">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8 xl:gap-10">
           {HEADER_NAV_LINKS.map((item) => {
             const isActive =
               item.href === "/"
@@ -98,14 +98,6 @@ export function SiteHeader() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-4 md:gap-6 shrink-0">
-          {ENABLE_PORTAL && (
-            <Link
-              href="/portal"
-              className="hidden sm:inline-block font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold shrink-0"
-            >
-              Portal Login
-            </Link>
-          )}
           <EnquiryCtaLink
             href="/#inquiry"
             data-component-id="button-primary-gold"
@@ -183,26 +175,6 @@ export function SiteHeader() {
                 </Link>
               );
             })}
-            <Link
-              href="/team"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center min-h-[48px] font-label text-label-lg uppercase border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold ${
-                pathname === "/team" ? "text-antique-gold" : "text-on-surface"
-              }`}
-            >
-              Our Team
-            </Link>
-            {ENABLE_PORTAL && (
-              <Link
-                href="/portal"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center min-h-[48px] font-label text-label-lg uppercase border-b border-outline-variant/60 transition-colors duration-state-change hover:text-champagne-gold ${
-                  pathname === "/portal" ? "text-antique-gold" : "text-on-surface"
-                }`}
-              >
-                Portal Login
-              </Link>
-            )}
           </nav>
 
           <div className="pt-4 pb-4 flex flex-col gap-3">

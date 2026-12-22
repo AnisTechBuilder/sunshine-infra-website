@@ -63,14 +63,14 @@ export default function CookieNoticePage() {
                   <tbody>
                     <tr className="border-b border-outline-variant/60">
                       <td className="p-4 font-body text-body-sm text-on-surface">
-                        Application cookies (None set by Phase 1 public pages)
+                        Application cookies (None set by public pages)
                       </td>
                       <td className="p-4 font-body text-body-sm text-on-surface-variant">
                         Strictly Necessary
                       </td>
                       <td className="p-4 font-body text-body-sm text-on-surface-variant">
-                        The public pages do not write browser cookies. Enquiry submission uses a
-                        direct HTTPS POST request with server-side validation.
+                        The public pages do not write browser cookies or use non-essential client
+                        storage.
                       </td>
                     </tr>
                     <tr>

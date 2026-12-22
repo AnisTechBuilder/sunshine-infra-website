@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { Briefcase, Camera, Mail, MessageCircle } from "lucide-react";
+import { Briefcase, Camera, Mail } from "lucide-react";
 import {
   CONTACT_INFO,
-  ENABLE_PORTAL,
   FOOTER_NAV_LINKS,
   LEGAL_NAV_LINKS,
   SITE_META,
@@ -79,14 +78,6 @@ export function SiteFooter() {
                 Phone: {CONTACT_INFO.phone}
               </a>
               <a
-                href={CONTACT_INFO.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center min-h-[44px] font-body text-body-sm text-on-dark-muted hover:text-champagne-gold transition-colors tabular-nums"
-              >
-                WhatsApp: {CONTACT_INFO.whatsappDisplay}
-              </a>
-              <a
                 href={CONTACT_INFO.emailHref}
                 className="inline-flex items-center min-h-[44px] font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors break-all"
               >
@@ -110,8 +101,6 @@ export function SiteFooter() {
                       ? Camera
                       : social.platform === "linkedin"
                       ? Briefcase
-                      : social.platform === "whatsapp"
-                      ? MessageCircle
                       : Mail;
                   const isExternal = social.href.startsWith("http");
                   return (
@@ -137,14 +126,6 @@ export function SiteFooter() {
           <p className="font-body text-body-sm text-on-dark-muted">
             © {currentYear} {SITE_META.fullBrandTitle}. All rights reserved.
           </p>
-          {ENABLE_PORTAL && (
-            <Link
-              href="/portal"
-              className="font-label text-label-sm uppercase text-champagne-gold hover:text-warm-ivory transition-colors duration-state-change"
-            >
-              Client Portal
-            </Link>
-          )}
         </div>
       </div>
     </footer>

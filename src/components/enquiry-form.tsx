@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { MessageCircle } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import {
   CONTACT_INFO,
   ENQUIRY_SERVICES,
@@ -20,8 +20,8 @@ interface EnquiryFormProps {
 }
 
 interface SubmissionSuccess {
-  enquiryId: string;
-  status: string;
+  mailtoHref: string;
+  service: string;
 }
 
 export function EnquiryForm({ defaultService }: EnquiryFormProps) {
@@ -76,35 +76,32 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/enquiries", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-
-      const result = (await response.json()) as {
-        ok?: boolean;
-        enquiryId?: string;
-        status?: string;
-        error?: string;
-        fieldErrors?: EnquiryFieldErrors;
-      };
-
-      if (!response.ok || !result.ok) {
-        if (result.fieldErrors) {
-          setFieldErrors(result.fieldErrors);
-        }
-        setServerError(
-          result.error ?? "We could not submit your enquiry right now. Please try again."
-        );
+      if (parsed.data.hp_reference.trim() !== "") {
+        setSuccess({
+          mailtoHref: CONTACT_INFO.emailHref,
+          service: parsed.data.service,
+        });
         return;
       }
 
+      const subject = `Project Enquiry (${parsed.data.service}) — ${parsed.data.name}`;
+      const bodyLines = [
+        `Name: ${parsed.data.name}`,
+        `Phone: ${parsed.data.phone}`,
+        parsed.data.email ? `Email: ${parsed.data.email}` : null,
+        `Service Required: ${parsed.data.service}`,
+        "",
+        "Project Details:",
+        parsed.data.message || "N/A",
+      ].filter((line): line is string => line !== null);
+
+      const mailtoHref = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+
       setSuccess({
-        enquiryId: result.enquiryId ?? "RECORDED",
-        status: result.status ?? "New",
+        mailtoHref,
+        service: parsed.data.service,
       });
       setName("");
       setPhone("");
@@ -113,10 +110,6 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
       setMessage("");
       setConsent(false);
       setHpReference("");
-    } catch {
-      setServerError(
-        "A network error prevented submission. Please check your connection and try again."
-      );
     } finally {
       setIsSubmitting(false);
     }
@@ -132,47 +125,52 @@ export function EnquiryForm({ defaultService }: EnquiryFormProps) {
         <div className="w-12 border-t-2 border-champagne-gold" />
         <div className="flex flex-col gap-2">
           <span className="font-label text-label-md uppercase text-antique-gold">
-            Enquiry Confirmed
+            Enquiry Prepared
           </span>
           <h3 className="font-headline text-headline-md text-on-surface">
-            Thank you — your enquiry has been received
+            Thank you — connect directly with our studio
           </h3>
           <p className="font-body text-body-md text-on-surface-variant text-pretty">
-            Our office will review your project details and reply shortly. If you prefer an
-            immediate conversation, reach us directly on WhatsApp.
+            Your project details have been prepared. Send them to our office via email or call our
+            studio team directly to schedule a consultation.
           </p>
         </div>
 
         <div className="bg-warm-ivory border border-outline-variant p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <p className="font-label text-label-sm uppercase text-on-surface-variant">
-              Enquiry Reference ID
+              Selected Discipline
             </p>
-            <p className="font-body text-body-sm text-on-surface font-medium tabular-nums break-all">
-              {success.enquiryId}
+            <p className="font-body text-body-sm text-on-surface font-medium">
+              {success.service}
             </p>
           </div>
           <span className="inline-flex self-start sm:self-center px-3 py-1 bg-champagne-gold/20 border border-champagne-gold font-label text-label-sm uppercase text-on-surface">
-            Status: {success.status}
+            Ready to Send
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
           <a
-            href={CONTACT_INFO.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={success.mailtoHref}
             className="inline-flex items-center justify-center gap-2 min-h-[44px] bg-champagne-gold text-on-accent px-6 py-3 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-antique-gold"
           >
-            <MessageCircle className="w-4 h-4" aria-hidden="true" />
-            Chat on WhatsApp
+            <Mail className="w-4 h-4" aria-hidden="true" />
+            Email Studio
+          </a>
+          <a
+            href={CONTACT_INFO.phoneHref}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] border border-matte-black px-6 py-3 font-label text-label-md uppercase text-on-surface transition-colors duration-state-change hover:bg-matte-black hover:text-warm-ivory"
+          >
+            <Phone className="w-4 h-4" aria-hidden="true" />
+            Call {CONTACT_INFO.phone}
           </a>
           <button
             type="button"
             onClick={() => setSuccess(null)}
-            className="inline-flex items-center justify-center min-h-[44px] border border-matte-black px-6 py-3 font-label text-label-md uppercase text-on-surface transition-colors duration-state-change hover:bg-matte-black hover:text-warm-ivory"
+            className="inline-flex items-center justify-center min-h-[44px] border border-outline-variant px-6 py-3 font-label text-label-md uppercase text-on-surface-variant transition-colors duration-state-change hover:border-matte-black hover:text-on-surface"
           >
-            Submit another enquiry
+            Prepare another enquiry
           </button>
         </div>
       </div>

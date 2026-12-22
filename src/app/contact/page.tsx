@@ -40,8 +40,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             </div>
             <div className="md:col-span-4 md:col-start-9">
               <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                Share your site location, scope, and timeline. Every enquiry is validated and
-                recorded directly into our studio intake system.
+                Share your site location, scope, and timeline using the form below, or reach our
+                office directly by phone or email.
               </p>
             </div>
           </div>
@@ -55,7 +55,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
       >
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left: Studio Contact, WhatsApp & Map Placeholder */}
+            {/* Left: Studio Contact & Map Placeholder */}
             <aside className="lg:col-span-4 flex flex-col gap-8">
               <StudioContactCard
                 variant="sand"

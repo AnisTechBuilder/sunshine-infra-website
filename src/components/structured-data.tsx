@@ -14,7 +14,6 @@ export function StructuredData() {
     image: `${baseUrl}${PAGE_SEO.ogImagePlaceholder}`,
     telephone: CONTACT_INFO.phone,
     email: CONTACT_INFO.email,
-    sameAs: [CONTACT_INFO.whatsappUrl],
     address: {
       "@type": "PostalAddress",
       streetAddress: CONTACT_INFO.fullAddressSingleLine,
