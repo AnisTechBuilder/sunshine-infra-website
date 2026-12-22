@@ -34,18 +34,18 @@ export default function TeamPage() {
 
       <section className="bg-warm-ivory py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 min-[1200px]:grid-cols-4 gap-8">
             {TEAM_MEMBERS.map((member) => (
               <article
                 key={member.name}
-                className="flex flex-col bg-warm-ivory border border-outline-variant"
+                className="h-full flex flex-col bg-warm-ivory border border-outline-variant"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand-linen border-b border-champagne-gold/50">
                   <Image
                     src={member.photo}
                     alt={member.alt}
                     fill
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    sizes="(max-width: 639px) 100vw, (max-width: 1199px) 50vw, 25vw"
                     className="object-cover object-top"
                   />
                 </div>
@@ -56,10 +56,14 @@ export default function TeamPage() {
                   <h2 className="font-headline text-headline-md text-on-surface">
                     {member.name}
                   </h2>
-                  <div className="w-10 border-t border-champagne-gold/70" />
-                  <p className="font-body text-body-sm text-on-surface-variant text-pretty">
-                    {member.qualification}
-                  </p>
+                  {member.qualification ? (
+                    <>
+                      <div className="w-10 border-t border-champagne-gold/70" />
+                      <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+                        {member.qualification}
+                      </p>
+                    </>
+                  ) : null}
                 </div>
               </article>
             ))}

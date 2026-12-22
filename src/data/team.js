@@ -9,15 +9,22 @@ export const TEAM_MEMBERS = [
   {
     name: "Ar. Mehvish Nadaf",
     role: "Co-Founder",
-    qualification: "B.Arch",
+    qualification: "B.Arch, Landscape",
     photo: "/team/mehvish.jpg",
     alt: "Ar. Mehvish Nadaf, Co-Founder of SUNSHINE INFRA",
   },
   {
     name: "Er. Namira Tamboli",
     role: "Design Engineer",
-    qualification: "B.Arch, Landscape & Design Engineer, B.Tech (Civil)",
+    qualification: "B.Tech (Civil)",
     photo: "/team/namira.jpg",
     alt: "Er. Namira Tamboli, Design Engineer of SUNSHINE INFRA",
+  },
+  {
+    name: "Shubhada Kharat",
+    role: "Manager",
+    qualification: "",
+    photo: "/team/manager.jpeg",
+    alt: "Shubhada Kharat, Manager at SUNSHINE INFRA",
   },
 ];
