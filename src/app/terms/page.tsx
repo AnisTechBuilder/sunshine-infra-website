@@ -87,7 +87,7 @@ export default function TermsOfUsePage() {
                 5. Third-Party Links
               </h2>
               <p className="text-on-surface-variant text-pretty">
-                This website may include links to external services such as WhatsApp or future
+                This website may include links to external services such as external maps or future
                 verified social profiles. We are not responsible for the content, availability, or
                 privacy practices of third-party websites.
               </p>

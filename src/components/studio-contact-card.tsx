@@ -1,4 +1,4 @@
-import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT_INFO } from "@content/site-content";
 import { PlaceholderBadge } from "@/components/placeholder-badge";
 
@@ -51,27 +51,6 @@ export function StudioContactCard({
           </div>
         </div>
 
-        {/* WhatsApp Number */}
-        <div className="flex items-start gap-3">
-          <MessageCircle
-            className="w-4 h-4 text-antique-gold mt-3 shrink-0"
-            aria-hidden="true"
-          />
-          <div className="flex flex-col">
-            <span className="font-label text-label-sm uppercase text-on-surface-variant">
-              WhatsApp
-            </span>
-            <a
-              href={CONTACT_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center min-h-[44px] font-body text-body-md text-on-surface hover:text-antique-gold transition-colors tabular-nums"
-            >
-              {CONTACT_INFO.whatsappDisplay}
-            </a>
-          </div>
-        </div>
-
         {/* Email */}
         <div className="flex items-start gap-3">
           <Mail className="w-4 h-4 text-antique-gold mt-3 shrink-0" aria-hidden="true" />
@@ -101,13 +80,11 @@ export function StudioContactCard({
 
       <div className="border-t border-outline-variant pt-5 flex flex-col gap-3">
         <a
-          href={CONTACT_INFO.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={CONTACT_INFO.phoneHref}
           className="inline-flex items-center justify-center gap-2.5 min-h-[44px] bg-matte-black text-warm-ivory px-5 py-3 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-champagne-gold hover:text-on-accent"
         >
-          <MessageCircle className="w-4 h-4" aria-hidden="true" />
-          Chat on WhatsApp
+          <Phone className="w-4 h-4" aria-hidden="true" />
+          Call Studio
         </a>
         <a
           href={CONTACT_INFO.emailHref}

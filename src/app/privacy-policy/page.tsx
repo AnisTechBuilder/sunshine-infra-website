@@ -64,17 +64,6 @@ export default function PrivacyPolicyPage() {
                   </a>
                 </p>
                 <p>
-                  <strong>WhatsApp:</strong>{" "}
-                  <a
-                    href={CONTACT_INFO.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-champagne-gold underline-offset-4 hover:text-antique-gold"
-                  >
-                    {CONTACT_INFO.whatsappDisplay}
-                  </a>
-                </p>
-                <p>
                   <strong>Office Address:</strong> {CONTACT_INFO.addressLine1},{" "}
                   {CONTACT_INFO.addressLine2} ({CONTACT_INFO.pinCodePlaceholder})
                 </p>
@@ -86,12 +75,10 @@ export default function PrivacyPolicyPage() {
                 2. Personal Data We Collect
               </h2>
               <p className="text-on-surface-variant text-pretty">
-                When you submit our project enquiry form, we collect the details you provide:
-                your <strong>name</strong>, <strong>phone number</strong>, optional{" "}
-                <strong>email address</strong>, selected <strong>service discipline</strong>, and{" "}
-                <strong>project details</strong>. For security and spam prevention, our server also
-                processes technical request metadata such as your <strong>IP address</strong> for
-                short-term rate limiting.
+                When you contact us or prepare a project enquiry on this website, we collect the
+                details you choose to share: your <strong>name</strong>,{" "}
+                <strong>phone number</strong>, optional <strong>email address</strong>, selected{" "}
+                <strong>service discipline</strong>, and <strong>project details</strong>.
               </p>
             </article>
 
@@ -101,7 +88,6 @@ export default function PrivacyPolicyPage() {
               </h2>
               <ul className="list-disc pl-5 flex flex-col gap-2 text-on-surface-variant">
                 <li>To review and respond to your enquiry and prepare architectural or construction quotations.</li>
-                <li>To prevent automated spam, abuse, and excessive form submissions.</li>
                 <li>To maintain accurate studio enquiry and business correspondence records.</li>
               </ul>
             </article>
@@ -111,22 +97,9 @@ export default function PrivacyPolicyPage() {
                 4. Who Receives Your Data
               </h2>
               <p className="text-on-surface-variant text-pretty">
-                We do not sell personal data. Enquiry information is accessed only by authorized
-                studio staff and processed using the following infrastructure providers:
+                We do not sell personal data. Information you send by email or phone is accessed only
+                by authorized studio staff.
               </p>
-              <ul className="list-disc pl-5 flex flex-col gap-2 text-on-surface-variant">
-                <li>
-                  <strong>Supabase</strong> — database storage and secure backend access control.
-                </li>
-                <li>
-                  <strong>Resend</strong> — transactional email notifications to our studio inbox
-                  (when enabled).
-                </li>
-                <li>
-                  <strong>Meta WhatsApp Business Platform</strong> — WhatsApp alert notifications to
-                  our studio team (when enabled) or when you message us directly on WhatsApp.
-                </li>
-              </ul>
             </article>
 
             <article className="flex flex-col gap-3">
@@ -145,10 +118,8 @@ export default function PrivacyPolicyPage() {
                 6. Security Measures
               </h2>
               <p className="text-on-surface-variant text-pretty">
-                Data transmitted between your browser and our server is protected using HTTPS
-                encryption in transit. Database tables use Row Level Security (RLS), server-only
-                service credentials, and role-based access controls so unauthorized visitors cannot
-                read stored enquiries.
+                Traffic between your browser and this website is protected using HTTPS encryption in
+                transit, and client correspondence is restricted to authorized studio staff.
               </p>
             </article>
 
