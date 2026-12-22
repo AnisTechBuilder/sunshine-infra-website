@@ -21,8 +21,7 @@ export type ProjectFilterCategory =
   | "Interior"
   | "Civil";
 
-export type ProjectStatus = "upcoming" | "ongoing" | "completed";
-export type ProjectCategorySlug = "residential" | "commercial" | "interior" | "civil";
+export type ProjectStatus = "Sample" | "Completed" | "Ongoing" | "Concept";
 
 export interface NavLinkItem {
   label: string;
@@ -56,13 +55,8 @@ export interface ProjectItem {
   slug: string;
   title: string;
   category: ServiceCategory;
-  categorySlug: ProjectCategorySlug;
   filterCategory: Exclude<ProjectFilterCategory, "All">;
   status: ProjectStatus;
-  progressPercent: number;
-  startDate?: string | null;
-  targetDate?: string | null;
-  completedDate?: string | null;
   location: string;
   year: string;
   area: string;
@@ -93,7 +87,7 @@ export interface TeamMember {
   isPlaceholder: boolean;
 }
 
-export const ENABLE_PORTAL = process.env.NEXT_PUBLIC_ENABLE_PORTAL === "true";
+export const ENABLE_PORTAL = false;
 
 export const SITE_META = {
   brandName: "SUNSHINE INFRA",
@@ -462,10 +456,8 @@ export const PROJECTS: ProjectItem[] = [
     slug: "courtyard-villa-residence",
     title: "Courtyard Villa Residence",
     category: "Residential",
-    categorySlug: "residential",
     filterCategory: "Residential",
-    status: "completed",
-    progressPercent: 100,
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
@@ -499,10 +491,8 @@ export const PROJECTS: ProjectItem[] = [
     slug: "atelier-residence-interiors",
     title: "Atelier Residence Interiors",
     category: "Interior Design",
-    categorySlug: "interior",
     filterCategory: "Interior",
-    status: "completed",
-    progressPercent: 100,
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
@@ -536,10 +526,8 @@ export const PROJECTS: ProjectItem[] = [
     slug: "atrium-studio-pavilion",
     title: "Atrium Studio Pavilion",
     category: "Commercial",
-    categorySlug: "commercial",
     filterCategory: "Commercial",
-    status: "ongoing",
-    progressPercent: 62,
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
@@ -573,10 +561,8 @@ export const PROJECTS: ProjectItem[] = [
     slug: "limestone-terrace-house",
     title: "Limestone Terrace House",
     category: "Civil Construction",
-    categorySlug: "civil",
     filterCategory: "Civil",
-    status: "upcoming",
-    progressPercent: 15,
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
@@ -610,10 +596,8 @@ export const PROJECTS: ProjectItem[] = [
     slug: "sandstone-veranda-bungalow",
     title: "Sandstone Veranda Bungalow",
     category: "Residential",
-    categorySlug: "residential",
     filterCategory: "Residential",
-    status: "ongoing",
-    progressPercent: 45,
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
@@ -642,10 +626,8 @@ export const PROJECTS: ProjectItem[] = [
     slug: "monolith-gallery-showroom",
     title: "Monolith Gallery Showroom",
     category: "Commercial",
-    categorySlug: "commercial",
     filterCategory: "Commercial",
-    status: "upcoming",
-    progressPercent: 10,
+    status: "Sample",
     location: "Location Placeholder",
     year: "Placeholder Year",
     area: "Area Placeholder",
