@@ -6,7 +6,6 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BackToTopButton } from "@/components/back-to-top-button";
 import { FloatingWhatsappButton } from "@/components/floating-whatsapp-button";
-import { PublicOnlyChrome } from "@/components/public-chrome";
 import { StructuredData } from "@/components/structured-data";
 import { DevPlaceholderBanner } from "@/components/dev-placeholder-banner";
 import "./globals.css";
@@ -84,11 +83,9 @@ export default function RootLayout({
         <StructuredData />
         <SiteHeader />
         <div className="flex-1 flex flex-col">{children}</div>
-        <PublicOnlyChrome>
-          <SiteFooter />
-          <BackToTopButton />
-          <FloatingWhatsappButton />
-        </PublicOnlyChrome>
+        <SiteFooter />
+        <BackToTopButton />
+        <FloatingWhatsappButton />
         <DevPlaceholderBanner />
       </body>
     </html>

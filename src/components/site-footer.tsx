@@ -10,7 +10,6 @@ import {
 import { BrandLogo } from "@/components/brand-logo";
 
 export function SiteFooter() {
-  // Hide public site footer inside authenticated /portal workspace
   const currentYear = new Date().getFullYear();
 
   return (
@@ -140,7 +139,7 @@ export function SiteFooter() {
           </p>
           {ENABLE_PORTAL && (
             <Link
-              href="/portal/login"
+              href="/portal"
               className="font-label text-label-sm uppercase text-champagne-gold hover:text-warm-ivory transition-colors duration-state-change"
             >
               Client Portal
