@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, FolderKanban, Inbox } from "lucide-react";
-import { canManageEnquiries, canManageProjects, getPortalSessionContext } from "@/lib/portal-auth";
+import { getPortalSessionContext, canManageProjects } from "@/lib/portal-auth";
 import { getPortalDashboardData } from "@/lib/projects-data";
 import { PortalShell } from "@/components/portal-shell";
 
@@ -30,7 +30,7 @@ export default async function PortalDashboardPage() {
   const dashboard = await getPortalDashboardData(ctx);
   const role = ctx.role ?? "owner";
   const roleLabel = ctx.roleDef?.label ?? "Setup Required";
-  const allowedModules = ctx.roleDef?.modules ?? ["dashboard", "enquiries", "projects"];
+  const allowedModules = ctx.roleDef?.modules ?? ["dashboard", "projects"];
 
   const cards = [
     { label: "Total Projects", value: dashboard.counts.total },
@@ -46,7 +46,6 @@ export default async function PortalDashboardPage() {
       roleLabel={roleLabel}
       role={role}
       allowedModules={allowedModules}
-      initialUnreadEnquiries={dashboard.counts.unreadEnquiries}
     >
       <div className="flex flex-col gap-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outline-variant pb-6">
@@ -59,26 +58,15 @@ export default async function PortalDashboardPage() {
             </h1>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            {canManageEnquiries(role) && (
-              <Link
-                href="/portal/enquiries"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] border border-matte-black px-5 py-3 font-label text-label-md uppercase text-on-surface hover:bg-matte-black hover:text-warm-ivory transition-colors"
-              >
-                <Inbox className="w-4 h-4" aria-hidden="true" />
-                <span>Manage Enquiries</span>
-              </Link>
-            )}
-            {canManageProjects(role) && ctx.authenticated && (
-              <Link
-                href="/portal/projects"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] bg-matte-black text-warm-ivory px-6 py-3 font-label text-label-md uppercase hover:bg-champagne-gold hover:text-on-accent transition-colors"
-              >
-                <FolderKanban className="w-4 h-4" aria-hidden="true" />
-                <span>Manage Projects</span>
-              </Link>
-            )}
-          </div>
+          {canManageProjects(role) && ctx.authenticated && (
+            <Link
+              href="/portal/projects"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] bg-matte-black text-warm-ivory px-6 py-3 font-label text-label-md uppercase hover:bg-champagne-gold hover:text-on-accent transition-colors"
+            >
+              <FolderKanban className="w-4 h-4" aria-hidden="true" />
+              <span>Manage Projects</span>
+            </Link>
+          )}
         </div>
 
         {!dashboard.dbConfigured && (
@@ -216,10 +204,9 @@ export default async function PortalDashboardPage() {
             ) : (
               <div className="flex flex-col gap-3">
                 {dashboard.recentEnquiries.map((enquiry) => (
-                  <Link
+                  <div
                     key={enquiry.id}
-                    href={`/portal/enquiries?id=${enquiry.id}`}
-                    className="bg-warm-ivory border border-outline-variant hover:border-champagne-gold p-4 flex flex-col gap-1.5 transition-colors"
+                    className="bg-warm-ivory border border-outline-variant p-4 flex flex-col gap-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-body text-body-md font-medium text-on-surface">
@@ -245,7 +232,7 @@ export default async function PortalDashboardPage() {
                         year: "numeric",
                       })}
                     </p>
-                  </Link>
+                  </div>
                 ))}
               </div>
             )}

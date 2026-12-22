@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getPortalSessionContext } from "@/lib/portal-auth";
-import { getUnreadEnquiriesCount } from "@/lib/enquiries-data";
 import { PortalShell } from "@/components/portal-shell";
 import { PortalMfaSettings } from "@/components/portal-mfa-settings";
 
@@ -26,10 +25,9 @@ export default async function PortalSecurityPage() {
     redirect("/portal/login");
   }
 
-  const unreadCount = await getUnreadEnquiriesCount(ctx);
   const role = ctx.role ?? "owner";
   const roleLabel = ctx.roleDef?.label ?? "Setup Required";
-  const allowedModules = ctx.roleDef?.modules ?? ["dashboard", "enquiries", "projects"];
+  const allowedModules = ctx.roleDef?.modules ?? ["dashboard", "projects"];
 
   return (
     <PortalShell
@@ -37,7 +35,6 @@ export default async function PortalSecurityPage() {
       roleLabel={roleLabel}
       role={role}
       allowedModules={allowedModules}
-      initialUnreadEnquiries={unreadCount}
     >
       <PortalMfaSettings
         dbConfigured={ctx.configured}

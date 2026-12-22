@@ -1,7 +1,5 @@
-import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { enquiryPayloadSchema, extractFieldErrors } from "@/lib/enquiry-schema";
-import { dispatchAndRecordEnquiryNotifications } from "@/lib/notifications";
 import { checkEnquiryRateLimit } from "@/lib/rate-limit";
 import { getSupabaseAdminClient } from "@/lib/supabase-server";
 
@@ -16,10 +14,6 @@ function getClientIp(request: NextRequest): string {
   const realIp = request.headers.get("x-real-ip")?.trim();
   if (realIp) return realIp;
   return "local-client";
-}
-
-function hashIp(ip: string): string {
-  return crypto.createHash("sha256").update(ip).digest("hex");
 }
 
 export async function POST(request: NextRequest) {
@@ -94,40 +88,29 @@ export async function POST(request: NextRequest) {
         ok: false,
         code: "SUPABASE_NOT_CONFIGURED",
         error:
-          "Your enquiry passed validation, but Supabase server storage is not configured yet. Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel or .env.local to save enquiries.",
+          "Your enquiry passed validation, but Supabase server storage is not configured yet. Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local to save enquiries.",
       },
       { status: 503 }
     );
   }
 
   const data = parsed.data;
-  const nowIso = new Date().toISOString();
 
-  // 1. Save the enquiry FIRST before any notification dispatch
+  // 1. Save the enquiry FIRST before queueing notification records (Blueprint Section 5 & 7)
   const { data: enquiry, error: enquiryError } = await supabase
     .from("enquiries")
     .insert({
       name: data.name,
       phone: data.phone,
-      mobile: data.phone,
-      whatsapp_number: data.whatsappNumber,
-      email: data.email,
+      email: data.email === "" ? null : data.email,
       service: data.service,
-      project_type: data.service,
-      location: data.location,
-      budget_range: data.budgetRange,
-      message: data.message,
-      requirements: data.message,
+      message: data.message === "" ? null : data.message,
       consent_given: data.consent,
-      consent_at: nowIso,
-      ip_address: hashIp(clientIp),
-      status: "new",
-      priority: "normal",
-      is_read: false,
+      status: "New",
       assigned_to: null,
       source: "website",
     })
-    .select("id, reference, created_at, status")
+    .select("id, created_at, status")
     .single();
 
   if (enquiryError || !enquiry) {
@@ -142,30 +125,14 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const reference = enquiry.reference ?? enquiry.id;
-
-  // 2. Create notification log rows (`dashboard` is immediately recorded; `email` & `whatsapp` start `pending`)
-  const notificationRows = [
-    {
-      enquiry_id: enquiry.id,
-      channel: "dashboard",
-      status: "sent",
-      attempts: 1,
-      sent_at: nowIso,
-    },
-    {
-      enquiry_id: enquiry.id,
-      channel: "email",
-      status: "pending",
-      attempts: 0,
-    },
-    {
-      enquiry_id: enquiry.id,
-      channel: "whatsapp",
-      status: "pending",
-      attempts: 0,
-    },
-  ];
+  // 2. Create one Pending notification record per channel for Phase 4 dispatch
+  const channels = ["dashboard", "email", "whatsapp"] as const;
+  const notificationRows = channels.map((channel) => ({
+    enquiry_id: enquiry.id,
+    channel,
+    status: "Pending",
+    attempts: 0,
+  }));
 
   const { error: notificationError } = await supabase
     .from("enquiry_notifications")
@@ -178,30 +145,10 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // 3. Dispatch email & WhatsApp asynchronously inside try/catch — a failed delivery NEVER fails the enquiry
-  try {
-    await dispatchAndRecordEnquiryNotifications({
-      id: enquiry.id,
-      reference,
-      name: data.name,
-      mobile: data.phone,
-      whatsappNumber: data.whatsappNumber,
-      email: data.email,
-      projectType: data.service,
-      location: data.location,
-      budgetRange: data.budgetRange,
-      requirements: data.message,
-      createdAt: enquiry.created_at,
-    });
-  } catch (dispatchErr) {
-    console.error("[/api/enquiries] Notification dispatch warning:", dispatchErr);
-  }
-
   return NextResponse.json(
     {
       ok: true,
       enquiryId: enquiry.id,
-      reference,
       createdAt: enquiry.created_at,
       status: enquiry.status,
       notificationsQueued: !notificationError,

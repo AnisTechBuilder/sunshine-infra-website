@@ -14,13 +14,11 @@ interface PortalShellProps {
   roleLabel: string;
   role: PortalRole;
   allowedModules: PortalModule[];
-  initialUnreadEnquiries?: number;
   children: ReactNode;
 }
 
 const NAV_ITEMS: { label: string; href: string; module: PortalModule }[] = [
   { label: "Dashboard", href: "/portal", module: "dashboard" },
-  { label: "Enquiries", href: "/portal/enquiries", module: "enquiries" },
   { label: "Projects", href: "/portal/projects", module: "projects" },
   { label: "My Projects", href: "/portal/projects", module: "client_projects" },
 ];
@@ -29,14 +27,12 @@ export function PortalShell({
   displayName,
   roleLabel,
   allowedModules,
-  initialUnreadEnquiries = 0,
   children,
 }: PortalShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [unreadCount, setUnreadCount] = useState(initialUnreadEnquiries);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const performLogout = useCallback(
@@ -81,32 +77,6 @@ export function PortalShell({
 
   const visibleNav = NAV_ITEMS.filter((item) => allowedModules.includes(item.module));
 
-  useEffect(() => {
-    if (!allowedModules.includes("enquiries")) return;
-    let active = true;
-
-    async function pollUnread() {
-      try {
-        const res = await fetch("/api/portal/enquiries?summary=1");
-        if (!res.ok) return;
-        const data = (await res.json()) as { unreadCount?: number };
-        if (active && typeof data.unreadCount === "number") {
-          setUnreadCount(data.unreadCount);
-        }
-      } catch {
-        // Ignore transient network errors during passive header polling
-      }
-    }
-
-    const timer = globalThis.setInterval(() => {
-      void pollUnread();
-    }, 30_000);
-    return () => {
-      active = false;
-      globalThis.clearInterval(timer);
-    };
-  }, [allowedModules]);
-
   return (
     <div className="min-h-screen flex flex-col bg-warm-ivory text-on-surface">
       <header className="sticky top-0 z-40 bg-warm-ivory border-b border-outline-variant">
@@ -126,21 +96,13 @@ export function PortalShell({
                   <Link
                     key={`${item.module}-${item.href}`}
                     href={item.href}
-                    className={`font-label text-label-md uppercase min-h-[44px] inline-flex items-center gap-2 transition-colors ${
+                    className={`font-label text-label-md uppercase min-h-[44px] inline-flex items-center transition-colors ${
                       active
                         ? "text-antique-gold border-b-2 border-champagne-gold"
                         : "text-on-surface hover:text-champagne-gold"
                     }`}
                   >
-                    <span>{item.label}</span>
-                    {item.module === "enquiries" && unreadCount > 0 && (
-                      <span
-                        aria-label={`${unreadCount} unread enquiries`}
-                        className="px-1.5 py-0.5 bg-champagne-gold text-on-accent text-[11px] font-semibold tabular-nums"
-                      >
-                        {unreadCount}
-                      </span>
-                    )}
+                    {item.label}
                   </Link>
                 );
               })}
@@ -205,14 +167,9 @@ export function PortalShell({
                 key={`${item.module}-${item.href}`}
                 href={item.href}
                 onClick={() => setMobileNavOpen(false)}
-                className="min-h-[44px] flex items-center justify-between font-label text-label-md uppercase text-on-surface"
+                className="min-h-[44px] flex items-center font-label text-label-md uppercase text-on-surface"
               >
-                <span>{item.label}</span>
-                {item.module === "enquiries" && unreadCount > 0 && (
-                  <span className="px-2 py-0.5 bg-champagne-gold text-on-accent text-[11px] font-semibold tabular-nums">
-                    {unreadCount}
-                  </span>
-                )}
+                {item.label}
               </Link>
             ))}
             <Link
