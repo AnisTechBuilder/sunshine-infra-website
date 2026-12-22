@@ -1,16 +1,35 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import {
   canManageProjects,
-  canViewProjectsModule,
   extractRequestIp,
   getPortalSessionContext,
   writeAuditLog,
 } from "@/lib/portal-auth";
 import { getPortalProjects } from "@/lib/projects-data";
-import { createProjectSchema, normalizeProjectProgress } from "@/lib/project-schema";
 import { getSupabaseAdminClient } from "@/lib/supabase-server";
 
 export const runtime = "nodejs";
+
+const createProjectSchema = z.object({
+  title: z.string().trim().min(2, "Title must be at least 2 characters.").max(160),
+  slug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug must use lowercase letters, numbers, and hyphens."),
+  category: z.enum(["residential", "commercial", "interior", "civil"]),
+  status: z.enum(["upcoming", "ongoing", "completed"]).default("upcoming"),
+  location: z.string().trim().max(180).optional().default(""),
+  summary: z.string().trim().max(600).optional().default(""),
+  description: z.string().trim().max(5000).optional().default(""),
+  progressPercent: z.coerce.number().int().min(0).max(100).default(0),
+  startDate: z.string().optional().nullable(),
+  targetDate: z.string().optional().nullable(),
+  completedDate: z.string().optional().nullable(),
+  isPublished: z.boolean().default(false),
+  isSample: z.boolean().default(false),
+});
 
 export async function GET() {
   const ctx = await getPortalSessionContext();
@@ -22,9 +41,6 @@ export async function GET() {
   }
   if (!ctx.authenticated || !ctx.active || !ctx.role) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
-  }
-  if (!canViewProjectsModule(ctx.role)) {
-    return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403 });
   }
   if (ctx.requiresMfaChallenge || ctx.requiresMfaEnrollment) {
     return NextResponse.json({ ok: false, error: "MFA verification required." }, { status: 403 });
@@ -73,7 +89,7 @@ export async function POST(request: NextRequest) {
   }
 
   const d = parsed.data;
-  const progress = normalizeProjectProgress(d.status, d.progressPercent);
+  const progress = d.status === "completed" ? 100 : d.progressPercent;
 
   const { data: created, error } = await admin
     .from("projects")

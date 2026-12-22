@@ -7,10 +7,12 @@ import {
   getPortalSessionContext,
   writeAuditLog,
 } from "@/lib/portal-auth";
-import { isAllowedProjectImageMime, isAllowedProjectImageSize } from "@/lib/project-schema";
 import { getSupabaseAdminClient } from "@/lib/supabase-server";
 
 export const runtime = "nodejs";
+
+const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
+const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 export async function POST(
   request: NextRequest,
@@ -47,13 +49,13 @@ export async function POST(
   if (!(file instanceof File)) {
     return NextResponse.json({ ok: false, error: "Image file is required." }, { status: 400 });
   }
-  if (!isAllowedProjectImageMime(file.type)) {
+  if (!ALLOWED_MIME.has(file.type)) {
     return NextResponse.json(
       { ok: false, error: "Only JPG, PNG, and WebP images are accepted." },
       { status: 400 }
     );
   }
-  if (!isAllowedProjectImageSize(file.size)) {
+  if (file.size > MAX_FILE_BYTES) {
     return NextResponse.json(
       { ok: false, error: "File exceeds the 10 MB upload limit." },
       { status: 400 }

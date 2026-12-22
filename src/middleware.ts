@@ -1,9 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
-const SESSION_ACTIVITY_COOKIE = "si_last_activity";
-const SESSION_INACTIVITY_LIMIT_MS = 30 * 60 * 1000;
-
 function isUnset(val: string | undefined): boolean {
   if (!val) return true;
   const trimmed = val.trim().toLowerCase();
@@ -50,7 +47,6 @@ export async function middleware(request: NextRequest) {
 
   const isAuthPage =
     pathname === "/portal/login" || pathname === "/portal/reset-password";
-  const isAuthApi = pathname.startsWith("/api/portal/auth/");
 
   if (pathname.startsWith("/portal") && !isAuthPage && !user) {
     const loginUrl = request.nextUrl.clone();
@@ -58,40 +54,6 @@ export async function middleware(request: NextRequest) {
     const redirectResponse = NextResponse.redirect(loginUrl);
     redirectResponse.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
     return redirectResponse;
-  }
-
-  if (user && !isAuthPage && !isAuthApi) {
-    const lastActivityRaw = request.cookies.get(SESSION_ACTIVITY_COOKIE)?.value;
-    const now = Date.now();
-    if (lastActivityRaw) {
-      const lastActivity = Number(lastActivityRaw);
-      if (Number.isFinite(lastActivity) && now - lastActivity > SESSION_INACTIVITY_LIMIT_MS) {
-        await supabase.auth.signOut();
-        if (pathname.startsWith("/api/")) {
-          const timeoutJson = NextResponse.json(
-            { ok: false, code: "SESSION_TIMEOUT", error: "Session expired due to inactivity." },
-            { status: 401 }
-          );
-          timeoutJson.cookies.delete(SESSION_ACTIVITY_COOKIE);
-          return timeoutJson;
-        }
-        const timeoutUrl = request.nextUrl.clone();
-        timeoutUrl.pathname = "/portal/login";
-        timeoutUrl.searchParams.set("reason", "timeout");
-        const redirectResponse = NextResponse.redirect(timeoutUrl);
-        redirectResponse.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
-        redirectResponse.cookies.delete(SESSION_ACTIVITY_COOKIE);
-        return redirectResponse;
-      }
-    }
-
-    response.cookies.set(SESSION_ACTIVITY_COOKIE, String(now), {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-      maxAge: Math.floor(SESSION_INACTIVITY_LIMIT_MS / 1000),
-    });
   }
 
   return response;

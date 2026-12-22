@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { LogOut, Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
-import type { PortalModule, PortalRole } from "@/lib/portal-roles";
+import type { PortalModule, PortalRole } from "@/lib/portal-auth";
 
 const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
 
@@ -20,7 +20,6 @@ interface PortalShellProps {
 const NAV_ITEMS: { label: string; href: string; module: PortalModule }[] = [
   { label: "Dashboard", href: "/portal", module: "dashboard" },
   { label: "Projects", href: "/portal/projects", module: "projects" },
-  { label: "My Projects", href: "/portal/projects", module: "client_projects" },
 ];
 
 export function PortalShell({
@@ -94,7 +93,7 @@ export function PortalShell({
                 const active = pathname === item.href;
                 return (
                   <Link
-                    key={`${item.module}-${item.href}`}
+                    key={item.href}
                     href={item.href}
                     className={`font-label text-label-md uppercase min-h-[44px] inline-flex items-center transition-colors ${
                       active
@@ -106,16 +105,6 @@ export function PortalShell({
                   </Link>
                 );
               })}
-              <Link
-                href="/portal/security"
-                className={`font-label text-label-md uppercase min-h-[44px] inline-flex items-center transition-colors ${
-                  pathname === "/portal/security"
-                    ? "text-antique-gold border-b-2 border-champagne-gold"
-                    : "text-on-surface hover:text-champagne-gold"
-                }`}
-              >
-                Security
-              </Link>
               <Link
                 href="/projects"
                 className="font-label text-label-md uppercase min-h-[44px] inline-flex items-center text-on-surface-variant hover:text-on-surface"
@@ -164,7 +153,7 @@ export function PortalShell({
             </div>
             {visibleNav.map((item) => (
               <Link
-                key={`${item.module}-${item.href}`}
+                key={item.href}
                 href={item.href}
                 onClick={() => setMobileNavOpen(false)}
                 className="min-h-[44px] flex items-center font-label text-label-md uppercase text-on-surface"
@@ -172,13 +161,6 @@ export function PortalShell({
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/portal/security"
-              onClick={() => setMobileNavOpen(false)}
-              className="min-h-[44px] flex items-center font-label text-label-md uppercase text-on-surface"
-            >
-              Security &amp; MFA
-            </Link>
             <Link
               href="/projects"
               onClick={() => setMobileNavOpen(false)}

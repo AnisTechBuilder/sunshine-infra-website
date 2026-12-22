@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase-ssr";
-import { extractRequestIp, SESSION_ACTIVITY_COOKIE, writeAuditLog } from "@/lib/portal-auth";
+import { extractRequestIp, writeAuditLog } from "@/lib/portal-auth";
 
 export const runtime = "nodejs";
 
@@ -35,7 +35,5 @@ export async function POST(request: NextRequest) {
     await supabase.auth.signOut();
   }
 
-  const res = NextResponse.json({ ok: true });
-  res.cookies.delete(SESSION_ACTIVITY_COOKIE);
-  return res;
+  return NextResponse.json({ ok: true });
 }
