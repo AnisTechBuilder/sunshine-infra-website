@@ -233,9 +233,17 @@ export function PortalLoginForm({
           </div>
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="portal-password" className="font-label text-label-md uppercase">
-              Password
-            </label>
+            <div className="flex items-center justify-between">
+              <label htmlFor="portal-password" className="font-label text-label-md uppercase">
+                Password
+              </label>
+              <Link
+                href="/portal/reset-password"
+                className="font-body text-body-sm text-antique-gold hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
             <input
               id="portal-password"
               name="password"
@@ -247,14 +255,6 @@ export function PortalLoginForm({
               placeholder="Minimum 12 characters"
               className="w-full min-h-[44px] bg-warm-ivory border border-outline px-4 py-3 font-body text-body-md text-on-surface focus:outline-none focus:border-champagne-gold"
             />
-            <div className="flex justify-end">
-              <Link
-                href="/portal/reset-password"
-                className="font-body text-body-sm text-antique-gold hover:underline min-h-[32px] inline-flex items-center"
-              >
-                Forgot password?
-              </Link>
-            </div>
           </div>
 
           <button

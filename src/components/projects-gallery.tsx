@@ -153,14 +153,7 @@ export function ProjectsGallery({
                       <span>Execution Progress</span>
                       <span className="tabular-nums">{project.progressPercent}%</span>
                     </div>
-                    <div
-                      role="progressbar"
-                      aria-valuenow={project.progressPercent}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-label={`${project.title} execution progress`}
-                      className="w-full h-1.5 bg-sand-linen overflow-hidden"
-                    >
+                    <div className="w-full h-1.5 bg-sand-linen overflow-hidden">
                       <div
                         className="h-full bg-champagne-gold"
                         style={{ width: `${project.progressPercent}%` }}
