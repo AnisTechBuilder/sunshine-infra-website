@@ -31,7 +31,7 @@ export const TEAM_MEMBERS = [
     name: "Shubhada Kharat",
     role: "Manager",
     qualification: "",
-    photo: "/team/manager.jpg",
+    photo: "/team/manager-2.jpg",
     alt: "Shubhada Kharat, Manager at SUNSHINE INFRA",
   },
   {
