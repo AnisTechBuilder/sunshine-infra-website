@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   async redirects() {
     return [
@@ -14,7 +17,12 @@ const nextConfig: NextConfig = {
       { source: "/interior-design", destination: "/services/interior-design", permanent: true },
       {
         source: "/civil-construction",
-        destination: "/services/civil-construction",
+        destination: "/services/civil-engineering",
+        permanent: true,
+      },
+      {
+        source: "/services/civil-construction",
+        destination: "/services/civil-engineering",
         permanent: true,
       },
     ];

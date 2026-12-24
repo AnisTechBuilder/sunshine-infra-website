@@ -1,48 +1,44 @@
-/**
- * CENTRALIZED CONTENT STORE — SUNSHINE INFRA – Saad Nadaf Architects
- *
- * Replace all placeholder copy, project records, team profiles, contact details,
- * and image paths in this single file before production launch.
- *
- * Every item marked `isPlaceholder: true` (or containing "Placeholder") uses
- * representative studio copy and must be confirmed with the owner.
- */
+import { STUDIO_CONTACT } from "./contact";
+import { ACHIEVEMENT_COUNTERS, SHOW_COUNTERS, type AchievementCounter } from "./counters";
+import {
+  PROJECT_CATEGORIES,
+  PROJECT_SECTIONS,
+  PROJECTS,
+  type ProjectCategoryFilter,
+  type ProjectItem,
+  type ProjectPhoto,
+  type ProjectStatus,
+} from "./projects";
+import { SERVICES, type ServiceDiscipline } from "./services";
 
-export type ServiceCategory =
-  | "Residential"
-  | "Commercial"
-  | "Interior Design"
-  | "Civil Construction";
+export {
+  ACHIEVEMENT_COUNTERS,
+  PROJECT_CATEGORIES,
+  PROJECT_SECTIONS,
+  PROJECTS,
+  SERVICES,
+  SHOW_COUNTERS,
+  STUDIO_CONTACT,
+};
 
-export type ProjectFilterCategory =
-  | "All"
-  | "Residential"
-  | "Commercial"
-  | "Interior"
-  | "Civil";
+export type {
+  AchievementCounter,
+  ProjectCategoryFilter,
+  ProjectItem,
+  ProjectPhoto,
+  ProjectStatus,
+  ServiceDiscipline,
+};
 
-export type ProjectStatus = "Sample" | "Completed" | "Ongoing" | "Concept";
+/** Backwards-compatible alias for `STUDIO_CONTACT` */
+export const CONTACT_INFO = STUDIO_CONTACT;
+
+/** Backwards-compatible alias for `SERVICES` */
+export const EXPERTISE_DISCIPLINES = SERVICES;
 
 export interface NavLinkItem {
   label: string;
   href: string;
-}
-
-export interface ExpertiseDiscipline {
-  number: string;
-  slug: "residential" | "commercial" | "interior-design" | "civil-construction";
-  title: ServiceCategory;
-  filterKey: Exclude<ProjectFilterCategory, "All">;
-  shortDescription: string;
-  eyebrow: string;
-  heroTitle: string;
-  heroSummary: string;
-  overview: string[];
-  deliverables: string[];
-  typologies: string[];
-  image: string;
-  imageAlt: string;
-  isPlaceholder: boolean;
 }
 
 export interface ProcessStage {
@@ -51,61 +47,41 @@ export interface ProcessStage {
   description: string;
 }
 
-export interface ProjectItem {
-  slug: string;
+export interface WhyChooseUsItem {
+  number: string;
   title: string;
-  category: ServiceCategory;
-  filterCategory: Exclude<ProjectFilterCategory, "All">;
-  status: ProjectStatus;
-  location: string;
-  year: string;
-  area: string;
-  scope: string[];
-  summary: string;
-  description: string[];
-  materials: string[];
-  coverImage: string;
-  coverImageAlt: string;
-  aspectVariant: "wide" | "standard";
-  gallery: {
-    src: string;
-    alt: string;
-    caption: string;
-  }[];
-  featuredOnHome: boolean;
-  isPlaceholder: boolean;
+  description: string;
+  needsConfirmation?: boolean;
 }
 
-export interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  discipline: string;
-  bio: string;
-  portraitImage: string;
-  portraitAlt: string;
-  isPlaceholder: boolean;
+export interface TestimonialItem {
+  quote: string;
+  clientName: string;
+  projectTitle: string;
 }
 
 export const SITE_META = {
   brandName: "SUNSHINE INFRA",
   studioSubtitle: "Saad Nadaf Architects",
   fullBrandTitle: "SUNSHINE INFRA – Saad Nadaf Architects",
-  tagline: "Architecture, interior design, and civil construction studio.",
-  domainPlaceholder: "sunshineinfra.com",
+  tagline: "Architecture, engineering, interior design, and civil construction studio.",
+  domainPlaceholder: "sunshine-infra-website.vercel.app",
   copyright: "© SUNSHINE INFRA – Saad Nadaf Architects. All rights reserved.",
-  placeholderNotice:
-    "PLACEHOLDER CONTENT — Sample project records, team details, video/imagery, and office address/hours are placeholders awaiting owner verification.",
 };
 
 export const HEADER_NAV_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+  { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
-  { label: "Team", href: "/team" },
-  { label: "Contact", href: "/contact" },
+  { label: "Our Team", href: "/team" },
+  { label: "Contact Us", href: "/contact" },
 ];
+
+export const HEADER_CTA = {
+  label: "Request a Quote",
+  href: "/#inquiry",
+};
 
 export const FOOTER_NAV_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/" },
@@ -123,77 +99,43 @@ export const LEGAL_NAV_LINKS: NavLinkItem[] = [
   { label: "Accessibility", href: "/accessibility" },
 ];
 
-// Studio phone and email contact details
-const STUDIO_PHONE_DISPLAY = "+91 880 663 7613";
-const STUDIO_PHONE_HREF = "tel:+918806637613";
-const STUDIO_EMAIL = "sunshineinfra10@gmail.com";
-const STUDIO_ADDRESS_LINE_1 = "100ft Road, near Chetna Petrol Pump";
-const STUDIO_ADDRESS_LINE_2 = "Mane Chowk, Sangli, Maharashtra, India";
-const STUDIO_FULL_ADDRESS = `${STUDIO_ADDRESS_LINE_1}, ${STUDIO_ADDRESS_LINE_2}`;
-
-export const CONTACT_INFO = {
-  isPlaceholder: true,
-  email: STUDIO_EMAIL,
-  emailHref: `mailto:${STUDIO_EMAIL}`,
-  phone: STUDIO_PHONE_DISPLAY,
-  phoneHref: STUDIO_PHONE_HREF,
-  phoneHint: "+91 XXXXX XXXXX",
-  addressLine1: STUDIO_ADDRESS_LINE_1,
-  addressLine2: STUDIO_ADDRESS_LINE_2,
-  pinCodePlaceholder: "PIN Code: PLACEHOLDER (owner to confirm)",
-  addressLocality: "Sangli",
-  addressRegion: "Maharashtra",
-  addressCountry: "IN",
-  fullAddressSingleLine: STUDIO_FULL_ADDRESS,
-  directionsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    STUDIO_FULL_ADDRESS
-  )}`,
-  officeHours: "Office hours — PLACEHOLDER (owner to confirm)",
-  mapPlaceholderNote: "Map appears here once the address is confirmed.",
-  socialLinks: [
-    { label: "Instagram (Placeholder)", href: "/contact#social-placeholder", platform: "instagram" as const },
-    { label: "LinkedIn (Placeholder)", href: "/contact#social-placeholder", platform: "linkedin" as const },
-    { label: "Email Studio", href: `mailto:${STUDIO_EMAIL}`, platform: "email" as const },
-  ],
-};
-
 export const PAGE_SEO = {
   ogImagePlaceholder: "/images/og-share.png",
-  ogImageAlt: "SUNSHINE INFRA – architecture and interiors",
+  ogImageAlt: "SUNSHINE INFRA – Saad Nadaf Architects",
   home: {
-    title: "SUNSHINE INFRA – Saad Nadaf Architects | Architecture, Interiors & Civil Construction",
+    title: "SUNSHINE INFRA – Saad Nadaf Architects | Architecture, Engineering & Construction",
     description:
-      "SUNSHINE INFRA – Saad Nadaf Architects is an architecture, interior design, and civil construction studio crafting residential and commercial spaces with quiet precision.",
+      "SUNSHINE INFRA – Saad Nadaf Architects provides residential, commercial, and industrial construction, architectural design, civil engineering, interior design, BIM, and VR.",
   },
   about: {
     title: "About Us",
     description:
-      "Learn about the studio philosophy, vision, mission, and integrated architectural and civil engineering approach of SUNSHINE INFRA – Saad Nadaf Architects.",
+      "Learn about SUNSHINE INFRA – Saad Nadaf Architects, our integrated architecture, engineering, and construction workflow, and why clients choose our studio.",
   },
   services: {
     title: "Services",
     description:
-      "Integrated residential architecture, commercial design, interior design, and turnkey civil construction services by SUNSHINE INFRA – Saad Nadaf Architects.",
+      "Explore our services across Residential, Commercial, Industrial, Architectural Design, Civil & Engineering, Interior Design, BIM, and VR.",
   },
   projects: {
     title: "Projects",
     description:
-      "Explore residential, commercial, interior design, and civil construction commissions by SUNSHINE INFRA – Saad Nadaf Architects.",
+      "Ongoing, completed, and upcoming architecture, engineering, interior design, and civil construction projects by SUNSHINE INFRA.",
   },
   team: {
     title: "Our Team",
     description:
-      "Meet the architects, interior designers, and civil engineers at SUNSHINE INFRA – Saad Nadaf Architects.",
+      "Meet the architects, engineers, and management team at SUNSHINE INFRA – Saad Nadaf Architects.",
   },
   contact: {
     title: "Contact Us",
     description:
-      "Submit a project enquiry with SUNSHINE INFRA – Saad Nadaf Architects via our online enquiry form, phone, or email.",
+      "Contact SUNSHINE INFRA – Saad Nadaf Architects in Sangli via our enquiry form, phone, WhatsApp, or email.",
   },
   privacyPolicy: {
     title: "Privacy Policy (Draft)",
     description:
-      "Draft Privacy Policy explaining how SUNSHINE INFRA – Saad Nadaf Architects collects, uses, and protects enquiry information.",
+      "Draft Privacy Policy explaining how SUNSHINE INFRA – Saad Nadaf Architects collects, uses, and protects enquiry details.",
   },
   terms: {
     title: "Terms of Use (Draft)",
@@ -208,7 +150,7 @@ export const PAGE_SEO = {
   accessibility: {
     title: "Accessibility Statement (Draft)",
     description:
-      "Accessibility commitment and studio contact information for SUNSHINE INFRA – Saad Nadaf Architects.",
+      "Accessibility commitment and studio contact details for SUNSHINE INFRA – Saad Nadaf Architects.",
   },
   notFound: {
     title: "Page Not Found",
@@ -220,9 +162,8 @@ export const LEGAL_CONTENT = {
   draftBanner: "DRAFT – pending review by the company's legal adviser",
   draftFootnote:
     "This document is a working draft prepared for owner review and does not constitute final legal advice.",
-  lastUpdatedPlaceholder: "[LAST UPDATED DATE PLACEHOLDER — e.g., 17 December 2026]",
-  retentionPeriodPlaceholder:
-    "[RETENTION PERIOD PLACEHOLDER — e.g., 24 months for unaccepted enquiries or as required by applicable law, pending owner confirmation]",
+  lastUpdatedPlaceholder: "[LAST UPDATED DATE — pending legal review]",
+  retentionPeriodPlaceholder: "[RETENTION PERIOD — pending owner confirmation]",
   governingLawPlaceholder: "[GOVERNING LAW]",
 };
 
@@ -231,39 +172,40 @@ export const HOME_CONTENT = {
     eyebrow: "Saad Nadaf Architects",
     headline: "Designing spaces with quiet precision",
     subheadline:
-      "Architecture, interior design, and civil construction shaped around light, proportion, and enduring craft.",
+      "Architecture, engineering, interior design, and civil construction crafted for residential, commercial, and industrial environments.",
     primaryCta: { label: "Explore Projects", href: "/projects" },
-    secondaryCta: { label: "Inquiry", href: "/#inquiry" },
+    secondaryCta: { label: "Request a Quote", href: "/#inquiry" },
     videoDesktop: "/videos/hero-walkthrough.mp4",
     videoMobile: "/videos/hero-walkthrough-mobile.mp4",
     image: "/images/hero-villa.jpg",
     imageAlt: "SUNSHINE INFRA – architecture and interiors",
-    photoCredit: "Placeholder studio architectural render — SUNSHINE INFRA – Saad Nadaf Architects",
     isPlaceholder: true,
   },
   studioIntro: {
-    eyebrow: "Studio Philosophy",
+    eyebrow: "About SUNSHINE INFRA",
     headline:
-      "We approach architecture as a calm dialogue between site, structure, and tactile material—crafting spaces that age with quiet grace.",
-    body: "From initial spatial concept to disciplined civil execution, SUNSHINE INFRA – Saad Nadaf Architects unites design vision and build rigour under one studio roof.",
-    ctaLabel: "Read our story",
+      "Integrated architecture, engineering, interior design, and civil construction under one accountable studio.",
+    body: "SUNSHINE INFRA – Saad Nadaf Architects combines spatial planning, structural coordination, and disciplined site construction to deliver residential, commercial, industrial, and bespoke interior spaces with lasting quality.",
+    ctaLabel: "About Us",
     ctaHref: "/about",
   },
   expertiseSection: {
-    eyebrow: "Expertise",
-    title: "Integrated disciplines",
+    eyebrow: "Our Services",
+    title: "Design, engineering & delivery",
     description:
-      "Four core practices working in concert to deliver cohesive residential, commercial, and interior environments.",
+      "Comprehensive services spanning Residential, Commercial, Industrial, Architectural Design, Civil & Engineering, Interior Design, BIM, and VR.",
+    ctaLabel: "All Services",
+    ctaHref: "/services",
   },
   selectedWorkSection: {
-    eyebrow: "Selected Work",
-    title: "Recent commissions",
-    ctaLabel: "View all projects",
+    eyebrow: "Project Gallery",
+    title: "Ongoing, Completed & Upcoming",
+    ctaLabel: "Explore Projects",
     ctaHref: "/projects",
   },
   processSection: {
     eyebrow: "Methodology",
-    title: "From sketch to structure",
+    title: "From concept to execution",
     stages: [
       {
         number: "01",
@@ -275,434 +217,161 @@ export const HOME_CONTENT = {
         number: "02",
         title: "Planning",
         description:
-          "Technical documentation, material schedules, and structural engineering alignment.",
+          "Technical documentation, BIM coordination, estimation, and engineering alignment.",
       },
       {
         number: "03",
         title: "Coordination",
         description:
-          "Seamless consultant, craftsperson, and site-logistics orchestration across every phase.",
+          "Structured consultant, craftsperson, and site-logistics coordination across stages.",
       },
       {
         number: "04",
         title: "Execution",
         description:
-          "Disciplined civil construction and interior finishing delivered with quiet precision.",
+          "Disciplined civil construction and interior finishing delivered with close supervision.",
       },
     ] as ProcessStage[],
   },
+  whyChooseUsSection: {
+    eyebrow: "Why Choose Us",
+    title: "Coordinated design and accountable site delivery",
+    description:
+      "Focused workflow strengths structured around design clarity, engineering coordination, and transparent execution.",
+  },
   teamSection: {
     eyebrow: "The Studio",
-    title: "Leadership & practice",
+    title: "Our Team",
     description:
-      "A focused multidisciplinary practice of architects, interior designers, and civil engineers.",
-    ctaLabel: "Our Team",
+      "Architects, engineers, and management working closely from briefing through site completion.",
+    ctaLabel: "Meet Our Team",
     ctaHref: "/team",
   },
   inquirySection: {
-    eyebrow: "Start a Conversation",
-    title: "Inquiry",
-    subtitle: "Tell us about your project and our team will reply.",
+    eyebrow: "Request a Quote",
+    title: "Send an Enquiry",
+    subtitle: "Tell us about your project scope and location, and our team will review your brief.",
   },
   ctaBand: {
     eyebrow: "New Commissions",
-    headline: "Let's discuss your next project",
-    ctaLabel: "Inquiry",
+    headline: "Planning a residential, commercial, or industrial project?",
+    ctaLabel: "Request a Quote",
     ctaHref: "/#inquiry",
   },
 };
 
-export const EXPERTISE_DISCIPLINES: ExpertiseDiscipline[] = [
+/**
+ * Substantiated studio strengths aligned with the requirements brief.
+ * Items marked `needsConfirmation: true` require owner review before adding specific metrics or certifications.
+ */
+export const WHY_CHOOSE_US: WhyChooseUsItem[] = [
   {
     number: "01",
-    slug: "residential",
-    title: "Residential",
-    filterKey: "Residential",
-    shortDescription:
-      "Private villas and serene homes shaped around natural daylight and enduring proportion.",
-    eyebrow: "Discipline 01",
-    heroTitle: "Residential Architecture",
-    heroSummary:
-      "Homes, villas, bungalows, and multi-family residences designed for calm daily living, climate responsiveness, and timeless structural honesty.",
-    overview: [
-      "Every residential commission begins with orientation, wind movement, and how light travels through living volumes across the day. Rather than imposing decorative excess, we compose courtyards, deep overhangs, and tactile walls that settle naturally into their site.",
-      "Our studio supports homeowners from feasibility and spatial layout through facade elevations, structural coordination, and full turnkey construction.",
-    ],
-    deliverables: [
-      "Site analysis, zoning study, and spatial programming",
-      "Concept massing, floor layouts, and architectural elevations",
-      "3D visualization and natural daylight studies",
-      "Working drawings, structural coordination, and turnkey execution",
-    ],
-    typologies: [
-      "Custom Private Villas",
-      "Courtyard Bungalows",
-      "Urban Townhouses",
-      "Boutique Apartment Buildings",
-    ],
-    image: "/images/project-courtyard-villa.jpg",
-    imageAlt: "Placeholder residential courtyard villa elevation",
-    isPlaceholder: true,
+    title: "Coordinated Design & Engineering",
+    description:
+      "Architectural planning, structural coordination, interior layouts, BIM clash checks, and civil drawings aligned within one studio team.",
+    // [NEEDS OWNER CONFIRMATION] Confirm any software certifications or turnaround benchmarks to highlight.
+    needsConfirmation: true,
   },
   {
     number: "02",
-    slug: "commercial",
-    title: "Commercial",
-    filterKey: "Commercial",
-    shortDescription:
-      "Boutique offices, galleries, and hospitality spaces defined by architectural clarity.",
-    eyebrow: "Discipline 02",
-    heroTitle: "Commercial Architecture",
-    heroSummary:
-      "Workplaces, retail pavilions, showrooms, and commercial buildings engineered for brand presence, spatial flow, and operational longevity.",
-    overview: [
-      "Commercial architecture must balance civic presence with efficient floor plates and enduring maintenance profiles. We craft workplaces and retail environments that elevate occupant wellbeing while presenting a composed architectural identity.",
-      "From core-and-shell commercial complexes to bespoke studio headquarters, our drawings unify structural clarity with facade craft and service integration.",
-    ],
-    deliverables: [
-      "Commercial feasibility and circulation planning",
-      "Core-and-shell design and facade engineering",
-      "Workplace, retail, and showroom spatial layouts",
-      "MEP coordination and code-compliant construction documentation",
-    ],
-    typologies: [
-      "Boutique Office Buildings",
-      "Retail Flagships & Showrooms",
-      "Galleries & Cultural Pavilions",
-      "Mixed-Use Commercial Developments",
-    ],
-    image: "/images/project-atrium-pavilion.jpg",
-    imageAlt: "Placeholder commercial atrium pavilion",
-    isPlaceholder: true,
+    title: "End-to-End Project Execution",
+    description:
+      "Seamless continuity from 2D/3D design and VR presentations through site development, civil works, and interior finishing.",
+    // [NEEDS OWNER CONFIRMATION] Confirm scope boundaries between turnkey build vs consultancy packages.
+    needsConfirmation: true,
   },
   {
     number: "03",
-    slug: "interior-design",
-    title: "Interior Design",
-    filterKey: "Interior",
-    shortDescription:
-      "Bespoke joinery, stone curation, and tactile surfaces composed for daily calm.",
-    eyebrow: "Discipline 03",
-    heroTitle: "Interior Design",
-    heroSummary:
-      "Living rooms, bedrooms, kitchens, custom millwork, lighting design, and material curation crafted as an uninterrupted extension of the architecture.",
-    overview: [
-      "We treat interiors not as surface styling, but as an architectural composition of volume, acoustic quiet, and honest material pairings—natural stone, warm timber, lime plaster, and brushed metals.",
-      "Each room is detailed down to cabinetry reveals, lighting temperature, hardware, and bespoke furniture placement prior to fabrication.",
-    ],
-    deliverables: [
-      "Space planning and furniture layouts",
-      "Material, stone, timber, and finish curation boards",
-      "3D photorealistic interior renders and lighting plans",
-      "Custom joinery, kitchen, and wardrobe shop drawings",
-    ],
-    typologies: [
-      "Living & Dining Volumes",
-      "Primary Suites & Bedrooms",
-      "Architectural Kitchens",
-      "Executive Suites & Hospitality Interiors",
-    ],
-    image: "/images/project-atelier-interiors.jpg",
-    imageAlt: "Placeholder editorial interior design living space",
-    isPlaceholder: true,
+    title: "Focus on Material & Build Quality",
+    description:
+      "Technical working drawings, reinforcement supervision, and finish detailing aimed at long-term structural dependability.",
+    // [NEEDS OWNER CONFIRMATION] Owner to add approved quality checklist / inspection standards if published.
+    needsConfirmation: true,
   },
   {
     number: "04",
-    slug: "civil-construction",
-    title: "Civil Construction",
-    filterKey: "Civil",
-    shortDescription:
-      "Turnkey structural engineering and site execution held to exacting architectural standards.",
-    eyebrow: "Discipline 04",
-    heroTitle: "Civil Construction & Execution",
-    heroSummary:
-      "Disciplined construction coordination, structural execution, daily site monitoring, and transparent quality processes that protect the architectural intent.",
-    overview: [
-      "Great design relies on disciplined site execution. Because SUNSHINE INFRA integrates civil construction alongside architectural practice, drawings translate cleanly from studio table to poured concrete, masonry, and fine finishes.",
-      "Our site engineering teams maintain structured checklists, material testing records, contractor coordination, and stage-wise quality inspections.",
-    ],
-    deliverables: [
-      "Foundation, RCC framing, and structural execution",
-      "Construction scheduling, BOQ management, and material procurement",
-      "Daily site supervision, checklists, and quality assurance",
-      "Waterproofing, MEP rough-ins, and final handover inspections",
-    ],
-    typologies: [
-      "Turnkey Residential Builds",
-      "Commercial Structural Shells",
-      "Structural Retrofits & Extensions",
-      "Site Infrastructure & Hardscaping",
-    ],
-    image: "/images/project-limestone-terrace.jpg",
-    imageAlt: "Placeholder civil construction limestone terrace structure",
-    isPlaceholder: true,
+    title: "Clear Planning & Communication",
+    description:
+      "Structured estimation, milestone tracking, and responsive client updates from initial consultation to site handover.",
+    // [NEEDS OWNER CONFIRMATION] Owner to approve any specific milestone or reporting commitments.
+    needsConfirmation: true,
   },
 ];
-
-export const PROJECTS: ProjectItem[] = [
-  {
-    slug: "courtyard-villa-residence",
-    title: "Courtyard Villa Residence",
-    category: "Residential",
-    filterCategory: "Residential",
-    status: "Sample",
-    location: "Location Placeholder",
-    year: "Placeholder Year",
-    area: "Area Placeholder",
-    scope: ["Architectural Design", "Landscape Integration", "Turnkey Civil Execution"],
-    summary:
-      "A two-storey private residence organized around a shaded central courtyard, limestone colonnades, and passive cross-ventilation.",
-    description: [
-      "PLACEHOLDER PROJECT RECORD — Designed as an inward-looking sanctuary, this courtyard villa frames filtered daylight across travertine floors and textured plaster walls.",
-      "Deep cantilevered eaves temper afternoon heat while connecting primary living spaces directly to planted garden terraces.",
-    ],
-    materials: ["Honed Limestone", "Architectural Concrete", "Seasoned Teak", "Lime Plaster"],
-    coverImage: "/images/project-courtyard-villa.jpg",
-    coverImageAlt: "Courtyard Villa Residence exterior perspective (Placeholder)",
-    aspectVariant: "wide",
-    gallery: [
-      {
-        src: "/images/project-courtyard-villa.jpg",
-        alt: "Primary courtyard elevation (Placeholder)",
-        caption: "South courtyard facade and shaded veranda (Placeholder)",
-      },
-      {
-        src: "/images/project-atelier-interiors.jpg",
-        alt: "Living pavilion interior (Placeholder)",
-        caption: "Double-height living room opening onto the garden (Placeholder)",
-      },
-    ],
-    featuredOnHome: true,
-    isPlaceholder: true,
-  },
-  {
-    slug: "atelier-residence-interiors",
-    title: "Atelier Residence Interiors",
-    category: "Interior Design",
-    filterCategory: "Interior",
-    status: "Sample",
-    location: "Location Placeholder",
-    year: "Placeholder Year",
-    area: "Area Placeholder",
-    scope: ["Interior Architecture", "Custom Joinery", "Lighting & Finish Curation"],
-    summary:
-      "Calm residential interiors composed with monolithic stone counters, fluted oak cabinetry, and concealed architectural lighting.",
-    description: [
-      "PLACEHOLDER PROJECT RECORD — Crafted for quiet tactile richness, the interior palette pairs warm ivory mineral finishes with brushed brass details and custom timber millwork.",
-      "Built-in storage keeps circulation clean and uncluttered, allowing daylight and natural grain to anchor every room.",
-    ],
-    materials: ["Brushed Limestone", "White Oak Millwork", "Aged Brass", "Bouclé Upholstery"],
-    coverImage: "/images/project-atelier-interiors.jpg",
-    coverImageAlt: "Atelier Residence Interiors living space (Placeholder)",
-    aspectVariant: "standard",
-    gallery: [
-      {
-        src: "/images/project-atelier-interiors.jpg",
-        alt: "Main living lounge (Placeholder)",
-        caption: "Bespoke seating and limestone hearth wall (Placeholder)",
-      },
-      {
-        src: "/images/hero-villa.jpg",
-        alt: "Terrace threshold at dusk (Placeholder)",
-        caption: "Indoor-outdoor terrace transition (Placeholder)",
-      },
-    ],
-    featuredOnHome: true,
-    isPlaceholder: true,
-  },
-  {
-    slug: "atrium-studio-pavilion",
-    title: "Atrium Studio Pavilion",
-    category: "Commercial",
-    filterCategory: "Commercial",
-    status: "Sample",
-    location: "Location Placeholder",
-    year: "Placeholder Year",
-    area: "Area Placeholder",
-    scope: ["Commercial Architecture", "Facade Engineering", "Workplace Planning"],
-    summary:
-      "A daylight-filled boutique office and gallery pavilion structured around a three-storey central atrium and timber louver screen.",
-    description: [
-      "PLACEHOLDER PROJECT RECORD — Conceived as a calm alternative to sealed glass towers, the Atrium Studio Pavilion brings diffused north light deep into studio workspaces.",
-      "Currently in active structural and facade execution with coordinated MEP and acoustic ceiling systems.",
-    ],
-    materials: ["Exposed Concrete Frame", "Anodized Bronze Louvers", "Acoustic Timber", "Low-Iron Glazing"],
-    coverImage: "/images/project-atrium-pavilion.jpg",
-    coverImageAlt: "Atrium Studio Pavilion commercial facade (Placeholder)",
-    aspectVariant: "standard",
-    gallery: [
-      {
-        src: "/images/project-atrium-pavilion.jpg",
-        alt: "Atrium pavilion street elevation (Placeholder)",
-        caption: "Street-facing stone and bronze louver elevation (Placeholder)",
-      },
-      {
-        src: "/images/project-limestone-terrace.jpg",
-        alt: "Structural terrace framing (Placeholder)",
-        caption: "Upper terrace colonnade during construction (Placeholder)",
-      },
-    ],
-    featuredOnHome: true,
-    isPlaceholder: true,
-  },
-  {
-    slug: "limestone-terrace-house",
-    title: "Limestone Terrace House",
-    category: "Civil Construction",
-    filterCategory: "Civil",
-    status: "Sample",
-    location: "Location Placeholder",
-    year: "Placeholder Year",
-    area: "Area Placeholder",
-    scope: ["Structural Concept", "Civil Engineering", "Turnkey Cost & Execution Planning"],
-    summary:
-      "A stepped hillside structure utilizing retaining stone terraces, long-span post-tensioned slabs, and exposed architectural masonry.",
-    description: [
-      "PLACEHOLDER PROJECT RECORD — Engineered for a sloped terrain, this concept minimizes cut-and-fill excavation by stepping structural bays along natural contours.",
-      "Detailed civil sequencing and waterproofing layers are integrated at concept stage to ensure durable execution.",
-    ],
-    materials: ["Split-Face Limestone", "Board-Formed Concrete", "Galvanized Steel", "Terracotta Screening"],
-    coverImage: "/images/project-limestone-terrace.jpg",
-    coverImageAlt: "Limestone Terrace House structural study (Placeholder)",
-    aspectVariant: "wide",
-    gallery: [
-      {
-        src: "/images/project-limestone-terrace.jpg",
-        alt: "Stepped terrace model perspective (Placeholder)",
-        caption: "Cantilevered structural bays and limestone retaining walls (Placeholder)",
-      },
-      {
-        src: "/images/hero-villa.jpg",
-        alt: "Evening massing study (Placeholder)",
-        caption: "Massing and warm lighting study (Placeholder)",
-      },
-    ],
-    featuredOnHome: true,
-    isPlaceholder: true,
-  },
-  {
-    slug: "sandstone-veranda-bungalow",
-    title: "Sandstone Veranda Bungalow",
-    category: "Residential",
-    filterCategory: "Residential",
-    status: "Sample",
-    location: "Location Placeholder",
-    year: "Placeholder Year",
-    area: "Area Placeholder",
-    scope: ["Architectural Design", "Interior Architecture", "Site Supervision"],
-    summary:
-      "A single-level family bungalow defined by wrap-around shaded verandas, clerestory ventilation, and warm sandstone plinths.",
-    description: [
-      "PLACEHOLDER PROJECT RECORD — Planned for effortless single-level accessibility, wide veranda corridors act as social thresholds between indoor rooms and mature trees.",
-      "Currently progressing through superstructure masonry and roof slab finishing.",
-    ],
-    materials: ["Dressed Sandstone", "Lime Render", "Clay Roof Tiles", "Natural Timber"],
-    coverImage: "/images/hero-villa.jpg",
-    coverImageAlt: "Sandstone Veranda Bungalow exterior view (Placeholder)",
-    aspectVariant: "standard",
-    gallery: [
-      {
-        src: "/images/hero-villa.jpg",
-        alt: "Veranda elevation (Placeholder)",
-        caption: "Wrap-around veranda in warm afternoon light (Placeholder)",
-      },
-    ],
-    featuredOnHome: false,
-    isPlaceholder: true,
-  },
-  {
-    slug: "monolith-gallery-showroom",
-    title: "Monolith Gallery Showroom",
-    category: "Commercial",
-    filterCategory: "Commercial",
-    status: "Sample",
-    location: "Location Placeholder",
-    year: "Placeholder Year",
-    area: "Area Placeholder",
-    scope: ["Commercial Concept", "Exhibition Interior Design", "Lighting Strategy"],
-    summary:
-      "A quiet architectural showroom featuring monolithic display plinths, vaulted plaster ceilings, and gallery-grade track illumination.",
-    description: [
-      "PLACEHOLDER PROJECT RECORD — Designed for tactile product curation, the showroom sequences visitors through compressed thresholds into high-volume exhibition bays.",
-    ],
-    materials: ["Microcement", "Brushed Aluminium", "Travertine Plinths", "Matte Plaster"],
-    coverImage: "/images/project-atelier-interiors.jpg",
-    coverImageAlt: "Monolith Gallery Showroom interior concept (Placeholder)",
-    aspectVariant: "standard",
-    gallery: [
-      {
-        src: "/images/project-atelier-interiors.jpg",
-        alt: "Gallery display hall (Placeholder)",
-        caption: "Exhibition bay and material library concept (Placeholder)",
-      },
-    ],
-    featuredOnHome: false,
-    isPlaceholder: true,
-  },
-];
-
-// OWNER ACTION: Add approved team profiles below before publishing individual names or roles.
-export const TEAM_CONTENT = {
-  comingSoonTitle: "Team profiles coming soon",
-  comingSoonDescription:
-    "Approved profiles for our architects, interior designers, and civil engineering leads will be published here once confirmed by the studio owner.",
-  placeholderNote: "PLACEHOLDER — Owner to add approved team profiles.",
-};
-
-export const TEAM_MEMBERS: TeamMember[] = [];
 
 export const ABOUT_CONTENT = {
-  eyebrow: "About the Studio",
-  headline: "Architecture grounded in proportion, daylight, and disciplined construction.",
+  eyebrow: "About SUNSHINE INFRA",
+  headline: "Architecture, engineering, interiors, and civil construction in one integrated studio.",
   intro:
-    "SUNSHINE INFRA – Saad Nadaf Architects is a multidisciplinary architecture, interior design, and civil construction practice committed to crafting spaces that feel calm, enduring, and purposefully built.",
-  storyTitle: "Studio Profile & Practice",
+    "SUNSHINE INFRA – Saad Nadaf Architects works across residential, commercial, industrial, and bespoke interior commissions, uniting design clarity with technical engineering and disciplined civil execution.",
+  storyTitle: "Company Profile & Practice",
   storyParagraphs: [
-    "PLACEHOLDER STUDIO STORY — Founded with the belief that thoughtful design and dependable engineering belong together, SUNSHINE INFRA unites architectural conception, interior detailing, and turnkey civil execution within a single accountable studio.",
-    "From private residences and bespoke interiors to commercial buildings and structural execution, every commission is guided through clear communication, transparent documentation, and rigorous on-site supervision.",
+    "SUNSHINE INFRA combines architectural design, civil engineering, interior spaces, Building Information Modelling (BIM), and interactive Virtual Reality (VR) walkthroughs to support projects from initial concept through site delivery.",
+    "By coordinating design drawings, structural documentation, estimation, and on-site construction monitoring under one studio roof, we help clients move from planning to completion with clear accountability.",
   ],
   vision: {
-    title: "Vision",
-    body: "PLACEHOLDER VISION — To create tranquil, contextually responsive architecture and built environments whose clarity and craftsmanship endure for generations.",
+    title: "Our Focus",
+    body: "Creating functional, well-proportioned buildings and interiors tailored to light, climate, and everyday use.",
   },
   mission: {
-    title: "Mission",
-    body: "PLACEHOLDER MISSION — To deliver integrated design and civil construction with honest materials, disciplined project management, and unwavering attention to client requirements.",
+    title: "Our Approach",
+    body: "Integrating architectural intent, structural coordination, transparent estimation, and disciplined execution at every stage.",
   },
   values: [
     {
       number: "01",
       title: "Spatial Restraint",
       description:
-        "Proportion, natural light, and functional clarity take precedence over fleeting ornament.",
+        "Proportion, daylight, and functional clarity prioritized across residential, commercial, and industrial layouts.",
     },
     {
       number: "02",
-      title: "Material Honesty",
+      title: "Technical Precision",
       description:
-        "Stone, timber, concrete, and lime finishes chosen for tactile warmth and graceful aging.",
+        "Coordinated working drawings, BIM validation, and accurate structural documentation before work commences.",
     },
     {
       number: "03",
-      title: "Single-Point Accountability",
+      title: "Integrated Delivery",
       description:
-        "Seamless alignment between architectural intent, structural drawings, and site execution.",
+        "Unified coordination between architects, civil engineers, interior designers, and project management.",
     },
     {
       number: "04",
-      title: "Transparent Process",
+      title: "Disciplined Site Supervision",
       description:
-        "Clear milestones, documented approvals, and structured progress updates at every stage.",
+        "Structured project planning, stage inspections, and clear client communication.",
     },
   ],
 };
 
+/**
+ * Hidden until client approves testimonials with attribution.
+ * Keep `SHOW_TESTIMONIALS = false` and `TESTIMONIALS = []` until permission is confirmed.
+ */
+export const SHOW_TESTIMONIALS = false;
+export const TESTIMONIALS: TestimonialItem[] = [];
+
 export const ENQUIRY_SERVICES = [
   "Residential",
   "Commercial",
+  "Industrial",
+  "Architectural Design",
+  "Civil & Engineering",
   "Interior Design",
-  "Civil Construction",
+  "BIM – Building Information Modelling",
+  "VR – Virtual Reality",
   "Other",
 ] as const;
 
+export const ENQUIRY_BUDGET_OPTIONS = [
+  "Prefer not to specify",
+  "Under ₹15 Lakh",
+  "₹15–35 Lakh",
+  "₹35–75 Lakh",
+  "₹75 Lakh–1.5 Crore",
+  "Above ₹1.5 Crore",
+] as const;
+
 export type EnquiryServiceOption = (typeof ENQUIRY_SERVICES)[number];
+export type EnquiryBudgetOption = (typeof ENQUIRY_BUDGET_OPTIONS)[number];

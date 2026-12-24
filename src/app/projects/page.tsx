@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { PAGE_SEO, PROJECTS, type ProjectFilterCategory } from "@content/site-content";
+import {
+  PAGE_SEO,
+  PROJECT_CATEGORIES,
+  type ProjectCategoryFilter,
+} from "@content/site-content";
 import { buildMetadata } from "@/lib/seo";
 import { ProjectsGallery } from "@/components/projects-gallery";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
-import { PlaceholderBadge } from "@/components/placeholder-badge";
 
 export const metadata: Metadata = buildMetadata(PAGE_SEO.projects);
-
-const VALID_FILTERS: ProjectFilterCategory[] = [
-  "All",
-  "Residential",
-  "Commercial",
-  "Interior",
-  "Civil",
-];
 
 interface ProjectsPageProps {
   searchParams: Promise<{ category?: string }>;
@@ -23,9 +18,9 @@ interface ProjectsPageProps {
 
 export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
   const params = await searchParams;
-  const requested = params.category as ProjectFilterCategory | undefined;
-  const initialFilter: ProjectFilterCategory =
-    requested && VALID_FILTERS.includes(requested) ? requested : "All";
+  const requested = params.category as ProjectCategoryFilter | undefined;
+  const initialFilter: ProjectCategoryFilter =
+    requested && PROJECT_CATEGORIES.includes(requested) ? requested : "All";
 
   return (
     <main className="pt-20">
@@ -34,24 +29,17 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
             <div className="md:col-span-7 flex flex-col gap-4">
               <div className="w-12 border-t-2 border-champagne-gold" />
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-label text-label-md uppercase text-on-surface-variant">
-                  Portfolio
-                </span>
-                <PlaceholderBadge label="SAMPLE PROJECTS" />
-              </div>
+              <span className="font-label text-label-md uppercase text-on-surface-variant">
+                Portfolio
+              </span>
               <h1 className="font-display text-[clamp(1.875rem,4vw,3rem)] leading-[1.18] text-on-surface text-balance">
-                Selected commissions &amp; studies
+                Ongoing, Completed &amp; Upcoming Projects
               </h1>
             </div>
-            <div className="md:col-span-4 md:col-start-9 flex flex-col gap-3">
+            <div className="md:col-span-4 md:col-start-9">
               <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                All entries below are illustrative sample projects until verified studio
-                commissions are supplied by the owner. Private client details are never published
-                without permission.
-              </p>
-              <p className="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">
-                {PROJECTS.length} Sample Entries · Filter by discipline below
+                Explore projects organized across execution stage and discipline. Confirmed upcoming
+                projects are labelled Upcoming and published only with owner approval.
               </p>
             </div>
           </div>
@@ -64,7 +52,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
         </div>
       </section>
 
-      {/* Closing navigation links: Back to Home + Start an Inquiry */}
+      {/* Closing navigation links */}
       <section className="bg-sand-beige py-section-sm md:py-section-md border-t border-outline-variant">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex flex-col gap-2">
@@ -72,7 +60,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
               Continue Exploring
             </span>
             <h2 className="font-headline text-[clamp(1.375rem,2.6vw,1.75rem)] text-on-surface">
-              Have a site or interior brief in mind?
+              Have a project brief ready to discuss?
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-4">
@@ -87,7 +75,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
               href="/#inquiry"
               className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-primary text-on-primary px-7 py-3 font-label text-label-md uppercase transition-colors hover:bg-antique-gold hover:text-on-accent"
             >
-              <span>Inquiry</span>
+              <span>Request a Quote</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </EnquiryCtaLink>
           </div>

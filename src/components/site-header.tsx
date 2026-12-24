@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { HEADER_NAV_LINKS, SITE_META } from "@content/site-content";
+import { HEADER_CTA, HEADER_NAV_LINKS, SITE_META } from "@content/site-content";
 import { BrandLogo } from "@/components/brand-logo";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 
@@ -65,8 +65,8 @@ export function SiteHeader() {
       id="site-header"
       className="fixed top-0 left-0 right-0 z-50 bg-warm-ivory text-on-surface border-b border-outline-variant transition-colors duration-header-transition ease-header-transition"
     >
-      <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin h-20 flex items-center justify-between gap-4 md:gap-8">
-        {/* Official Logo */}
+      <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin h-20 flex items-center justify-between gap-4 md:gap-6">
+        {/* Official Logo (larger, sharp, uncropped) */}
         <Link
           href="/"
           aria-label="SUNSHINE INFRA – home."
@@ -76,7 +76,10 @@ export function SiteHeader() {
         </Link>
 
         {/* Primary Navigation (Desktop) */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8 xl:gap-10">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-5 xl:gap-8"
+        >
           {HEADER_NAV_LINKS.map((item) => {
             const isActive =
               item.href === "/"
@@ -86,7 +89,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold ${
+                className={`whitespace-nowrap font-label text-label-md uppercase transition-colors duration-state-change hover:text-champagne-gold ${
                   isActive ? "text-champagne-gold" : ""
                 }`}
               >
@@ -97,15 +100,15 @@ export function SiteHeader() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-4 md:gap-6 shrink-0">
+        <div className="flex items-center gap-3 md:gap-5 shrink-0">
           <EnquiryCtaLink
-            href="/#inquiry"
+            href={HEADER_CTA.href}
             data-component-id="button-primary-gold"
             data-component-type="button"
             data-component-variant="primary"
-            className="hidden md:inline-flex shrink-0 items-center justify-center min-h-[44px] bg-champagne-gold text-on-accent px-5 py-3 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
+            className="hidden md:inline-flex shrink-0 items-center justify-center whitespace-nowrap min-h-[44px] bg-champagne-gold text-on-accent px-5 py-3 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-antique-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
           >
-            <span className="font-label text-label-sm uppercase">Inquiry</span>
+            <span className="font-label text-label-sm uppercase">{HEADER_CTA.label}</span>
           </EnquiryCtaLink>
 
           {/* Mobile Menu Open Button */}
@@ -179,11 +182,11 @@ export function SiteHeader() {
 
           <div className="pt-4 pb-4 flex flex-col gap-3">
             <EnquiryCtaLink
-              href="/#inquiry"
+              href={HEADER_CTA.href}
               onAfterNavigate={() => setMobileMenuOpen(false)}
               className="w-full inline-flex items-center justify-center min-h-[48px] bg-champagne-gold text-on-accent px-6 py-3.5 rounded-none uppercase transition-colors duration-state-change hover:bg-antique-gold"
             >
-              <span className="font-label text-label-lg uppercase">Inquiry</span>
+              <span className="font-label text-label-lg uppercase">{HEADER_CTA.label}</span>
             </EnquiryCtaLink>
             <p className="font-body text-body-sm text-on-surface-variant text-center">
               {SITE_META.studioSubtitle}

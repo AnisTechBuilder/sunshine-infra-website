@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { ENQUIRY_SERVICES } from "@content/site-content";
+import {
+  ENQUIRY_BUDGET_OPTIONS,
+  ENQUIRY_SERVICES,
+} from "@content/site-content";
 
 /**
  * Strips control characters (except newlines/tabs in messages) and trims whitespace.
@@ -22,11 +25,7 @@ export function normalizePhone(value: string): string {
   return hasPlus ? `+${digits}` : digits;
 }
 
-/**
- * Validates Indian phone numbers with explicit +91 country code:
- * must start with +91 followed by 10 digits (e.g. +91 88056 37613).
- */
-export const PHONE_REGEX = /^\+91[1-9]\d{9}$/;
+export const PHONE_REGEX = /^(\+91[1-9]\d{9}|[6-9]\d{9})$/;
 
 export const enquiryPayloadSchema = z.object({
   name: z
@@ -46,35 +45,44 @@ export const enquiryPayloadSchema = z.object({
         .string()
         .regex(
           PHONE_REGEX,
-          "Enter a valid phone number with +91 country code (+91 XXXXX XXXXX)."
+          "Enter a valid Indian phone number (e.g. +91 88066 37613 or 10-digit mobile)."
         )
     ),
   email: z
     .string()
-    .optional()
-    .default("")
     .transform((v) => sanitizeText(v))
-    .refine(
-      (v) => v === "" || z.string().email().max(254).safeParse(v).success,
-      "Please enter a valid email address or leave it blank."
+    .pipe(
+      z
+        .string()
+        .min(1, "Please enter your email address.")
+        .email("Please enter a valid email address.")
+        .max(254, "Email address must be 254 characters or fewer.")
     ),
   service: z.enum(ENQUIRY_SERVICES, {
-    errorMap: () => ({ message: "Please select a service discipline." }),
+    errorMap: () => ({ message: "Please select a service required." }),
   }),
+  location: z
+    .string()
+    .transform((v) => sanitizeText(v))
+    .pipe(
+      z
+        .string()
+        .min(2, "Please enter your project location (city or area).")
+        .max(160, "Project location must be 160 characters or fewer.")
+    ),
+  budget: z
+    .union([z.literal(""), z.enum(ENQUIRY_BUDGET_OPTIONS)])
+    .optional()
+    .default(""),
   message: z
     .string()
-    .optional()
-    .default("")
     .transform((v) => sanitizeText(v, true))
-    .refine(
-      (v) => v.length <= 4000,
-      "Project details must be 4,000 characters or fewer."
+    .pipe(
+      z
+        .string()
+        .min(10, "Please share brief project details (at least 10 characters).")
+        .max(4000, "Message must be 4,000 characters or fewer.")
     ),
-  consent: z.literal(true, {
-    errorMap: () => ({
-      message: "Please confirm consent so our studio can respond to your enquiry.",
-    }),
-  }),
   // Hidden honeypot anti-spam field: must remain empty
   hp_reference: z.string().optional().default(""),
 });
@@ -87,8 +95,9 @@ export interface EnquiryFieldErrors {
   phone?: string;
   email?: string;
   service?: string;
+  location?: string;
+  budget?: string;
   message?: string;
-  consent?: string;
 }
 
 export function extractFieldErrors(error: z.ZodError): EnquiryFieldErrors {

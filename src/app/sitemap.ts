@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { EXPERTISE_DISCIPLINES, PROJECTS } from "@content/site-content";
+import { PROJECTS, SERVICES } from "@content/site-content";
 import { getSiteBaseUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/about",
     "/services",
-    ...EXPERTISE_DISCIPLINES.map((discipline) => `/services/${discipline.slug}`),
+    ...SERVICES.map((service) => `/services/${service.slug}`),
     "/projects",
     ...PROJECTS.map((project) => `/projects/${project.slug}`),
     "/team",

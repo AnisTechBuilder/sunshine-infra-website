@@ -20,8 +20,8 @@ export function BrandLogo({
   // Native aspect ratio of trimmed logo is 1754 x 750 (~2.339 : 1)
   const sizeClass =
     size === "footer"
-      ? "h-12 w-auto max-w-[200px]"
-      : "h-8 md:h-10 w-auto max-w-[180px]";
+      ? "h-12 md:h-14 w-auto max-w-[220px]"
+      : "h-11 sm:h-12 md:h-14 w-auto max-w-[220px]";
 
   return (
     <Image
