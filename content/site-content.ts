@@ -170,7 +170,7 @@ export const LEGAL_CONTENT = {
 export const HOME_CONTENT = {
   hero: {
     eyebrow: "Saad Nadaf Architects",
-    headline: "Designing spaces with quiet precision",
+    headline: "Designing spaces with SUNSHINE INFRA",
     subheadline:
       "Architecture, engineering, interior design, and civil construction crafted for residential, commercial, and industrial environments.",
     primaryCta: { label: "Explore Projects", href: "/projects" },
