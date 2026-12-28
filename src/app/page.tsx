@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { HOME_CONTENT, SERVICES } from "@content/site-content";
+import { getProjectsFromSheet } from "@/lib/projects-sheet";
 import { AchievementCounters } from "@/components/achievement-counters";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 import { EnquiryForm } from "@/components/enquiry-form";
@@ -11,7 +12,10 @@ import { ProjectsGallery } from "@/components/projects-gallery";
 import { StudioContactCard } from "@/components/studio-contact-card";
 import { WhyChooseUsSection } from "@/components/why-choose-us";
 
-export default function HomePage() {
+export const revalidate = 600;
+
+export default async function HomePage() {
+  const { status: sheetStatus, projects } = await getProjectsFromSheet();
   return (
     <main>
       {/* 1. HERO: Full-bleed sharp walkthrough video */}
@@ -216,7 +220,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <ProjectsGallery compact />
+          <ProjectsGallery projects={projects} sheetStatus={sheetStatus} compact />
         </div>
       </section>
 
