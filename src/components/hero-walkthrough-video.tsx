@@ -60,11 +60,11 @@ export function HeroWalkthroughVideo() {
         <Image
           src={HOME_CONTENT.hero.image}
           alt={HOME_CONTENT.hero.imageAlt}
-          width={1920}
-          height={1080}
+          width={1344}
+          height={756}
           priority
           sizes="100vw"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover opacity-80"
         />
       ) : (
         <video
@@ -74,9 +74,9 @@ export function HeroWalkthroughVideo() {
           loop
           playsInline
           preload="metadata"
-          poster={HOME_CONTENT.hero.image}
+          poster={HOME_CONTENT.hero.poster}
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover opacity-80"
         >
           <source
             src={HOME_CONTENT.hero.videoMobile}
@@ -87,9 +87,15 @@ export function HeroWalkthroughVideo() {
         </video>
       )}
 
+      {/* Dark scrim overlay so headline, eyebrow, subtitle, and CTAs stand out clearly */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-matte-black/85 via-matte-black/60 to-matte-black/45"
+      />
+
       {/* Keyboard-accessible Pause / Play toggle */}
       {!prefersReducedMotion && (
-        <div className="absolute top-24 right-6 md:right-16 z-20">
+        <div className="absolute top-24 right-4 sm:right-6 md:right-16 z-20">
           <button
             type="button"
             onClick={handleTogglePlayback}

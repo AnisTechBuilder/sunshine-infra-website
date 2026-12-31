@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { HOME_CONTENT, SERVICES } from "@content/site-content";
+import { TEAM_MEMBERS } from "@/data/team";
+import { getProjectsFromSheet } from "@/lib/projects-sheet";
 import { AchievementCounters } from "@/components/achievement-counters";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 import { EnquiryForm } from "@/components/enquiry-form";
@@ -9,20 +11,25 @@ import { GoogleMapEmbed } from "@/components/google-map-embed";
 import { HeroWalkthroughVideo } from "@/components/hero-walkthrough-video";
 import { ProjectsGallery } from "@/components/projects-gallery";
 import { StudioContactCard } from "@/components/studio-contact-card";
+import { TestimonialsSection } from "@/components/testimonials-section";
 import { WhyChooseUsSection } from "@/components/why-choose-us";
 
-export default function HomePage() {
+export const revalidate = 600;
+
+export default async function HomePage() {
+  const sheetResult = await getProjectsFromSheet();
+
   return (
     <main>
-      {/* 1. HERO: Full-bleed sharp walkthrough video */}
+      {/* 1. HERO: Supporting walkthrough video behind a dark scrim so headline stays crisp */}
       <section
         id="hero"
-        className="relative min-h-[620px] sm:min-h-[720px] md:min-h-[820px] flex items-end bg-matte-black overflow-hidden"
+        className="relative min-h-[600px] sm:min-h-[680px] md:min-h-[760px] flex items-end bg-matte-black overflow-hidden"
       >
         <HeroWalkthroughVideo />
 
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin pt-36 pb-10 sm:pb-14 md:pb-16 flex justify-center md:justify-start">
-          <div className="w-full max-w-2xl bg-gradient-to-t from-matte-black/85 via-matte-black/70 to-matte-black/35 px-6 py-7 sm:px-8 sm:py-9 flex flex-col items-center text-center md:items-start md:text-left gap-4 sm:gap-5">
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin pt-32 pb-10 sm:pb-14 md:pb-16 flex justify-center md:justify-start">
+          <div className="w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-8 flex flex-col items-center text-center md:items-start md:text-left gap-4 sm:gap-5">
             <span className="font-label text-label-md uppercase text-champagne-gold drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
               {HOME_CONTENT.hero.eyebrow}
             </span>
@@ -30,7 +37,7 @@ export default function HomePage() {
               data-component-id="typography-display"
               data-component-type="typography"
               data-component-variant="display"
-              className="font-display text-[clamp(2rem,5.2vw,4rem)] leading-[1.12] tracking-[-0.015em] text-warm-ivory text-balance drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+              className="font-display text-[clamp(2rem,5vw,3.875rem)] leading-[1.12] tracking-[-0.015em] text-warm-ivory text-balance drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
             >
               {HOME_CONTENT.hero.headline}
             </h1>
@@ -38,7 +45,7 @@ export default function HomePage() {
               {HOME_CONTENT.hero.subheadline}
             </p>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
-              <Link
+              <a
                 href={HOME_CONTENT.hero.primaryCta.href}
                 data-component-id="button-primary"
                 data-component-type="button"
@@ -48,13 +55,13 @@ export default function HomePage() {
                 <span className="font-label text-label-lg uppercase">
                   {HOME_CONTENT.hero.primaryCta.label}
                 </span>
-              </Link>
+              </a>
               <EnquiryCtaLink
                 href={HOME_CONTENT.hero.secondaryCta.href}
                 data-component-id="button-secondary-dark"
                 data-component-type="button"
                 data-component-variant="secondary"
-                className="shrink-0 inline-flex items-center justify-center min-h-[48px] border border-warm-ivory text-warm-ivory bg-matte-black/50 px-7 sm:px-8 py-3.5 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-warm-ivory hover:text-matte-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
+                className="shrink-0 inline-flex items-center justify-center min-h-[48px] border border-warm-ivory text-warm-ivory bg-matte-black/60 px-7 sm:px-8 py-3.5 rounded-none uppercase transition-colors duration-state-change ease-state-change hover:bg-warm-ivory hover:text-matte-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold"
               >
                 <span className="font-label text-label-lg uppercase">
                   {HOME_CONTENT.hero.secondaryCta.label}
@@ -65,7 +72,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. COUNTERS: Built and kept hidden until customer confirms verified figures */}
+      {/* 2. COUNTERS: Hidden until confirmed figures exist in content/counters.ts */}
       <AchievementCounters />
 
       {/* 3. ABOUT US */}
@@ -114,7 +121,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. SERVICES: All 8 service cards with image, title, description, Learn More */}
+      {/* 4. SERVICES: All 8 service cards with WebP imagery, title, description, Learn More */}
       <section id="services" className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-12 md:gap-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end">
@@ -190,8 +197,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. PROJECTS: Ongoing, Completed & Upcoming with category filters */}
-      <section id="projects" className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg">
+      {/* 5. PROJECTS: Approved Residential & Commercial cards with All / Residential / Commercial filters */}
+      <section
+        id="projects"
+        className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg scroll-mt-20"
+      >
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-10 md:gap-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-outline-variant pb-8">
             <div className="flex flex-col gap-3">
@@ -216,7 +226,11 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <ProjectsGallery compact />
+          <ProjectsGallery
+            projects={sheetResult.projects}
+            sheetStatus={sheetResult.status}
+            compact
+          />
         </div>
       </section>
 
@@ -260,41 +274,84 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. TEAM PREVIEW: Links cleanly to /team */}
-      <section id="team" className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg">
-        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
-            <div className="md:col-span-6 flex flex-col gap-3">
+      {/* 8. TESTIMONIALS: Stays completely hidden until client-approved testimonials exist */}
+      <TestimonialsSection />
+
+      {/* 9. TEAM STRIP: Displays all studio members in exact order from src/data/team.js */}
+      <section
+        id="team"
+        aria-labelledby="home-team-heading"
+        className="bg-sand-linen py-section-sm sm:py-section-md md:py-section-lg border-t border-outline-variant"
+      >
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="flex flex-col gap-3 max-w-xl">
+              <div className="w-12 border-t-2 border-champagne-gold" />
               <span className="font-label text-label-md uppercase text-on-surface-variant">
                 {HOME_CONTENT.teamSection.eyebrow}
               </span>
-              <h2 className="font-headline text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.25] text-on-surface">
+              <h2
+                id="home-team-heading"
+                className="font-headline text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.25] text-on-surface"
+              >
                 {HOME_CONTENT.teamSection.title}
               </h2>
-              <p className="font-body text-body-md text-on-surface-variant text-pretty max-w-xl">
+              <p className="font-body text-body-md text-on-surface-variant text-pretty">
                 {HOME_CONTENT.teamSection.description}
               </p>
             </div>
-            <div className="md:col-span-6 flex md:justify-end">
-              <Link
-                href={HOME_CONTENT.teamSection.ctaHref}
-                className="group inline-flex items-center gap-3 min-h-[48px] bg-matte-black text-warm-ivory px-7 py-3.5 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-champagne-gold hover:text-on-accent"
+            <Link
+              href={HOME_CONTENT.teamSection.ctaHref}
+              className="group inline-flex self-start sm:self-auto items-center gap-3 min-h-[48px] bg-matte-black text-warm-ivory px-7 py-3.5 font-label text-label-md uppercase transition-colors duration-state-change hover:bg-champagne-gold hover:text-on-accent"
+            >
+              <span>{HOME_CONTENT.teamSection.ctaLabel}</span>
+              <ArrowRight
+                className="w-4 h-4 transition-transform duration-state-change group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-6 items-stretch">
+            {TEAM_MEMBERS.map((member) => (
+              <article
+                key={member.name}
+                className="h-full flex flex-col bg-warm-ivory border border-outline-variant"
               >
-                <span>{HOME_CONTENT.teamSection.ctaLabel}</span>
-                <ArrowRight
-                  className="w-4 h-4 transition-transform duration-state-change group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand-beige border-b border-champagne-gold/50">
+                  <Image
+                    src={member.photo}
+                    alt={member.alt}
+                    width={member.width}
+                    height={member.height}
+                    loading="lazy"
+                    sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 33vw, 17vw"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="p-4 flex-1 flex flex-col gap-2">
+                  <span className="font-label text-label-sm uppercase tracking-[0.1em] text-antique-gold">
+                    {member.role}
+                  </span>
+                  <h3 className="font-headline text-headline-sm text-on-surface leading-snug">
+                    {member.name}
+                  </h3>
+                  {member.qualification ? (
+                    <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+                      {member.qualification}
+                    </p>
+                  ) : null}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 9. INQUIRY & STUDIO CONTACT */}
+      {/* 10. INQUIRY, STUDIO CONTACT & VISIBLE GOOGLE MAP */}
       <section
         id="inquiry"
-        className="bg-sand-beige py-section-sm sm:py-section-md md:py-section-lg pb-24 sm:pb-section-lg scroll-mt-20"
+        className="bg-sand-beige py-section-sm sm:py-section-md md:py-section-lg scroll-mt-20"
       >
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -315,7 +372,7 @@ export default function HomePage() {
               <StudioContactCard
                 variant="ivory"
                 showOfficeHours
-                showDirectionsButton
+                showDirectionsButton={false}
               />
               <GoogleMapEmbed compact />
             </div>

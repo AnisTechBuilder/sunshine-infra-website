@@ -58,7 +58,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <StudioContactCard
                 variant="sand"
                 showOfficeHours
-                showDirectionsButton
+                showDirectionsButton={false}
               />
               <GoogleMapEmbed />
             </aside>

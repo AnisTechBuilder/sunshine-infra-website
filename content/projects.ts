@@ -51,21 +51,21 @@ export const PROJECT_SECTIONS: Array<{
     title: "Ongoing Projects",
     description:
       "Projects currently under execution, including current site stage and approved progress imagery.",
-    emptyMessage: "Projects coming soon.",
+    emptyMessage: "Our project portfolio is being updated.",
   },
   {
     status: "Completed",
     title: "Completed Projects",
     description:
       "Delivered architectural, interior, and civil construction commissions.",
-    emptyMessage: "Projects coming soon.",
+    emptyMessage: "Our project portfolio is being updated.",
   },
   {
     status: "Upcoming",
     title: "Upcoming Projects",
     description:
       "Confirmed or planned projects permitted for announcement.",
-    emptyMessage: "Projects coming soon.",
+    emptyMessage: "Our project portfolio is being updated.",
   },
 ];
 
