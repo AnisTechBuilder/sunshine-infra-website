@@ -72,7 +72,7 @@ export function ProjectsGallery({
       <div
         role="tablist"
         aria-label="Filter projects by category"
-        className="flex flex-nowrap sm:flex-wrap items-center gap-3 overflow-x-auto whitespace-nowrap -mx-page-margin-mobile px-page-margin-mobile sm:mx-0 sm:px-0 border-b border-outline-variant pb-5"
+        className="flex flex-wrap items-center gap-2.5 sm:gap-3 border-b border-outline-variant pb-5"
       >
         {FILTER_BUTTONS.map((category) => {
           const isActive = activeFilter === category;
@@ -83,7 +83,7 @@ export function ProjectsGallery({
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveFilter(category)}
-              className={`shrink-0 min-h-[44px] px-5 py-2.5 font-label text-label-md uppercase border transition-colors duration-state-change ${
+              className={`shrink-0 min-h-[44px] px-4 sm:px-5 py-2.5 font-label text-label-md uppercase border transition-colors duration-state-change ${
                 isActive
                   ? "bg-matte-black text-warm-ivory border-matte-black"
                   : "bg-transparent text-on-surface border-outline-variant hover:border-champagne-gold"
