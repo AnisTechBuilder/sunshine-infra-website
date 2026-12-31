@@ -28,9 +28,11 @@ export const STUDIO_CONTACT = {
   )}`,
   /** Leave empty until owner confirms published office hours; hidden cleanly while empty */
   officeHours: "",
-  /** Leave `showMapEmbed: false` and `googleMapsEmbedUrl: ""` until exact Google Maps embed URL is supplied */
-  showMapEmbed: false,
-  googleMapsEmbedUrl: "",
+  /** Visible Google Maps embed query for the verified Sangli studio address */
+  showMapEmbed: true,
+  googleMapsEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
+    STUDIO_FULL_ADDRESS
+  )}&t=&z=16&ie=UTF8&iwloc=&output=embed`,
   socialLinks: [
     { label: "WhatsApp", href: STUDIO_WHATSAPP_URL, platform: "whatsapp" as const },
     { label: "Email Studio", href: `mailto:${STUDIO_EMAIL}`, platform: "email" as const },

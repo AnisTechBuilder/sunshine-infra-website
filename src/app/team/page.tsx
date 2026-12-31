@@ -44,9 +44,11 @@ export default function TeamPage() {
                   <Image
                     src={member.photo}
                     alt={member.alt}
-                    fill
+                    width={member.width}
+                    height={member.height}
+                    loading="lazy"
                     sizes="(max-width: 639px) 100vw, (max-width: 1199px) 50vw, 25vw"
-                    className="object-cover object-top"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <div className="p-6 flex-1 flex flex-col gap-3">

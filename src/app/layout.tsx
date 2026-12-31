@@ -5,6 +5,7 @@ import { getSiteBaseUrl } from "@/lib/site-url";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BackToTopButton } from "@/components/back-to-top-button";
+import { MobileStickyBar } from "@/components/mobile-sticky-bar";
 import { StructuredData } from "@/components/structured-data";
 import "./globals.css";
 
@@ -80,7 +81,10 @@ export default function RootLayout({
       <body className="bg-warm-ivory text-on-surface font-body antialiased selection:bg-champagne-gold selection:text-on-accent min-h-screen flex flex-col">
         <StructuredData />
         <SiteHeader />
-        <div className="flex-1 flex flex-col">{children}</div>
+        <div className="flex-1 flex flex-col">
+          <div className="flex-1 flex flex-col">{children}</div>
+          <MobileStickyBar />
+        </div>
         <SiteFooter />
         <BackToTopButton />
       </body>

@@ -169,81 +169,82 @@ export const LEGAL_CONTENT = {
 
 export const HOME_CONTENT = {
   hero: {
-    eyebrow: "Saad Nadaf Architects",
-    headline: "Designing spaces with quiet precision",
+    eyebrow: "SAAD NADAF ARCHITECTS",
+    headline: "Designing spaces with SUNSHINE INFRA",
     subheadline:
       "Architecture, engineering, interior design, and civil construction crafted for residential, commercial, and industrial environments.",
-    primaryCta: { label: "Explore Projects", href: "/projects" },
+    primaryCta: { label: "Explore Projects", href: "#projects" },
     secondaryCta: { label: "Request a Quote", href: "/#inquiry" },
     videoDesktop: "/videos/hero-walkthrough.mp4",
     videoMobile: "/videos/hero-walkthrough-mobile.mp4",
-    image: "/images/hero-villa.jpg",
+    poster: "/images/hero-poster.webp",
+    image: "/images/hero-villa.webp",
     imageAlt: "SUNSHINE INFRA – architecture and interiors",
     isPlaceholder: true,
   },
   studioIntro: {
     eyebrow: "About SUNSHINE INFRA",
     headline:
-      "Integrated architecture, engineering, interior design, and civil construction under one accountable studio.",
-    body: "SUNSHINE INFRA – Saad Nadaf Architects combines spatial planning, structural coordination, and disciplined site construction to deliver residential, commercial, industrial, and bespoke interior spaces with lasting quality.",
+      "Architectural planning, civil engineering, interiors, and construction under one studio team.",
+    body: "SUNSHINE INFRA – Saad Nadaf Architects works across houses, villas, bungalows, apartments, offices, retail showrooms, warehouses, and factories—combining 2D drawings, 3D elevations, BIM coordination, VR walkthroughs, and on-site execution.",
     ctaLabel: "About Us",
     ctaHref: "/about",
   },
   expertiseSection: {
     eyebrow: "Our Services",
-    title: "Design, engineering & delivery",
+    title: "Eight disciplines from concept to build",
     description:
-      "Comprehensive services spanning Residential, Commercial, Industrial, Architectural Design, Civil & Engineering, Interior Design, BIM, and VR.",
+      "Residential, Commercial, Industrial, Architectural Design, Civil & Engineering, Interior Design, BIM – Building Information Modelling, and VR – Virtual Reality.",
     ctaLabel: "All Services",
     ctaHref: "/services",
   },
   selectedWorkSection: {
-    eyebrow: "Project Gallery",
-    title: "Ongoing, Completed & Upcoming",
-    ctaLabel: "Explore Projects",
+    eyebrow: "Selected Work",
+    title: "Residential & Commercial Projects",
+    ctaLabel: "View Full Portfolio",
     ctaHref: "/projects",
   },
   processSection: {
     eyebrow: "Methodology",
-    title: "From concept to execution",
+    title: "How each project moves from brief to handover",
     stages: [
       {
         number: "01",
-        title: "Design",
+        title: "Concept & Space Planning",
         description:
-          "Site study, spatial massing, and architectural concept tailored to light and context.",
+          "Site study, functional floor plans, and 3D exterior elevations tailored to plot orientation, daylight, and residential or commercial requirements.",
       },
       {
         number: "02",
-        title: "Planning",
+        title: "Working Drawings & BIM",
         description:
-          "Technical documentation, BIM coordination, estimation, and engineering alignment.",
+          "Detailed 2D architectural sets, 3D Building Information Models, clash checks, and interactive VR walkthroughs before site work starts.",
       },
       {
         number: "03",
-        title: "Coordination",
+        title: "Engineering & Estimation",
         description:
-          "Structured consultant, craftsperson, and site-logistics coordination across stages.",
+          "Structural engineering coordination, quantity estimation, material schedules, and technical drawings aligned with civil site logistics.",
       },
       {
         number: "04",
-        title: "Execution",
+        title: "Civil & Interior Execution",
         description:
-          "Disciplined civil construction and interior finishing delivered with close supervision.",
+          "Site development, RCC civil works, masonry, and interior finishing with furniture and lighting layouts carried through to completion.",
       },
     ] as ProcessStage[],
   },
   whyChooseUsSection: {
     eyebrow: "Why Choose Us",
-    title: "Coordinated design and accountable site delivery",
+    title: "Why clients work with SUNSHINE INFRA",
     description:
-      "Focused workflow strengths structured around design clarity, engineering coordination, and transparent execution.",
+      "Specific design, engineering, and coordination workflows structured across our Sangli practice.",
   },
   teamSection: {
     eyebrow: "The Studio",
     title: "Our Team",
     description:
-      "Architects, engineers, and management working closely from briefing through site completion.",
+      "Architects, civil engineers, management, and drafting working together from initial briefing to site handover.",
     ctaLabel: "Meet Our Team",
     ctaHref: "/team",
   },
@@ -261,40 +262,40 @@ export const HOME_CONTENT = {
 };
 
 /**
- * Substantiated studio strengths aligned with the requirements brief.
- * Items marked `needsConfirmation: true` require owner review before adding specific metrics or certifications.
+ * Specific workflow strengths written in plain language without unverified claims.
+ * Unconfirmed points are marked with [CONFIRM] for owner review in this data file.
  */
 export const WHY_CHOOSE_US: WhyChooseUsItem[] = [
   {
     number: "01",
-    title: "Coordinated Design & Engineering",
+    title: "Architecture, Engineering & Interiors Together",
     description:
-      "Architectural planning, structural coordination, interior layouts, BIM clash checks, and civil drawings aligned within one studio team.",
-    // [NEEDS OWNER CONFIRMATION] Confirm any software certifications or turnaround benchmarks to highlight.
+      "Concept plans, 3D elevations, structural engineering drawings, and interior layouts are prepared inside one studio team instead of separate unconnected vendors.",
+    // [CONFIRM] Owner to confirm turnkey build vs consultancy scope boundaries for different project sizes.
     needsConfirmation: true,
   },
   {
     number: "02",
-    title: "End-to-End Project Execution",
+    title: "3D Elevations & VR Before Construction",
     description:
-      "Seamless continuity from 2D/3D design and VR presentations through site development, civil works, and interior finishing.",
-    // [NEEDS OWNER CONFIRMATION] Confirm scope boundaries between turnkey build vs consultancy packages.
+      "Clients review exterior proportions, BIM coordination models, and VR property walkthroughs before civil excavation or material procurement begins.",
+    // [CONFIRM] Owner to confirm whether VR walkthroughs are included in standard packages or as an optional service.
     needsConfirmation: true,
   },
   {
     number: "03",
-    title: "Focus on Material & Build Quality",
+    title: "Experience Across Three Project Types",
     description:
-      "Technical working drawings, reinforcement supervision, and finish detailing aimed at long-term structural dependability.",
-    // [NEEDS OWNER CONFIRMATION] Owner to add approved quality checklist / inspection standards if published.
+      "Studio services cover residential homes, bungalows, and apartments alongside commercial offices, showrooms, retail spaces, and industrial sheds or warehouses.",
+    // [CONFIRM] Owner to confirm project types to prioritise on homepage after upcoming commercial/industrial photos arrive.
     needsConfirmation: true,
   },
   {
     number: "04",
-    title: "Clear Planning & Communication",
+    title: "Drawing Coordination Through Site Works",
     description:
-      "Structured estimation, milestone tracking, and responsive client updates from initial consultation to site handover.",
-    // [NEEDS OWNER CONFIRMATION] Owner to approve any specific milestone or reporting commitments.
+      "Technical working drawings, quantity estimation, and reinforcement stage reviews support civil construction and interior finishing through handover.",
+    // [CONFIRM] Owner to confirm published inspection cadence or supervision service terms.
     needsConfirmation: true,
   },
 ];
@@ -303,11 +304,11 @@ export const ABOUT_CONTENT = {
   eyebrow: "About SUNSHINE INFRA",
   headline: "Architecture, engineering, interiors, and civil construction in one integrated studio.",
   intro:
-    "SUNSHINE INFRA – Saad Nadaf Architects works across residential, commercial, industrial, and bespoke interior commissions, uniting design clarity with technical engineering and disciplined civil execution.",
+    "SUNSHINE INFRA – Saad Nadaf Architects works across houses, villas, apartments, offices, showrooms, warehouses, and bespoke interiors—uniting space planning with engineering drawings and site execution.",
   storyTitle: "Company Profile & Practice",
   storyParagraphs: [
-    "SUNSHINE INFRA combines architectural design, civil engineering, interior spaces, Building Information Modelling (BIM), and interactive Virtual Reality (VR) walkthroughs to support projects from initial concept through site delivery.",
-    "By coordinating design drawings, structural documentation, estimation, and on-site construction monitoring under one studio roof, we help clients move from planning to completion with clear accountability.",
+    "SUNSHINE INFRA combines architectural design, civil engineering, interior spaces, Building Information Modelling (BIM), and interactive Virtual Reality (VR) walkthroughs to support residential, commercial, and industrial projects from initial brief through site delivery.",
+    "By coordinating 2D working drawings, structural documentation, estimation, and on-site construction supervision under one studio roof, our team keeps schedule stages and technical decisions clear from start to finish.",
   ],
   vision: {
     title: "Our Focus",
@@ -315,32 +316,32 @@ export const ABOUT_CONTENT = {
   },
   mission: {
     title: "Our Approach",
-    body: "Integrating architectural intent, structural coordination, transparent estimation, and disciplined execution at every stage.",
+    body: "Combining concept layouts, 3D visualization, structural coordination, estimation, and site supervision across every project stage.",
   },
   values: [
     {
       number: "01",
-      title: "Spatial Restraint",
+      title: "Functional Space Planning",
       description:
-        "Proportion, daylight, and functional clarity prioritized across residential, commercial, and industrial layouts.",
+        "Daylight, ventilation, and practical circulation across residential homes, commercial offices, and industrial layouts.",
     },
     {
       number: "02",
-      title: "Technical Precision",
+      title: "Coordinated Drawings & BIM",
       description:
-        "Coordinated working drawings, BIM validation, and accurate structural documentation before work commences.",
+        "Working drawings, 3D BIM models, and structural documentation checked for clashes before site construction begins.",
     },
     {
       number: "03",
-      title: "Integrated Delivery",
+      title: "Multi-Discipline Workflow",
       description:
-        "Unified coordination between architects, civil engineers, interior designers, and project management.",
+        "Architects, design engineers, civil engineers, management, and drafting coordinating directly across project stages.",
     },
     {
       number: "04",
-      title: "Disciplined Site Supervision",
+      title: "Staged Site Supervision",
       description:
-        "Structured project planning, stage inspections, and clear client communication.",
+        "Structured project scheduling, stage reviews, and direct studio communication during civil and interior works.",
     },
   ],
 };

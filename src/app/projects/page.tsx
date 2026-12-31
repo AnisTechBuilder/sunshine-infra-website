@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import {
-  PAGE_SEO,
-  PROJECT_CATEGORIES,
-  type ProjectCategoryFilter,
-} from "@content/site-content";
+import { PAGE_SEO } from "@content/site-content";
 import { buildMetadata } from "@/lib/seo";
+import { getProjectsFromSheet } from "@/lib/projects-sheet";
 import { ProjectsGallery } from "@/components/projects-gallery";
 import { EnquiryCtaLink } from "@/components/enquiry-cta-link";
 
 export const metadata: Metadata = buildMetadata(PAGE_SEO.projects);
+
+export const revalidate = 600;
 
 interface ProjectsPageProps {
   searchParams: Promise<{ category?: string }>;
@@ -18,9 +17,11 @@ interface ProjectsPageProps {
 
 export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
   const params = await searchParams;
-  const requested = params.category as ProjectCategoryFilter | undefined;
-  const initialFilter: ProjectCategoryFilter =
-    requested && PROJECT_CATEGORIES.includes(requested) ? requested : "All";
+  const requested = params.category;
+  const initialFilter: "All" | "Residential" | "Commercial" =
+    requested === "Residential" || requested === "Commercial" ? requested : "All";
+
+  const sheetResult = await getProjectsFromSheet();
 
   return (
     <main className="pt-20">
@@ -33,13 +34,13 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
                 Portfolio
               </span>
               <h1 className="font-display text-[clamp(1.875rem,4vw,3rem)] leading-[1.18] text-on-surface text-balance">
-                Ongoing, Completed &amp; Upcoming Projects
+                Residential &amp; Commercial Projects
               </h1>
             </div>
             <div className="md:col-span-4 md:col-start-9">
               <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                Explore projects organized across execution stage and discipline. Confirmed upcoming
-                projects are labelled Upcoming and published only with owner approval.
+                Architectural exterior presentations and elevations across residential bungalows,
+                multi-storey buildings, and commercial facades.
               </p>
             </div>
           </div>
@@ -48,7 +49,11 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
 
       <section className="bg-warm-ivory py-section-sm sm:py-section-md md:py-section-lg">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile md:px-page-margin">
-          <ProjectsGallery initialFilter={initialFilter} />
+          <ProjectsGallery
+            projects={sheetResult.projects}
+            sheetStatus={sheetResult.status}
+            initialFilter={initialFilter}
+          />
         </div>
       </section>
 

@@ -1,0 +1,156 @@
+[
+  {
+    "slug": "kolhapur-residential-building-1",
+    "approved": true,
+    "title": "Kolhapur Residential Building",
+    "category": "Residential",
+    "location": "Kolhapur",
+    "status": "",
+    "year": "",
+    "clientName": "",
+    "clientApproved": false,
+    "description": "Exterior design presentation — residential building exterior views.",
+    "photos": [
+      {
+        "src": "/projects/residential/kolhapur-residential-building/01.webp",
+        "alt": "Kolhapur Residential Building in Kolhapur — view 1",
+        "width": 1151,
+        "height": 1536
+      },
+      {
+        "src": "/projects/residential/kolhapur-residential-building/02.webp",
+        "alt": "Kolhapur Residential Building in Kolhapur — view 2",
+        "width": 1536,
+        "height": 1152
+      },
+      {
+        "src": "/projects/residential/kolhapur-residential-building/03.webp",
+        "alt": "Kolhapur Residential Building in Kolhapur — view 3",
+        "width": 1536,
+        "height": 1152
+      },
+      {
+        "src": "/projects/residential/kolhapur-residential-building/04.webp",
+        "alt": "Kolhapur Residential Building in Kolhapur — view 4",
+        "width": 1536,
+        "height": 1152
+      }
+    ]
+  },
+  {
+    "slug": "sangli-multi-storey-building-exterior-2",
+    "approved": true,
+    "title": "Sangli Multi-Storey Building Exterior",
+    "category": "Commercial",
+    "location": "Sangli, Maharashtra",
+    "status": "",
+    "year": "",
+    "clientName": "",
+    "clientApproved": false,
+    "description": "3D elevation presentation — proposed architectural exterior views.",
+    "photos": [
+      {
+        "src": "/projects/commercial/sangli-multi-storey-exterior/01.webp",
+        "alt": "Sangli Multi-Storey Building Exterior in Sangli, Maharashtra — view 1",
+        "width": 1536,
+        "height": 1536
+      },
+      {
+        "src": "/projects/commercial/sangli-multi-storey-exterior/02.webp",
+        "alt": "Sangli Multi-Storey Building Exterior in Sangli, Maharashtra — view 2",
+        "width": 1480,
+        "height": 1536
+      }
+    ]
+  },
+  {
+    "slug": "sangli-residence-exterior-3",
+    "approved": true,
+    "title": "Sangli Residence Exterior",
+    "category": "Residential",
+    "location": "Sangli, Maharashtra",
+    "status": "",
+    "year": "",
+    "clientName": "",
+    "clientApproved": false,
+    "description": "Residential 3D building elevation — exterior view.",
+    "photos": [
+      {
+        "src": "/projects/residential/sangli-residence/01.webp",
+        "alt": "Sangli Residence Exterior in Sangli, Maharashtra — view 1",
+        "width": 1536,
+        "height": 871
+      }
+    ]
+  },
+  {
+    "slug": "ankalgi-gokak-belagavi-residence-4",
+    "approved": true,
+    "title": "Ankalgi, Gokak (Belagavi) Residence",
+    "category": "Residential",
+    "location": "Ankalgi, Gokak, Belagavi, Karnataka",
+    "status": "",
+    "year": "",
+    "clientName": "",
+    "clientApproved": false,
+    "description": "Residential 3D elevation presentation — proposed residential exterior views.",
+    "photos": [
+      {
+        "src": "/projects/residential/ankalgi-gokak-belagavi-residence/01.webp",
+        "alt": "Ankalgi, Gokak (Belagavi) Residence in Ankalgi, Gokak, Belagavi, Karnataka — view 1",
+        "width": 1536,
+        "height": 1021
+      },
+      {
+        "src": "/projects/residential/ankalgi-gokak-belagavi-residence/02.webp",
+        "alt": "Ankalgi, Gokak (Belagavi) Residence in Ankalgi, Gokak, Belagavi, Karnataka — view 2",
+        "width": 1536,
+        "height": 1214
+      },
+      {
+        "src": "/projects/residential/ankalgi-gokak-belagavi-residence/03.webp",
+        "alt": "Ankalgi, Gokak (Belagavi) Residence in Ankalgi, Gokak, Belagavi, Karnataka — view 3",
+        "width": 1536,
+        "height": 1021
+      },
+      {
+        "src": "/projects/residential/ankalgi-gokak-belagavi-residence/04.webp",
+        "alt": "Ankalgi, Gokak (Belagavi) Residence in Ankalgi, Gokak, Belagavi, Karnataka — view 4",
+        "width": 1536,
+        "height": 1021
+      }
+    ]
+  },
+  {
+    "slug": "tembhurni-solapur-bungalow-5",
+    "approved": true,
+    "title": "Tembhurni (Solapur) Bungalow",
+    "category": "Residential",
+    "location": "Tembhurni, Solapur",
+    "status": "",
+    "year": "",
+    "clientName": "",
+    "clientApproved": false,
+    "description": "Residential exterior design presentation — proposed residential bungalow exterior views.",
+    "photos": [
+      {
+        "src": "/projects/residential/tembhurni-solapur-bungalow/01.webp",
+        "alt": "Tembhurni (Solapur) Bungalow in Tembhurni, Solapur — view 1",
+        "width": 1536,
+        "height": 811
+      },
+      {
+        "src": "/projects/residential/tembhurni-solapur-bungalow/02.webp",
+        "alt": "Tembhurni (Solapur) Bungalow in Tembhurni, Solapur — view 2",
+        "width": 1536,
+        "height": 935
+      },
+      {
+        "src": "/projects/residential/tembhurni-solapur-bungalow/03.webp",
+        "alt": "Tembhurni (Solapur) Bungalow in Tembhurni, Solapur — view 3",
+        "width": 1536,
+        "height": 905
+      }
+    ]
+  }
+]
